@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Portfolio — Cheaper Brothers Inc.</title>
-  <meta name="description" content="Explore our custom printing and signage portfolio. Bring your next idea to life with branding, graphic design, nationwide delivery and NYC installation." />
+  <meta name="description" content="Explore real custom vinyl decals, neon signs, light boxes, channel letters, PVC boards, and ADA signage built in Brooklyn, NY. Shipped nationwide." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://cheaperbrothers.com/portfolio.html" />
+  <meta property="og:title" content="Our Portfolio — Cheaper Brothers Inc." />
+  <meta property="og:description" content="Real signage and printing projects crafted for NYC storefronts — shipped nationwide." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cheaperbrothers.com/portfolio.html" />
+  <meta property="og:image" content="https://cheaperbrothers.com/images/title/title1.jpg" />
   
   <style>
     /* ===== Minimalist Editorial Design System ===== */
@@ -71,7 +78,7 @@
     .fade-up {
       opacity: 0;
       transform: translateY(15px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .fade-up.is-visible {
       opacity: 1;
@@ -456,7 +463,7 @@
       letter-spacing: 0.05em;
     }
 
-    .inline-form select, .inline-form input {
+    .inline-form select, .inline-form input, .inline-form textarea {
       width: 100%;
       padding: 0.8rem 0;
       border: none;
@@ -469,19 +476,35 @@
       transition: border-color 0.3s ease;
     }
 
-    .inline-form select:focus, .inline-form input:focus {
+    .inline-form textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .inline-form select:focus, .inline-form input:focus, .inline-form textarea:focus {
       outline: none;
       border-bottom-color: var(--text-primary);
     }
 
-    .inline-form input[type="file"] {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .form-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .form-note a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .form-submit {
       grid-column: 1 / -1;
       margin-top: 1rem;
+    }
+
+    .form-submit .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
 
     /* ===== Floating CTA ===== */
@@ -497,14 +520,20 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      z-index: 1000;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+      z-index: 90;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, background 0.3s ease;
       box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
 
     .floating-cta:hover { 
       transform: translateY(-4px); 
       background: var(--text-secondary); 
+    }
+
+    .floating-cta.is-hidden {
+      transform: translateY(150%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     /* ===== Footer ===== */
@@ -522,6 +551,11 @@
       .header-nav { display: none; }
       .header-right { gap: 1rem; }
       .portfolio-hero { padding: 4rem 0 3rem; }
+      .portfolio-filter {
+        padding-right: 28px;
+        -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+      }
       
       .grid-overlay { 
         opacity: 1; 
@@ -534,6 +568,10 @@
         right: 20px; 
         padding: 12px 20px; 
         font-size: 0.7rem; 
+      }
+
+      .footer {
+        padding-bottom: 5rem;
       }
       
       .process-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -599,9 +637,9 @@
   <!-- Editorial Hero -->
   <section class="portfolio-hero fade-up">
     <div class="container">
-      <h1>Bespoke printing and signage projects across New York City.</h1>
-      <p>Explore our custom vinyl decals, neon signs, light boxes and channel letters. Need a fresh brand or design? Our <a href="branding.html" style="text-decoration: underline;">branding and graphic design services</a> take your ideas from concept to production.</p>
-      <p class="hero-micro">Nationwide Delivery &bull; Free Quote &bull; NYC-Only Installation</p>
+      <h1>Custom print and signage built for real NYC storefronts.</h1>
+      <p>Browse real vinyl decals, neon signs, light boxes, channel letters, display boards, and ADA signage. Need a fresh brand or design first? Our <a href="branding.html" style="text-decoration: underline;">branding and graphic design studio</a> takes you from idea to install.</p>
+      <p class="hero-micro">Nationwide U.S. Delivery &bull; 2-Hour Quotes &bull; NYC-Only Installation</p>
       <div class="hero-cta-wrapper">
         <a href="contact.html" class="btn-primary">Get a Free Quote</a>
       </div>
@@ -626,23 +664,18 @@
       <!-- Vinyl Decals -->
       <div class="category-block fade-up" data-category="vinyl" id="vinyl">
         <h2>Vinyl Decals</h2>
-        <div class="image-grid">
-          <div class="auto-loader" data-path="images/vinyl/" data-prefix="Vinyl" data-ext=".jpg"></div>
-          <div class="auto-loader" data-path="images/car/" data-prefix="car" data-ext=".jpg"></div>
-        </div>
+        <div class="image-grid" data-gallery="vinyl"></div>
         <div class="category-cta-container">
-          <a href="contact.html" class="btn-secondary">Request Quote for Vinyl</a>
+          <a href="contact.html?service=vinyl" class="btn-secondary">Request Quote for Vinyl</a>
         </div>
       </div>
 
       <!-- Channel Letters -->
       <div class="category-block fade-up" data-category="channel" id="channel">
         <h2>Channel Letters</h2>
-        <div class="image-grid">
-          <div class="auto-loader" data-path="images/Channel letters/" data-prefix="CL" data-ext=".jpg"></div>
-        </div>
+        <div class="image-grid" data-gallery="channel"></div>
         <div class="category-cta-container">
-          <a href="contact.html" class="btn-secondary">Request Quote for Channel Letters</a>
+          <a href="contact.html?service=channel" class="btn-secondary">Request Quote for Channel Letters</a>
         </div>
       </div>
 
@@ -655,44 +688,36 @@
       <!-- Neon Signs -->
       <div class="category-block fade-up" data-category="neon" id="neon">
         <h2>Neon Signs</h2>
-        <div class="image-grid">
-          <div class="auto-loader" data-path="images/neon/" data-prefix="Neon" data-ext=".jpeg"></div>
-        </div>
+        <div class="image-grid" data-gallery="neon"></div>
         <div class="category-cta-container">
-          <a href="contact.html" class="btn-secondary">Request Quote for Neon Signs</a>
+          <a href="contact.html?service=neon" class="btn-secondary">Request Quote for Neon Signs</a>
         </div>
       </div>
 
       <!-- PVC Display Board Printing -->
       <div class="category-block fade-up" data-category="pvc" id="pvc">
         <h2>PVC Display Board Printing</h2>
-        <div class="image-grid">
-          <div class="auto-loader" data-path="images/pvc/" data-prefix="pvc" data-ext=".jpg"></div>
-        </div>
+        <div class="image-grid" data-gallery="pvc"></div>
         <div class="category-cta-container">
-          <a href="contact.html" class="btn-secondary">Request Quote for Display Printing</a>
+          <a href="contact.html?service=pvc" class="btn-secondary">Request Quote for Display Printing</a>
         </div>
       </div>
 
       <!-- Light Box -->
       <div class="category-block fade-up" data-category="lightbox" id="lightbox">
-        <h2>Light Box</h2>
-        <div class="image-grid">
-          <div class="auto-loader" data-path="images/light box/" data-prefix="LB" data-ext=".jpg"></div>
-        </div>
+        <h2>Light Boxes</h2>
+        <div class="image-grid" data-gallery="lightbox"></div>
         <div class="category-cta-container">
-          <a href="contact.html" class="btn-secondary">Request Quote for Light Boxes</a>
+          <a href="contact.html?service=lightbox" class="btn-secondary">Request Quote for Light Boxes</a>
         </div>
       </div>
 
       <!-- ADA Signs -->
       <div class="category-block fade-up" data-category="ada" id="ada">
         <h2>ADA Signs with Braille</h2>
-        <div class="image-grid">
-          <div class="auto-loader" data-path="images/ada/" data-prefix="ada" data-ext=".jpg"></div>
-        </div>
+        <div class="image-grid" data-gallery="ada"></div>
         <div class="category-cta-container">
-          <a href="contact.html" class="btn-secondary">Request Quote for ADA Signage</a>
+          <a href="contact.html?service=ada" class="btn-secondary">Request Quote for ADA Signage</a>
         </div>
       </div>
 
@@ -705,75 +730,85 @@
       <div class="process-step">
         <span class="step-num mono">01 &mdash; Share Your Vision</span>
         <h3>Brand &amp; Design</h3>
-        <p>Start with an idea or send us your existing artwork. We help shape your brand, graphic design and production requirements.</p>
+        <p>Start with a rough idea or send print-ready files. We sharpen the brand, artwork, and production specs to fit your space.</p>
       </div>
       <div class="process-step">
         <span class="step-num mono">02 &mdash; Review &amp; Approve</span>
         <h3>Proof &amp; Quote</h3>
-        <p>Review your artwork or digital proof and receive a clear project estimate before production begins.</p>
+        <p>Approve your digital proof and transparent quote — typically back in 2 hours (9am–5pm ET) — before anything prints.</p>
       </div>
       <div class="process-step">
         <span class="step-num mono">03 &mdash; Bring It to Life</span>
         <h3>Print, Deliver &amp; Install</h3>
-        <p>We handle printing and production, arrange nationwide delivery and offer professional installation within NYC only.</p>
+        <p>Direct-studio production, nationwide U.S. shipping, and clean pro installation inside New York City only.</p>
       </div>
     </div>
   </section>
 
   <!-- Inline Lead Capture -->
-  <section class="lead-capture-section fade-up">
+  <section class="lead-capture-section fade-up" id="quote">
     <div class="container lead-capture-container">
       <div class="lead-capture-header">
         <h2>Start Your Project</h2>
-        <p class="trust-signal">From creative concept to finished product.</p>
+        <p class="trust-signal">Quote in 2 hours (9am–5pm ET) — concept to finished install.</p>
       </div>
       
-      <form id="quote-request-form" class="inline-form" action="contact.html" method="GET" data-conversion="request_quote_form">
+      <form id="quote-request-form" class="inline-form" action="#" method="POST" data-conversion="request_quote_form">
         <div class="form-group full-width">
           <label for="serviceSelect">What do you need?</label>
           <select id="serviceSelect" name="service" required>
-            <option value="" disabled selected>Select a service classification...</option>
+            <option value="" disabled selected>Select a service...</option>
             <option value="Branding &amp; Graphic Design">Branding &amp; Graphic Design</option>
             <option value="Full-Service Project">Full-Service Project</option>
-            <option value="Signage">Signage</option>
-            <option value="Printing">Printing</option>
-            <option value="Vinyl / Decals">Vinyl / Decals</option>
-            <option value="Channel Letters">Channel Letters</option>
-            <option value="Neon">Neon</option>
-            <option value="Other">Other</option>
+            <option value="Vinyl / Decals">Vinyl Decals / NYC Installation</option>
+            <option value="Channel Letters">Channel Letters / Metal &amp; Acrylic</option>
+            <option value="Custom Neon Sign">Custom Neon Sign</option>
+            <option value="Light Box">Light Box Signage</option>
+            <option value="Printing / Display Boards">Printing / PVC Display Boards</option>
+            <option value="ADA Signs">ADA Signs with Braille</option>
+            <option value="Other">Other / Custom</option>
           </select>
         </div>
-        
+
         <div class="form-group">
-          <label for="phoneInfo">Phone Number</label>
-          <input type="tel" id="phoneInfo" name="phone" placeholder="(555) 555-5555" required>
+          <label for="nameInfo">Your Name</label>
+          <input type="text" id="nameInfo" name="name" placeholder="Alex Rivera" required>
         </div>
 
         <div class="form-group">
           <label for="emailInfo">Email Address</label>
           <input type="email" id="emailInfo" name="email" placeholder="name@company.com" required>
         </div>
+        
+        <div class="form-group full-width">
+          <label for="phoneInfo">Phone Number (Optional)</label>
+          <input type="tel" id="phoneInfo" name="phone" placeholder="(917) 000-0000">
+        </div>
 
         <div class="form-group full-width">
-          <label for="artworkUpload">Upload Artwork (Optional)</label>
-          <input type="file" id="artworkUpload" name="artwork">
+          <label for="projectNotes">Project Details (Optional)</label>
+          <textarea id="projectNotes" name="message" placeholder="Dimensions, quantity, timeline, and whether you need U.S. shipping or NYC installation."></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <p class="form-note">Have artwork files ready? Email them to <a href="mailto:info@cheaperbrothers.com">info@cheaperbrothers.com</a> or mention them above — we'll reply with an upload link.</p>
         </div>
 
         <div class="form-submit">
-          <button type="submit" id="request-quote-submit" class="btn-primary" data-conversion="request_quote_submit">Request Quote</button>
+          <button type="submit" id="request-quote-submit" class="btn-primary" data-conversion="request_quote_submit">Request Free Quote</button>
         </div>
       </form>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="footer container fade-up">
+  <footer class="footer container fade-up" id="siteFooter">
     <span>© 2026 Cheaper Brothers Inc.</span>
     <span>Brooklyn, NY</span>
   </footer>
 
   <!-- Persistent Floating CTA -->
-  <a href="contact.html" class="floating-cta">Get a Free Quote</a>
+  <a href="#quote" class="floating-cta" id="floatingCta">Get a Free Quote</a>
 
   <!-- Scripts -->
   <script>
@@ -781,7 +816,7 @@
     'use strict';
     
     // 1. Intersection Observer for Subtle Scroll Fade-ups
-    const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+    const observerOptions = { root: null, rootMargin: '0px', threshold: 0.05 };
     const scrollObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -793,6 +828,23 @@
 
     document.querySelectorAll('.fade-up').forEach(el => scrollObserver.observe(el));
 
+    // Hide floating CTA when the quote section or footer is visible
+    const floatingCta = document.getElementById('floatingCta');
+    const quoteSection = document.getElementById('quote');
+    const siteFooter = document.getElementById('siteFooter');
+    if (floatingCta && 'IntersectionObserver' in window) {
+      const visibleTargets = new Set();
+      const ctaObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) visibleTargets.add(entry.target);
+          else visibleTargets.delete(entry.target);
+        });
+        floatingCta.classList.toggle('is-hidden', visibleTargets.size > 0);
+      }, { threshold: 0.05 });
+      if (quoteSection) ctaObserver.observe(quoteSection);
+      if (siteFooter) ctaObserver.observe(siteFooter);
+    }
+
     // 2. Filter Logic
     const filterBtns = document.querySelectorAll('.filter-btn');
     const categoryBlocks = document.querySelectorAll('.category-block');
@@ -800,20 +852,15 @@
 
     function applyFilter(filterValue) {
       filterBtns.forEach(b => {
-        b.classList.remove('active');
-        if(b.getAttribute('data-filter') === filterValue) b.classList.add('active');
+        b.classList.toggle('active', b.getAttribute('data-filter') === filterValue);
       });
 
       categoryBlocks.forEach(block => {
-        if (filterValue === 'all' || block.getAttribute('data-category') === filterValue) {
-          block.style.display = 'block';
-        } else {
-          block.style.display = 'none';
-        }
+        block.style.display = (filterValue === 'all' || block.getAttribute('data-category') === filterValue) ? 'block' : 'none';
       });
 
       testimonials.forEach(testimonial => {
-          testimonial.style.display = filterValue === 'all' ? 'block' : 'none';
+        testimonial.style.display = filterValue === 'all' ? 'block' : 'none';
       });
     }
 
@@ -840,9 +887,7 @@
         applyFilter(targetFilter);
         setTimeout(() => {
           const targetElement = document.getElementById(targetFilter) || document.getElementById('portfolioFilter');
-          if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+          if (targetElement) targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 100);
       }
     }
@@ -850,119 +895,140 @@
     window.addEventListener('load', checkHashAndFilter);
     window.addEventListener('hashchange', checkHashAndFilter);
 
-    // 4. Advanced Image Auto-loader Logic
-    const loaders = document.querySelectorAll('.auto-loader');
+    // 4. Exact Verified Image Manifests (zero 404 probing; includes neon5 & Vinyl32-38.webp)
+    const PORTFOLIO_MANIFEST = {
+      vinyl: [
+        ...Array.from({ length: 6 }, (_, i) => ({ src: `images/vinyl/Vinyl${i + 1}.jpg`, webp: `images/vinyl/Vinyl${i + 1}.webp`, label: 'Vinyl Decal' })),
+        ...Array.from({ length: 3 }, (_, i) => ({ src: `images/vinyl/Vinyl${i + 7}.jpeg`, webp: `images/vinyl/Vinyl${i + 7}.webp`, label: 'Vinyl Decal' })),
+        ...Array.from({ length: 22 }, (_, i) => ({ src: `images/vinyl/Vinyl${i + 10}.jpg`, webp: `images/vinyl/Vinyl${i + 10}.webp`, label: 'Vinyl Decal' })),
+        ...Array.from({ length: 7 }, (_, i) => ({ src: `images/vinyl/Vinyl${i + 32}.webp`, webp: `images/vinyl/Vinyl${i + 32}.webp`, label: 'Vinyl Decal' })),
+        ...Array.from({ length: 4 }, (_, i) => ({ src: `images/car/car${i + 1}.jpg`, webp: `images/car/car${i + 1}.webp`, label: 'Vehicle Wrap' }))
+      ],
+      channel: [
+        ...Array.from({ length: 4 }, (_, i) => ({ src: `images/Channel letters/CL${i + 1}.jpg`, webp: `images/Channel letters/CL${i + 1}.webp`, label: 'Channel Letter' })),
+        ...Array.from({ length: 2 }, (_, i) => ({ src: `images/Channel letters/CL${i + 5}.jpeg`, webp: `images/Channel letters/CL${i + 5}.webp`, label: 'Channel Letter' }))
+      ],
+      neon: [
+        ...Array.from({ length: 4 }, (_, i) => ({ src: `images/neon/Neon${i + 1}.jpg`, webp: `images/neon/Neon${i + 1}.webp`, label: 'Neon Sign' })),
+        { src: 'images/neon/neon5.jpg', webp: 'images/neon/neon5.webp', label: 'Neon Sign' }
+      ],
+      pvc: Array.from({ length: 6 }, (_, i) => ({ src: `images/pvc/pvc${i + 1}.jpg`, webp: `images/pvc/pvc${i + 1}.webp`, label: 'PVC Display' })),
+      lightbox: [
+        ...Array.from({ length: 2 }, (_, i) => ({ src: `images/light box/LB${i + 1}.jpg`, webp: `images/light box/LB${i + 1}.webp`, label: 'Light Box' })),
+        ...Array.from({ length: 2 }, (_, i) => ({ src: `images/light box/LB${i + 3}.jpeg`, webp: `images/light box/LB${i + 3}.webp`, label: 'Light Box' }))
+      ],
+      ada: [
+        ...Array.from({ length: 3 }, (_, i) => ({ src: `images/ada/ada${i + 1}.jpg`, webp: `images/ada/ada${i + 1}.webp`, label: 'ADA Sign' })),
+        ...Array.from({ length: 3 }, (_, i) => ({ src: `images/ada/ada${i + 4}.jpeg`, webp: `images/ada/ada${i + 4}.webp`, label: 'ADA Sign' }))
+      ]
+    };
+
     const INITIAL_DISPLAY_LIMIT = 6;
 
-    loaders.forEach(loader => {
-      const path = loader.getAttribute('data-path');
-      const prefix = loader.getAttribute('data-prefix');
-      const ext = loader.getAttribute('data-ext'); 
-      const parentGrid = loader.closest('.image-grid');
-      const categoryBlock = loader.closest('.category-block');
-      
-      let imgIndex = 1;
-      let isProbing = true;
-      
-      const altExt = (ext.toLowerCase() === '.jpg') ? '.jpeg' : '.jpg';
-      let currentExt = ext;
-      let triedAlternate = false;
+    document.querySelectorAll('.image-grid[data-gallery]').forEach(grid => {
+      const key = grid.getAttribute('data-gallery');
+      const items = PORTFOLIO_MANIFEST[key] || [];
+      const categoryBlock = grid.closest('.category-block');
 
-      function probeNextImage() {
-        if (!isProbing) return;
-        
-        const imgTest = new Image();
-        imgTest.src = `${path}${prefix}${imgIndex}${currentExt}`;
-        
-        imgTest.onload = function() {
-          const wrapper = document.createElement('div');
-          wrapper.className = 'grid-item fade-up'; // Append fade-up class
-          
-          const currentItemsCount = parentGrid.querySelectorAll('.grid-item').length;
-          
-          if (currentItemsCount >= INITIAL_DISPLAY_LIMIT) {
-            wrapper.classList.add('hidden-item');
-            
-            if (!categoryBlock.querySelector('.load-more-btn')) {
-              const btnContainer = document.createElement('div');
-              btnContainer.className = 'load-more-container';
-              
-              const loadMoreBtn = document.createElement('button');
-              loadMoreBtn.className = 'btn-secondary load-more-btn';
-              loadMoreBtn.innerText = 'Load More';
-              
-              loadMoreBtn.onclick = function() {
-                const hiddenItems = parentGrid.querySelectorAll('.hidden-item');
-                hiddenItems.forEach(item => {
-                  item.classList.remove('hidden-item');
-                  // Trigger IntersectionObserver logic for newly visible items
-                  scrollObserver.observe(item);
-                });
-                btnContainer.style.display = 'none';
-              };
-              
-              btnContainer.appendChild(loadMoreBtn);
-              
-              const ctaContainer = categoryBlock.querySelector('.category-cta-container');
-              if (ctaContainer) {
-                categoryBlock.insertBefore(btnContainer, ctaContainer);
-              } else {
-                categoryBlock.appendChild(btnContainer);
-              }
-            }
-          }
+      items.forEach((item, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'grid-item fade-up';
+        if (idx >= INITIAL_DISPLAY_LIMIT) wrapper.classList.add('hidden-item');
 
-          const newImg = document.createElement('img');
-          newImg.src = imgTest.src;
-          
-          let readablePrefix = prefix.replace(/_/g, ' ');
-          if (prefix.toLowerCase() === 'cl') readablePrefix = 'Channel Letter';
-          if (prefix.toLowerCase() === 'lb') readablePrefix = 'Light Box';
-          if (prefix.toLowerCase() === 'pvc') readablePrefix = 'PVC Display';
-          if (prefix.toLowerCase() === 'ada') readablePrefix = 'ADA Sign';
-          if (prefix.toLowerCase() === 'car') readablePrefix = 'Vehicle Wrap';
-          
-          newImg.alt = `Custom ${readablePrefix} Project ${imgIndex}`;
-          newImg.loading = "lazy";
-          
-          const overlay = document.createElement('div');
-          overlay.className = 'grid-overlay';
-          overlay.innerHTML = `
-            <span class="overlay-title">Custom ${readablePrefix}</span>
-            <span class="overlay-desc">NYC Studio Project</span>
-          `;
+        const picture = document.createElement('picture');
+        if (item.webp) {
+          const source = document.createElement('source');
+          source.srcset = item.webp;
+          source.type = 'image/webp';
+          picture.appendChild(source);
+        }
 
-          wrapper.appendChild(newImg);
-          wrapper.appendChild(overlay);
-          parentGrid.insertBefore(wrapper, loader);
-          
-          // Observe the new wrapper for the fade-up effect if it's not hidden
-          if (!wrapper.classList.contains('hidden-item')) {
-            scrollObserver.observe(wrapper);
-          }
-          
-          imgIndex++;
-          currentExt = ext; 
-          triedAlternate = false; 
-          probeNextImage();
-        };
-        
-        imgTest.onerror = function() {
-          if (!triedAlternate) {
-            triedAlternate = true;
-            currentExt = altExt;
-            probeNextImage();
-          } else {
-            isProbing = false;
-            loader.remove();
-          }
-        };
-      }
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = `Custom ${item.label} Project ${idx + 1}`;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        picture.appendChild(img);
 
-      if (path && prefix && ext) {
-        probeNextImage();
+        const overlay = document.createElement('div');
+        overlay.className = 'grid-overlay';
+        overlay.innerHTML = `
+          <span class="overlay-title">Custom ${item.label}</span>
+          <span class="overlay-desc">Brooklyn Studio Project</span>
+        `;
+
+        wrapper.appendChild(picture);
+        wrapper.appendChild(overlay);
+        grid.appendChild(wrapper);
+
+        if (!wrapper.classList.contains('hidden-item')) {
+          scrollObserver.observe(wrapper);
+        }
+      });
+
+      const hiddenCount = items.length - INITIAL_DISPLAY_LIMIT;
+      if (hiddenCount > 0 && categoryBlock) {
+        const btnContainer = document.createElement('div');
+        btnContainer.className = 'load-more-container';
+
+        const loadMoreBtn = document.createElement('button');
+        loadMoreBtn.type = 'button';
+        loadMoreBtn.className = 'btn-secondary load-more-btn';
+        loadMoreBtn.textContent = `Load More (${hiddenCount} more)`;
+
+        loadMoreBtn.addEventListener('click', () => {
+          grid.querySelectorAll('.hidden-item').forEach(item => {
+            item.classList.remove('hidden-item');
+            scrollObserver.observe(item);
+          });
+          btnContainer.style.display = 'none';
+        });
+
+        btnContainer.appendChild(loadMoreBtn);
+        const ctaContainer = categoryBlock.querySelector('.category-cta-container');
+        if (ctaContainer) categoryBlock.insertBefore(btnContainer, ctaContainer);
+        else categoryBlock.appendChild(btnContainer);
       }
     });
+
+    // 5. Inline Quote Form Submission (fixes previous broken GET + file upload)
+    const portfolioForm = document.getElementById('quote-request-form');
+    if (portfolioForm) {
+      portfolioForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('request-quote-submit');
+        const originalText = submitBtn.textContent;
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+
+        const formData = {
+          service: document.getElementById('serviceSelect').value,
+          name: document.getElementById('nameInfo').value,
+          email: document.getElementById('emailInfo').value,
+          phone: document.getElementById('phoneInfo').value,
+          message: document.getElementById('projectNotes').value.trim() || 'Submitted from portfolio page.'
+        };
+
+        try {
+          const response = await fetch('https://cheaper-quotes.cheaperbrothersnyc.workers.dev', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+          });
+
+          if (response.ok) {
+            window.location.href = 'thank-you.html';
+          } else {
+            alert('Oops! Something went wrong. Please try again or email info@cheaperbrothers.com.');
+          }
+        } catch (error) {
+          alert('Network error. Please check your connection and try again.');
+        } finally {
+          submitBtn.textContent = originalText;
+          submitBtn.disabled = false;
+        }
+      });
+    }
   })();
   </script>
 </body>

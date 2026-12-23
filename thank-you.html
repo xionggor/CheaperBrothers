@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
     <title>Request Received | Cheaper Brothers Inc.</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="common.css">
     <style>
         :root { 
@@ -21,12 +23,18 @@
         .sub-title {
             font-family: "Inter", sans-serif;
             font-size: 1rem;
-            letter-spacing: 0.1em;
-            color: rgba(255, 255, 255, 0.9); 
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.92); 
             margin-top: 15px;
             font-weight: 300;
-            line-height: 1.6;
+            line-height: 1.7;
             padding: 0 20px;
+            max-width: 700px;
+        }
+        .sub-title a {
+            color: #f4c754;
+            text-decoration: underline;
+            text-underline-offset: 3px;
         }
 
         /* New Minimalist Button to return to site */
@@ -49,6 +57,15 @@
 
         #font-loader { position: absolute; opacity: 0; pointer-events: none; font-family: "Manufacturing Consent"; }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18410327595"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'AW-18410327595');
+    </script>
 </head>
 <body>
 
@@ -60,8 +77,9 @@
         <canvas id="fuzzy-text-2"></canvas>
         
         <div class="sub-title">
-            Your quote request has been received.<br>
-            Our team will review your details and contact you shortly.
+            Your quote request is in — we're on it.<br>
+            Expect a reply within 2 hours during business hours (9am–5pm ET).<br>
+            Need it urgent? Call <a href="tel:+19178606506">(917) 860-6506</a>.
         </div>
 
         <a href="main.html" class="action-btn">Return to Homepage</a>
@@ -72,7 +90,7 @@
 <script>
     document.body.insertAdjacentHTML('beforeend',
       '<footer class="global-footer" style="margin-bottom: 30px; position: relative; z-index: 10; text-align: center;">' +
-        '<span style="color: rgba(255, 255, 255, 0.5); font-size: 0.75rem; font-family: \'Inter\', sans-serif; letter-spacing: 0.1em;">CHEAPER BROTHERS CO.</span>' +
+        '<span style="color: rgba(255, 255, 255, 0.85); font-size: 0.75rem; font-family: \'Inter\', sans-serif; letter-spacing: 0.1em;">CHEAPER BROTHERS INC.</span>' +
       '</footer>'
     );
 

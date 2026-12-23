@@ -4,7 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us — Cheaper Brothers Inc.</title>
-  <meta name="description" content="Request a free quote for branding, graphic design, custom printing, signage and nationwide delivery. Installation available in New York City only." />
+  <meta name="description" content="Get a free quote in 2 hours for branding, graphic design, custom printing, signage, and nationwide U.S. delivery. Pro installation in New York City only." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://cheaperbrothers.com/contact.html" />
+  <meta property="og:title" content="Get a Free Quote — Cheaper Brothers Inc." />
+  <meta property="og:description" content="Quotes within 2 hours (9am–5pm ET). Branding, design, custom print, and signage — shipped nationwide, installed in NYC." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cheaperbrothers.com/contact.html" />
+  <meta property="og:image" content="https://cheaperbrothers.com/images/title/title1.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -307,7 +314,6 @@
   <link rel="stylesheet" href="site-header.css">
   <script defer src="site-header.js"></script>
 </head>
-</head>
 <body>
 
   <!-- Top Bar -->
@@ -353,8 +359,8 @@
   <section class="contact-section">
     <div class="container">
       <div class="section-header">
-        <h1>Let's Work Together</h1>
-        <span class="mono label">Get in touch</span>
+        <h1>Let's Build Your Next Project</h1>
+        <span class="mono label">2-hour quote response</span>
       </div>
 
       <div class="contact-grid">
@@ -362,11 +368,11 @@
           <!-- 核心修改区：添加了 ID 以便 JS 拦截读取 -->
           <form action="#" method="POST" id="contact-page-form">
             <div class="form-row">
-              <input type="text" id="contact-name" class="form-control" placeholder="Your name" required>
-              <input type="email" id="contact-email" class="form-control" placeholder="Email address" required>
+              <input type="text" id="contact-name" class="form-control" placeholder="Your name" aria-label="Your name" required>
+              <input type="email" id="contact-email" class="form-control" placeholder="Email address" aria-label="Email address" required>
             </div>
             <div class="form-row">
-              <select id="contact-service" class="form-control" required>
+              <select id="contact-service" class="form-control" aria-label="Service" required>
                 <option value="" disabled selected>Select a Service</option>
                 <option value="Branding &amp; Graphic Design">Branding &amp; Graphic Design</option>
                 <option value="Full-Service Project">Full-Service Project</option>
@@ -375,18 +381,19 @@
                 <option value="Signage">Custom Signage</option>
                 <option value="Light Box">Light Box</option>
                 <option value="Custom Neon">Custom Neon Sign</option>
-                <option value="Channel Letters">Channel Letters</option>
+                <option value="Channel Letters">Channel Letters / Metal &amp; Acrylic</option>
+                <option value="ADA Signs">ADA Signs with Braille</option>
                 <option value="Other">Other / Custom</option>
               </select>
               <input type="text" id="contact-dimensions" class="form-control" placeholder="Dimensions (if applicable)" aria-label="Dimensions (optional)">
             </div>
             <div class="form-group">
-              <input type="tel" id="contact-phone" class="form-control" placeholder="Phone (optional)">
+              <input type="tel" id="contact-phone" class="form-control" placeholder="Phone (optional)" aria-label="Phone (optional)">
             </div>
             <div class="form-group">
-              <textarea id="contact-message" class="form-control" placeholder="Tell us about your business, design goals, artwork, print needs, and delivery or NYC installation requirements." required></textarea>
+              <textarea id="contact-message" class="form-control" placeholder="Share your business name, goals, approximate size or quantity, timeline, and whether you need U.S. shipping or NYC installation." aria-label="Project details" required></textarea>
             </div>
-            <button type="submit" class="submit-btn">Send Request</button>
+            <button type="submit" class="submit-btn">Send Free Quote Request</button>
           </form>
         </div>
 
@@ -404,13 +411,13 @@
           </div>
           <div class="info-block">
             <span class="mono label">Instagram</span>
-            <a href="https://www.instagram.com/cheaperbrothers" target="_blank" style="text-decoration: underline;">@cheaperbrothers</a>
+            <a href="https://www.instagram.com/cheaperbrothers" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">@cheaperbrothers</a>
           </div>
           <div class="info-block">
-            <span class="mono label">Location & SLA</span>
+            <span class="mono label">Location &amp; Hours</span>
             <p>
               Brooklyn, NY<br>
-              <strong>Quotes:</strong> Within 2 hours (9am - 5pm)<br>
+              <strong>Quotes:</strong> Within 2 hours (9am–5pm ET)<br>
               <strong>Delivery:</strong> Nationwide (U.S.)<br>
               <strong>Installation:</strong> NYC only; same-day available
             </p>
@@ -431,14 +438,23 @@
     document.addEventListener("DOMContentLoaded", function() {
       const contactForm = document.getElementById('contact-page-form');
       if (contactForm) {
-        // The branding page links here with a fixed, allowlisted service value.
-        const requestedService = new URLSearchParams(window.location.search).get('service');
-        const launchServices = {
+        // Preselect service from an allowlisted query parameter.
+        const requestedService = (new URLSearchParams(window.location.search).get('service') || '').toLowerCase();
+        const serviceAllowlist = {
           branding: 'Branding & Graphic Design',
-          launch: 'Full-Service Project'
+          launch: 'Full-Service Project',
+          vinyl: 'Vinyl Decals',
+          pvc: 'Printing',
+          digital: 'Printing',
+          signage: 'Signage',
+          lightbox: 'Light Box',
+          neon: 'Custom Neon',
+          channel: 'Channel Letters',
+          ada: 'ADA Signs',
+          other: 'Other'
         };
-        if (Object.prototype.hasOwnProperty.call(launchServices, requestedService)) {
-          document.getElementById('contact-service').value = launchServices[requestedService];
+        if (Object.prototype.hasOwnProperty.call(serviceAllowlist, requestedService)) {
+          document.getElementById('contact-service').value = serviceAllowlist[requestedService];
         }
         contactForm.addEventListener('submit', async (e) => {
           e.preventDefault();
