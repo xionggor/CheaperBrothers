@@ -1,11 +1,45 @@
 {
   "categories": [
-    { "id": "all", "label": "All Products" },
-    { "id": "banners", "label": "Banners" },
-    { "id": "adhesive", "label": "Adhesive Vinyl" },
-    { "id": "rigid", "label": "Rigid Signs" },
-    { "id": "oversized", "label": "Oversized Panels" },
-    { "id": "misc", "label": "Hardware & Misc" }
+    {
+      "id": "all",
+      "label": "All Products"
+    },
+    {
+      "id": "banners",
+      "label": "Banners"
+    },
+    {
+      "id": "adhesive",
+      "label": "Adhesive Vinyl"
+    },
+    {
+      "id": "rigid",
+      "label": "Rigid Signs"
+    },
+    {
+      "id": "oversized",
+      "label": "Oversized Panels"
+    },
+    {
+      "id": "marketing",
+      "label": "Marketing Print"
+    },
+    {
+      "id": "stickers",
+      "label": "Stickers & Labels"
+    },
+    {
+      "id": "packaging",
+      "label": "Boxes & Packaging"
+    },
+    {
+      "id": "apparel",
+      "label": "Apparel & Promo"
+    },
+    {
+      "id": "misc",
+      "label": "Hardware & Misc"
+    }
   ],
   "products": [
     {
@@ -23,16 +57,93 @@
       "maxH": 7200,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,12],[24,36],[36,72],[48,96]],
+      "presets": [
+        [
+          12,
+          12
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          72
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "sizeNote": "Seamless up to 10' × 165'; larger banners are heat-welded. Custom sizes start at 8\" × 8\".",
       "fields": [
-        { "id": "material", "label": "Material / Weight", "choices": ["13 oz Matte Vinyl", "15 oz Smooth Vinyl", "18 oz Heavy-Duty Blockout"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
-        { "id": "hems", "label": "Hems & Pole Pockets", "choices": ["1\" Heat-Welded Hems (Included)", "Trimmed Flush (No Hem)", "2\" Pole Pockets — Top & Bottom", "2\" Pole Pockets — Top Only", "2\" Pole Pockets — Bottom Only", "2\" Pole Pockets — Left & Right", "3\" Pole Pockets — Top & Bottom", "3\" Pole Pockets — Top Only"] },
-        { "id": "grommets", "label": "Grommets", "choices": ["Every 2–3 ft (Standard)", "Corners Only", "No Grommets", "Custom Placement (specify in notes)"] },
-        { "id": "extras", "label": "Wind Slits / Color Match", "choices": ["None", "Wind Slits", "Color Matching", "Wind Slits + Color Matching"] }
+        {
+          "id": "material",
+          "label": "Material / Weight",
+          "choices": [
+            "13 oz Matte Vinyl",
+            "15 oz Smooth Vinyl",
+            "18 oz Heavy-Duty Blockout"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        },
+        {
+          "id": "hems",
+          "label": "Hems & Pole Pockets",
+          "choices": [
+            "1\" Heat-Welded Hems (Included)",
+            "Trimmed Flush (No Hem)",
+            "2\" Pole Pockets — Top & Bottom",
+            "2\" Pole Pockets — Top Only",
+            "2\" Pole Pockets — Bottom Only",
+            "2\" Pole Pockets — Left & Right",
+            "3\" Pole Pockets — Top & Bottom",
+            "3\" Pole Pockets — Top Only"
+          ]
+        },
+        {
+          "id": "grommets",
+          "label": "Grommets",
+          "choices": [
+            "Every 2–3 ft (Standard)",
+            "Corners Only",
+            "No Grommets",
+            "Custom Placement (specify in notes)"
+          ]
+        },
+        {
+          "id": "extras",
+          "label": "Wind Slits / Color Match",
+          "choices": [
+            "None",
+            "Wind Slits",
+            "Color Matching",
+            "Wind Slits + Color Matching"
+          ]
+        }
       ],
-      "noteHint": "e.g., rush date, custom grommet spacing, Pantone color match, or seam placement"
+      "noteHint": "e.g., rush date, custom grommet spacing, Pantone color match, or seam placement",
+      "keywords": [
+        "banner",
+        "scrim",
+        "outdoor",
+        "hanging",
+        "grommet",
+        "pole pocket",
+        "3x2",
+        "2x3",
+        "4x8",
+        "event",
+        "grand opening",
+        "sale"
+      ]
     },
     {
       "id": "mesh-banner",
@@ -49,15 +160,78 @@
       "maxH": 7200,
       "defaultW": 36,
       "defaultH": 72,
-      "presets": [[24,36],[36,72],[48,96],[72,144]],
+      "presets": [
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          72
+        ],
+        [
+          48,
+          96
+        ],
+        [
+          72,
+          144
+        ]
+      ],
       "sizeNote": "Matte UV print on perforated mesh for high-wind outdoor installs. Larger runs are welded.",
       "fields": [
-        { "id": "material", "label": "Material / Weight", "choices": ["Standard 8 oz Mesh Vinyl (70/30 Perf)", "Heavy-Duty 10 oz Mesh Vinyl"] },
-        { "id": "hems", "label": "Hems & Pole Pockets", "choices": ["Heat-Welded Reinforced Hems (Included)", "2\" Pole Pockets — Top", "2\" Pole Pockets — Left & Right", "2\" Pole Pockets — Top & Bottom", "3\" Pole Pockets — Top", "3\" Pole Pockets — Top & Bottom", "Trimmed Flush (No Hem)"] },
-        { "id": "grommets", "label": "Grommets", "choices": ["Every 2–3 ft (Standard)", "Corners Only", "No Grommets", "Custom Placement (specify in notes)"] },
-        { "id": "extras", "label": "Wind Slits / Welding", "choices": ["None", "Wind Slits", "Welded Perimeter / Seams", "Wind Slits + Welding"] }
+        {
+          "id": "material",
+          "label": "Material / Weight",
+          "choices": [
+            "Standard 8 oz Mesh Vinyl (70/30 Perf)",
+            "Heavy-Duty 10 oz Mesh Vinyl"
+          ]
+        },
+        {
+          "id": "hems",
+          "label": "Hems & Pole Pockets",
+          "choices": [
+            "Heat-Welded Reinforced Hems (Included)",
+            "2\" Pole Pockets — Top",
+            "2\" Pole Pockets — Left & Right",
+            "2\" Pole Pockets — Top & Bottom",
+            "3\" Pole Pockets — Top",
+            "3\" Pole Pockets — Top & Bottom",
+            "Trimmed Flush (No Hem)"
+          ]
+        },
+        {
+          "id": "grommets",
+          "label": "Grommets",
+          "choices": [
+            "Every 2–3 ft (Standard)",
+            "Corners Only",
+            "No Grommets",
+            "Custom Placement (specify in notes)"
+          ]
+        },
+        {
+          "id": "extras",
+          "label": "Wind Slits / Welding",
+          "choices": [
+            "None",
+            "Wind Slits",
+            "Welded Perimeter / Seams",
+            "Wind Slits + Welding"
+          ]
+        }
       ],
-      "noteHint": "e.g., fence tie spacing, scaffolding wrap dimensions, or wind slit locations"
+      "noteHint": "e.g., fence tie spacing, scaffolding wrap dimensions, or wind slit locations",
+      "keywords": [
+        "mesh",
+        "fence",
+        "scaffolding",
+        "wind",
+        "perforated",
+        "construction",
+        "outdoor"
+      ]
     },
     {
       "id": "retractable-banner",
@@ -69,10 +243,36 @@
       "specTag": "33\" × 81\" Display",
       "type": "variant",
       "fields": [
-        { "id": "package", "label": "Stand & Package", "choices": ["Economy Stand + Print + Carry Bag (33\" × 81\")", "Premium Heavy-Duty Stand + Print + Bag (33\" × 81\")", "Replacement Graphic Only (33\" × 81\")"] },
-        { "id": "material", "label": "Graphic Stock", "choices": ["Anti-Curl Matte PET Film", "No-Curl Smooth Blockout"] }
+        {
+          "id": "package",
+          "label": "Stand & Package",
+          "choices": [
+            "Economy Stand + Print + Carry Bag (33\" × 81\")",
+            "Premium Heavy-Duty Stand + Print + Bag (33\" × 81\")",
+            "Replacement Graphic Only (33\" × 81\")"
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Graphic Stock",
+          "choices": [
+            "Anti-Curl Matte PET Film",
+            "No-Curl Smooth Blockout"
+          ]
+        }
       ],
-      "noteHint": "e.g., event date, matching set quantity, or custom width/height request"
+      "noteHint": "e.g., event date, matching set quantity, or custom width/height request",
+      "keywords": [
+        "retractable",
+        "roll up",
+        "rollup",
+        "pull up",
+        "banner stand",
+        "trade show",
+        "pop up",
+        "expo",
+        "stand"
+      ]
     },
     {
       "id": "vinyl-poster",
@@ -88,12 +288,57 @@
       "maxH": 1800,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[18,24],[24,36],[36,48],[48,72]],
-      "fields": [
-        { "id": "material", "label": "Material", "choices": ["14 mil PVC Popup (Glare-Free Matte UV)", "13 oz Standard Vinyl (Matte UV)", "13 oz Standard Vinyl (Gloss UV)", "200 GSM / 8 mil Semi-Gloss Poster"] },
-        { "id": "lamination", "label": "Lamination / Finish", "choices": ["None (Standard)", "Matte Lamination", "Gloss Lamination", "Dry-Erase Lamination"] }
+      "presets": [
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          72
+        ]
       ],
-      "noteHint": "e.g., snap-frame fit, dry-erase menu use, or multiple artwork versions"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Material",
+          "choices": [
+            "14 mil PVC Popup (Glare-Free Matte UV)",
+            "13 oz Standard Vinyl (Matte UV)",
+            "13 oz Standard Vinyl (Gloss UV)",
+            "200 GSM / 8 mil Semi-Gloss Poster"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Lamination / Finish",
+          "choices": [
+            "None (Standard)",
+            "Matte Lamination",
+            "Gloss Lamination",
+            "Dry-Erase Lamination"
+          ]
+        }
+      ],
+      "noteHint": "e.g., snap-frame fit, dry-erase menu use, or multiple artwork versions",
+      "keywords": [
+        "poster",
+        "posters",
+        "print",
+        "indoor",
+        "wall poster",
+        "promo",
+        "dry erase",
+        "menu poster"
+      ]
     },
     {
       "id": "backlit-film",
@@ -110,13 +355,53 @@
       "maxH": 500,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[18,24],[24,36],[36,48],[48,72]],
+      "presets": [
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          72
+        ]
+      ],
       "sizeNote": "Non-adhesive translucent stock for interior LED light boxes. Oversized panels may be paneled or confirmed in quote.",
       "fields": [
-        { "id": "material", "label": "Film Thickness", "choices": ["Standard 7.5 mil Semi-Matte Backlit Film", "Heavy-Duty 10 mil Matte Backlit Film"] },
-        { "id": "finish", "label": "Protective Finish", "choices": ["Standard (No Lamination)", "Matte Protective Lamination"] }
+        {
+          "id": "material",
+          "label": "Film Thickness",
+          "choices": [
+            "Standard 7.5 mil Semi-Matte Backlit Film",
+            "Heavy-Duty 10 mil Matte Backlit Film"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Protective Finish",
+          "choices": [
+            "Standard (No Lamination)",
+            "Matte Protective Lamination"
+          ]
+        }
       ],
-      "noteHint": "e.g., visible vs. full insert frame size, double-strike color density"
+      "noteHint": "e.g., visible vs. full insert frame size, double-strike color density",
+      "keywords": [
+        "backlit",
+        "lightbox",
+        "light box",
+        "menu board",
+        "snap frame",
+        "translucent",
+        "led"
+      ]
     },
     {
       "id": "step-and-repeat",
@@ -128,11 +413,45 @@
       "specTag": "8'×8' / 8'×10' / 10'×10'",
       "type": "variant",
       "fields": [
-        { "id": "size", "label": "Backdrop Size", "choices": ["7'11\" × 7'11\" (approx. 8' × 8') + Stand & Bag", "10' × 7'11\" (approx. 8' × 10') + Stand & Bag", "10' × 10' Backdrop + Stand & Bag", "Graphic Only — 7'11\" × 7'11\"", "Graphic Only — 10' × 7'11\"", "Custom Size (specify in notes)"] },
-        { "id": "material", "label": "Material", "choices": ["9 oz Wrinkle-Free Matte Fabric (Dye-Sub)", "13 oz Matte Anti-Glare Vinyl"] },
-        { "id": "pockets", "label": "Finishing", "choices": ["3\" Pole Pockets — Top & Bottom", "Grommets / Custom (specify in notes)"] }
+        {
+          "id": "size",
+          "label": "Backdrop Size",
+          "choices": [
+            "7'11\" × 7'11\" (approx. 8' × 8') + Stand & Bag",
+            "10' × 7'11\" (approx. 8' × 10') + Stand & Bag",
+            "10' × 10' Backdrop + Stand & Bag",
+            "Graphic Only — 7'11\" × 7'11\"",
+            "Graphic Only — 10' × 7'11\"",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Material",
+          "choices": [
+            "9 oz Wrinkle-Free Matte Fabric (Dye-Sub)",
+            "13 oz Matte Anti-Glare Vinyl"
+          ]
+        },
+        {
+          "id": "pockets",
+          "label": "Finishing",
+          "choices": [
+            "3\" Pole Pockets — Top & Bottom",
+            "Grommets / Custom (specify in notes)"
+          ]
+        }
       ],
-      "noteHint": "e.g., event date, logo repeat layout help, or custom backdrop dimensions"
+      "noteHint": "e.g., event date, logo repeat layout help, or custom backdrop dimensions",
+      "keywords": [
+        "step and repeat",
+        "backdrop",
+        "logo wall",
+        "media wall",
+        "red carpet",
+        "event",
+        "stand"
+      ]
     },
     {
       "id": "backlit-banner",
@@ -148,14 +467,69 @@
       "maxH": 3600,
       "defaultW": 36,
       "defaultH": 72,
-      "presets": [[24,36],[36,72],[48,96],[48,144]],
-      "fields": [
-        { "id": "material", "label": "Substrate", "choices": ["Heavyweight Translucent Backlit Scrim (Semi-Matte)", "Heavy-Duty Exterior Flex Face"] },
-        { "id": "edge", "label": "Edge Finishing", "choices": ["Standard Cut (Flush for Cabinet Frame)", "Welded Perimeter"] },
-        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Custom Placement (specify in notes)"] },
-        { "id": "extras", "label": "Extras", "choices": ["None", "Color Matching", "Welding + Color Matching"] }
+      "presets": [
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          72
+        ],
+        [
+          48,
+          96
+        ],
+        [
+          48,
+          144
+        ]
       ],
-      "noteHint": "e.g., cabinet visible opening vs. wrap allowance, bleed margin needed"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Substrate",
+          "choices": [
+            "Heavyweight Translucent Backlit Scrim (Semi-Matte)",
+            "Heavy-Duty Exterior Flex Face"
+          ]
+        },
+        {
+          "id": "edge",
+          "label": "Edge Finishing",
+          "choices": [
+            "Standard Cut (Flush for Cabinet Frame)",
+            "Welded Perimeter"
+          ]
+        },
+        {
+          "id": "grommets",
+          "label": "Grommets",
+          "choices": [
+            "No Grommets",
+            "Every 2–3 ft",
+            "Custom Placement (specify in notes)"
+          ]
+        },
+        {
+          "id": "extras",
+          "label": "Extras",
+          "choices": [
+            "None",
+            "Color Matching",
+            "Welding + Color Matching"
+          ]
+        }
+      ],
+      "noteHint": "e.g., cabinet visible opening vs. wrap allowance, bleed margin needed",
+      "keywords": [
+        "backlit",
+        "flex face",
+        "light box",
+        "illuminated",
+        "sign cabinet",
+        "exterior"
+      ]
     },
     {
       "id": "x-frame-banner",
@@ -167,11 +541,39 @@
       "specTag": "32\" × 72\" / 2'9\" × 6'",
       "type": "variant",
       "fields": [
-        { "id": "package", "label": "Package", "choices": ["Full Kit (X-Frame Stand + Print + Carry Bag)", "Replacement Graphic Only (No Stand)"] },
-        { "id": "size", "label": "Size", "choices": ["32\" × 72\" (2'9\" × 6' Standard)", "Custom Size (specify in notes)"] },
-        { "id": "material", "label": "Material", "choices": ["13 oz Smooth Matte Vinyl"] }
+        {
+          "id": "package",
+          "label": "Package",
+          "choices": [
+            "Full Kit (X-Frame Stand + Print + Carry Bag)",
+            "Replacement Graphic Only (No Stand)"
+          ]
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "choices": [
+            "32\" × 72\" (2'9\" × 6' Standard)",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Material",
+          "choices": [
+            "13 oz Smooth Matte Vinyl"
+          ]
+        }
       ],
-      "noteHint": "e.g., event deadline or multiple graphic designs"
+      "noteHint": "e.g., event deadline or multiple graphic designs",
+      "keywords": [
+        "x-frame",
+        "xframe",
+        "x banner",
+        "stand",
+        "tripod banner",
+        "trade show"
+      ]
     },
     {
       "id": "fabric-banner",
@@ -187,13 +589,65 @@
       "maxH": 1800,
       "defaultW": 36,
       "defaultH": 72,
-      "presets": [[24,36],[36,72],[48,96],[96,96]],
-      "fields": [
-        { "id": "material", "label": "Fabric Type", "choices": ["6.8 oz Standard Polyester Knit (Matte)", "8.8 oz Premium Stretch Display Fabric (2-Way Stretch)"] },
-        { "id": "hems", "label": "Finishing", "choices": ["Free Sewn Hems", "Pole Pockets — Top & Bottom", "Pole Pockets — Top Only", "Trimmed Edge"] },
-        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Corners Only", "Custom Placement (specify in notes)"] }
+      "presets": [
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          72
+        ],
+        [
+          48,
+          96
+        ],
+        [
+          96,
+          96
+        ]
       ],
-      "noteHint": "e.g., trade show frame type, silicone edge / velcro requests"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Fabric Type",
+          "choices": [
+            "6.8 oz Standard Polyester Knit (Matte)",
+            "8.8 oz Premium Stretch Display Fabric (2-Way Stretch)"
+          ]
+        },
+        {
+          "id": "hems",
+          "label": "Finishing",
+          "choices": [
+            "Free Sewn Hems",
+            "Pole Pockets — Top & Bottom",
+            "Pole Pockets — Top Only",
+            "Trimmed Edge"
+          ]
+        },
+        {
+          "id": "grommets",
+          "label": "Grommets",
+          "choices": [
+            "No Grommets",
+            "Every 2–3 ft",
+            "Corners Only",
+            "Custom Placement (specify in notes)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., trade show frame type, silicone edge / velcro requests",
+      "keywords": [
+        "fabric",
+        "cloth",
+        "polyester",
+        "stretch",
+        "dye sub",
+        "trade show",
+        "booth",
+        "backdrop"
+      ]
     },
     {
       "id": "canvas-banner",
@@ -209,13 +663,52 @@
       "maxH": 1800,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[18,24],[24,36],[36,48],[48,72]],
+      "presets": [
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          72
+        ]
+      ],
       "sizeNote": "Shipped rolled and unstretched. Leave extra border allowance in notes if stretching over bars.",
       "fields": [
-        { "id": "material", "label": "Canvas Finish", "choices": ["15 mil / 11 oz Matte Artist Canvas", "15 mil / 11 oz Semi-Gloss Poly-Cotton Canvas"] },
-        { "id": "edge", "label": "Edge Finishing", "choices": ["Trimmed Edge (Rolled)", "Extra White Bleed for Stretching", "Pole Pockets or Grommets"] }
+        {
+          "id": "material",
+          "label": "Canvas Finish",
+          "choices": [
+            "15 mil / 11 oz Matte Artist Canvas",
+            "15 mil / 11 oz Semi-Gloss Poly-Cotton Canvas"
+          ]
+        },
+        {
+          "id": "edge",
+          "label": "Edge Finishing",
+          "choices": [
+            "Trimmed Edge (Rolled)",
+            "Extra White Bleed for Stretching",
+            "Pole Pockets or Grommets"
+          ]
+        }
       ],
-      "noteHint": "e.g., mirrored bleed width for framing, gallery hang requirements"
+      "noteHint": "e.g., mirrored bleed width for framing, gallery hang requirements",
+      "keywords": [
+        "canvas",
+        "art print",
+        "gallery",
+        "rolled canvas",
+        "wall art"
+      ]
     },
     {
       "id": "vehicle-wrap",
@@ -232,13 +725,59 @@
       "maxH": 200,
       "defaultW": 60,
       "defaultH": 120,
-      "presets": [[24,36],[48,24],[60,48],[60,120]],
+      "presets": [
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          24
+        ],
+        [
+          60,
+          48
+        ],
+        [
+          60,
+          120
+        ]
+      ],
       "sizeNote": "Print-only cast wrap panels. Need wrap design or NYC-only installation? Check the box in your quote list.",
       "fields": [
-        { "id": "material", "label": "Cast Film Brand", "choices": ["3M IJ180C (Air-Release Cast, 4 mil w/ lam)", "Avery 1105 (Air-Release Cast, 4 mil w/ lam)"] },
-        { "id": "lamination", "label": "Overlaminate", "choices": ["Cast Gloss Lamination", "Cast Matte Lamination", "Standard Gloss Lamination", "Standard Matte Lamination", "Luster / Satin Lamination", "Unlaminated"] }
+        {
+          "id": "material",
+          "label": "Cast Film Brand",
+          "choices": [
+            "3M IJ180C (Air-Release Cast, 4 mil w/ lam)",
+            "Avery 1105 (Air-Release Cast, 4 mil w/ lam)"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Overlaminate",
+          "choices": [
+            "Cast Gloss Lamination",
+            "Cast Matte Lamination",
+            "Standard Gloss Lamination",
+            "Standard Matte Lamination",
+            "Luster / Satin Lamination",
+            "Unlaminated"
+          ]
+        }
       ],
-      "noteHint": "e.g., vehicle year/make/model, panel overlap/bleed, partial vs. full wrap"
+      "noteHint": "e.g., vehicle year/make/model, panel overlap/bleed, partial vs. full wrap",
+      "keywords": [
+        "car wrap",
+        "vehicle wrap",
+        "van wrap",
+        "truck wrap",
+        "fleet",
+        "auto",
+        "3m",
+        "avery",
+        "cast vinyl"
+      ]
     },
     {
       "id": "one-way-window",
@@ -255,12 +794,52 @@
       "maxH": 200,
       "defaultW": 36,
       "defaultH": 60,
-      "presets": [[24,36],[36,60],[48,84],[60,96]],
-      "fields": [
-        { "id": "material", "label": "Perforation Ratio", "choices": ["70/30 Perforation (6 mil, richer print)", "50/50 Perforation (6 mil, higher visibility inside)"] },
-        { "id": "lamination", "label": "Overlaminate", "choices": ["Unlaminated (Standard)", "Optically Clear Laminate (up to 54\" wide)"] }
+      "presets": [
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          60
+        ],
+        [
+          48,
+          84
+        ],
+        [
+          60,
+          96
+        ]
       ],
-      "noteHint": "e.g., exact pane-by-pane sizes, tiling overlaps, NYC install request"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Perforation Ratio",
+          "choices": [
+            "70/30 Perforation (6 mil, richer print)",
+            "50/50 Perforation (6 mil, higher visibility inside)"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Overlaminate",
+          "choices": [
+            "Unlaminated (Standard)",
+            "Optically Clear Laminate (up to 54\" wide)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., exact pane-by-pane sizes, tiling overlaps, NYC install request",
+      "keywords": [
+        "window perf",
+        "one way",
+        "perforated",
+        "storefront",
+        "glass",
+        "mesh window",
+        "privacy"
+      ]
     },
     {
       "id": "premium-adhesive-vinyl",
@@ -277,13 +856,66 @@
       "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[18,24],[24,36],[36,60],[48,96]],
-      "fields": [
-        { "id": "material", "label": "Vinyl Brand / Film", "choices": ["Briteline 3.2 mil (Permanent)", "3M IJ35C 3.2 mil (Air-Release)"] },
-        { "id": "lamination", "label": "Lamination", "choices": ["Unlaminated", "Matte Lamination", "Gloss Lamination", "Luster Lamination"] },
-        { "id": "cut", "label": "Cutting / Color Match", "choices": ["Square Cut", "Custom Contour / Kiss Cut", "Square Cut + Color Match", "Contour Cut + Color Match"] }
+      "presets": [
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          60
+        ],
+        [
+          48,
+          96
+        ]
       ],
-      "noteHint": "e.g., indoor wall vs. outdoor window, multiple panel dimensions, tiling"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Vinyl Brand / Film",
+          "choices": [
+            "Briteline 3.2 mil (Permanent)",
+            "3M IJ35C 3.2 mil (Air-Release)"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Lamination",
+          "choices": [
+            "Unlaminated",
+            "Matte Lamination",
+            "Gloss Lamination",
+            "Luster Lamination"
+          ]
+        },
+        {
+          "id": "cut",
+          "label": "Cutting / Color Match",
+          "choices": [
+            "Square Cut",
+            "Custom Contour / Kiss Cut",
+            "Square Cut + Color Match",
+            "Contour Cut + Color Match"
+          ]
+        }
+      ],
+      "noteHint": "e.g., indoor wall vs. outdoor window, multiple panel dimensions, tiling",
+      "keywords": [
+        "adhesive",
+        "vinyl",
+        "decal",
+        "sticker",
+        "wall graphic",
+        "window decal",
+        "storefront",
+        "3m",
+        "briteline"
+      ]
     },
     {
       "id": "static-cling",
@@ -299,12 +931,52 @@
       "maxH": 200,
       "defaultW": 18,
       "defaultH": 24,
-      "presets": [[12,18],[18,24],[24,36],[36,48]],
-      "fields": [
-        { "id": "material", "label": "Cling Film", "choices": ["7 mil White Static Cling", "7 mil Clear Static Cling (Inside Glass)"] },
-        { "id": "cut", "label": "Cut Style", "choices": ["Square Cut", "Custom Contour Cut"] }
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ]
       ],
-      "noteHint": "e.g., mounted inside glass facing out vs. outside facing out"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Cling Film",
+          "choices": [
+            "7 mil White Static Cling",
+            "7 mil Clear Static Cling (Inside Glass)"
+          ]
+        },
+        {
+          "id": "cut",
+          "label": "Cut Style",
+          "choices": [
+            "Square Cut",
+            "Custom Contour Cut"
+          ]
+        }
+      ],
+      "noteHint": "e.g., mounted inside glass facing out vs. outside facing out",
+      "keywords": [
+        "static cling",
+        "cling",
+        "window cling",
+        "reusable",
+        "no glue",
+        "glass",
+        "seasonal"
+      ]
     },
     {
       "id": "backlit-vinyl",
@@ -320,12 +992,50 @@
       "maxH": 200,
       "defaultW": 24,
       "defaultH": 48,
-      "presets": [[24,36],[24,48],[36,72],[48,96]],
-      "fields": [
-        { "id": "material", "label": "Material", "choices": ["3.2 mil Translucent Diffusive Vinyl (Clear Adhesive)"] },
-        { "id": "lamination", "label": "Lamination", "choices": ["Unlaminated Standard Matte", "Matte Lamination", "Gloss Lamination"] }
+      "presets": [
+        [
+          24,
+          36
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          36,
+          72
+        ],
+        [
+          48,
+          96
+        ]
       ],
-      "noteHint": "e.g., acrylic/glass face size, double-strike ink note"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Material",
+          "choices": [
+            "3.2 mil Translucent Diffusive Vinyl (Clear Adhesive)"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Lamination",
+          "choices": [
+            "Unlaminated Standard Matte",
+            "Matte Lamination",
+            "Gloss Lamination"
+          ]
+        }
+      ],
+      "noteHint": "e.g., acrylic/glass face size, double-strike ink note",
+      "keywords": [
+        "backlit vinyl",
+        "translucent",
+        "sticky",
+        "adhesive backlit",
+        "led box"
+      ]
     },
     {
       "id": "low-tac-vinyl",
@@ -341,13 +1051,62 @@
       "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[18,24],[24,36],[48,72],[48,96]],
-      "fields": [
-        { "id": "material", "label": "Film / Brand", "choices": ["4.0 mil Standard Removable Vinyl (Briteline)", "6.0 mil Premium Repositionable Film", "3M IJ40C Removable Vinyl"] },
-        { "id": "lamination", "label": "Lamination", "choices": ["Unlaminated", "Matte Lamination", "Gloss Lamination", "Luster Lamination"] },
-        { "id": "cut", "label": "Cut Style", "choices": ["Square Cut", "Custom Contour Cut"] }
+      "presets": [
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          72
+        ],
+        [
+          48,
+          96
+        ]
       ],
-      "noteHint": "e.g., wall paint type, drywall vs. glass, campaign duration"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Film / Brand",
+          "choices": [
+            "4.0 mil Standard Removable Vinyl (Briteline)",
+            "6.0 mil Premium Repositionable Film",
+            "3M IJ40C Removable Vinyl"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Lamination",
+          "choices": [
+            "Unlaminated",
+            "Matte Lamination",
+            "Gloss Lamination",
+            "Luster Lamination"
+          ]
+        },
+        {
+          "id": "cut",
+          "label": "Cut Style",
+          "choices": [
+            "Square Cut",
+            "Custom Contour Cut"
+          ]
+        }
+      ],
+      "noteHint": "e.g., wall paint type, drywall vs. glass, campaign duration",
+      "keywords": [
+        "low tac",
+        "removable",
+        "wall decal",
+        "repositionable",
+        "pop up",
+        "temporary"
+      ]
     },
     {
       "id": "floor-graphics",
@@ -364,13 +1123,55 @@
       "maxH": 200,
       "defaultW": 24,
       "defaultH": 24,
-      "presets": [[12,12],[18,18],[24,24],[24,36]],
+      "presets": [
+        [
+          12,
+          12
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          24,
+          36
+        ]
+      ],
       "sizeNote": "Standard floor vinyl includes matte anti-slip protective overlaminate.",
       "fields": [
-        { "id": "material", "label": "Surface Material", "choices": ["Standard Floor Vinyl w/ Anti-Slip Laminate (Included)", "MULTI-GRIP Textured Vinyl (Concrete / Brick / Stucco / Carpet)"] },
-        { "id": "cut", "label": "Cut Shape", "choices": ["Square Cut", "Circle / Oval Cut", "Custom Die-Cut Shape"] }
+        {
+          "id": "material",
+          "label": "Surface Material",
+          "choices": [
+            "Standard Floor Vinyl w/ Anti-Slip Laminate (Included)",
+            "MULTI-GRIP Textured Vinyl (Concrete / Brick / Stucco / Carpet)"
+          ]
+        },
+        {
+          "id": "cut",
+          "label": "Cut Shape",
+          "choices": [
+            "Square Cut",
+            "Circle / Oval Cut",
+            "Custom Die-Cut Shape"
+          ]
+        }
       ],
-      "noteHint": "e.g., indoor tile vs. outdoor sidewalk/asphalt, traffic volume"
+      "noteHint": "e.g., indoor tile vs. outdoor sidewalk/asphalt, traffic volume",
+      "keywords": [
+        "floor",
+        "floor decal",
+        "floor sticker",
+        "anti-slip",
+        "sidewalk",
+        "concrete",
+        "carpet",
+        "wayfinding"
+      ]
     },
     {
       "id": "clear-vinyl",
@@ -387,15 +1188,71 @@
       "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,18],[18,24],[24,36],[36,48]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ]
+      ],
       "sizeNote": "Flood White or Spot White backing ink is included standard on clear vinyl.",
       "fields": [
-        { "id": "white_ink", "label": "White Ink", "choices": ["Spot White (Behind Artwork Only)", "Flood White (Full White Backing)", "No White Ink (Translucent)"] },
-        { "id": "print_surface", "label": "Print Surface", "choices": ["First Surface (Apply Outside, Reads Right)", "Second Surface (Apply Inside Glass, Reads Outside)"] },
-        { "id": "back_surface", "label": "Back / Adhesive Surface", "choices": ["First Surface", "Second Surface"] },
-        { "id": "cut", "label": "Cut Style", "choices": ["Square Cut", "Custom Contour Cut"] }
+        {
+          "id": "white_ink",
+          "label": "White Ink",
+          "choices": [
+            "Spot White (Behind Artwork Only)",
+            "Flood White (Full White Backing)",
+            "No White Ink (Translucent)"
+          ]
+        },
+        {
+          "id": "print_surface",
+          "label": "Print Surface",
+          "choices": [
+            "First Surface (Apply Outside, Reads Right)",
+            "Second Surface (Apply Inside Glass, Reads Outside)"
+          ]
+        },
+        {
+          "id": "back_surface",
+          "label": "Back / Adhesive Surface",
+          "choices": [
+            "First Surface",
+            "Second Surface"
+          ]
+        },
+        {
+          "id": "cut",
+          "label": "Cut Style",
+          "choices": [
+            "Square Cut",
+            "Custom Contour Cut"
+          ]
+        }
       ],
-      "noteHint": "e.g., storefront door glass placement, frosted/clear reveal zones"
+      "noteHint": "e.g., storefront door glass placement, frosted/clear reveal zones",
+      "keywords": [
+        "clear vinyl",
+        "transparent",
+        "glass door",
+        "white ink",
+        "spot white",
+        "flood white",
+        "mirror",
+        "window"
+      ]
     },
     {
       "id": "reflective-vinyl",
@@ -411,12 +1268,54 @@
       "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,18],[18,24],[24,36],[48,48]],
-      "fields": [
-        { "id": "material", "label": "Material", "choices": ["5 mil Retroreflective Permanent Vinyl"] },
-        { "id": "lamination", "label": "Lamination", "choices": ["Standard Gloss Lam", "Standard Matte Lam", "Cast Lam Gloss", "Cast Lam Matte", "Cast Lam Optically Clear", "Unlaminated"] }
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          48
+        ]
       ],
-      "noteHint": "e.g., flat panel vs. curved fleet vehicle surface, contour cut need"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Material",
+          "choices": [
+            "5 mil Retroreflective Permanent Vinyl"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Lamination",
+          "choices": [
+            "Standard Gloss Lam",
+            "Standard Matte Lam",
+            "Cast Lam Gloss",
+            "Cast Lam Matte",
+            "Cast Lam Optically Clear",
+            "Unlaminated"
+          ]
+        }
+      ],
+      "noteHint": "e.g., flat panel vs. curved fleet vehicle surface, contour cut need",
+      "keywords": [
+        "reflective",
+        "safety",
+        "night",
+        "fleet",
+        "high visibility",
+        "retroreflective"
+      ]
     },
     {
       "id": "coroplast-sign",
@@ -434,14 +1333,66 @@
       "maxH": 96,
       "defaultW": 18,
       "defaultH": 24,
-      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet (e.g., multiple 12\" × 18\" signs) — list extra sizes/quantities in Notes so we quote the fewest sheets needed.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["4 mm Coroplast (Vertical Flutes)", "10 mm Heavy-Duty Coroplast"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
-        { "id": "finishing", "label": "Finishing", "choices": ["Square Cut", "Custom Contour Cut", "Grommets — Every 2–3 ft", "Grommets — Corners Only", "Flute Direction Horizontal (for stakes note)"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "4 mm Coroplast (Vertical Flutes)",
+            "10 mm Heavy-Duty Coroplast"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        },
+        {
+          "id": "finishing",
+          "label": "Finishing",
+          "choices": [
+            "Square Cut",
+            "Custom Contour Cut",
+            "Grommets — Every 2–3 ft",
+            "Grommets — Corners Only",
+            "Flute Direction Horizontal (for stakes note)"
+          ]
+        }
       ],
-      "noteHint": "e.g., add step stakes, nest multiple artwork files on 1 sheet, flute direction"
+      "noteHint": "e.g., add step stakes, nest multiple artwork files on 1 sheet, flute direction",
+      "keywords": [
+        "coro",
+        "coroplast",
+        "yard sign",
+        "lawn sign",
+        "real estate",
+        "corrugated",
+        "plastic sign",
+        "h-frame",
+        "stakes"
+      ]
     },
     {
       "id": "foamcore-board",
@@ -458,15 +1409,73 @@
       "maxH": 96,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["3/16\" White Foamcore", "1/2\" White Foamcore"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
-        { "id": "finish", "label": "Finishing / Lamination", "choices": ["Standard Matte UV", "Gloss Finish", "Dry-Erase Lamination", "Zund Custom Contour Cut"] },
-        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Corners Only", "Custom Placement (specify in notes)"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "3/16\" White Foamcore",
+            "1/2\" White Foamcore"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing / Lamination",
+          "choices": [
+            "Standard Matte UV",
+            "Gloss Finish",
+            "Dry-Erase Lamination",
+            "Zund Custom Contour Cut"
+          ]
+        },
+        {
+          "id": "grommets",
+          "label": "Grommets",
+          "choices": [
+            "No Grommets",
+            "Every 2–3 ft",
+            "Corners Only",
+            "Custom Placement (specify in notes)"
+          ]
+        }
       ],
-      "noteHint": "e.g., easel stand add-on, multiple cuts/designs on 1 sheet"
+      "noteHint": "e.g., easel stand add-on, multiple cuts/designs on 1 sheet",
+      "keywords": [
+        "foam",
+        "foamcore",
+        "foam board",
+        "presentation",
+        "event sign",
+        "easel",
+        "indoor"
+      ]
     },
     {
       "id": "acm-aluminum",
@@ -484,14 +1493,61 @@
       "maxH": 96,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,18],[24,36],[36,48],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["3 mm ACM Composite", "6 mm Heavy-Duty ACM Composite"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
-        { "id": "finish", "label": "Finishing", "choices": ["Standard Matte UV", "Gloss Lamination"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "3 mm ACM Composite",
+            "6 mm Heavy-Duty ACM Composite"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing",
+          "choices": [
+            "Standard Matte UV",
+            "Gloss Lamination"
+          ]
+        }
       ],
-      "noteHint": "e.g., pre-drilled corner holes, custom routing, NYC storefront install"
+      "noteHint": "e.g., pre-drilled corner holes, custom routing, NYC storefront install",
+      "keywords": [
+        "acm",
+        "dibond",
+        "maxmetal",
+        "aluminum composite",
+        "storefront sign",
+        "metal sign",
+        "exterior"
+      ]
     },
     {
       "id": "aluminum-sign",
@@ -508,13 +1564,57 @@
       "maxH": 96,
       "defaultW": 18,
       "defaultH": 24,
-      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Gauge / Thickness", "choices": ["0.040\" White Enameled Aluminum", "0.024\" Aluminum", "0.063\" Aluminum", "0.080\" Heavy Aluminum"] },
-        { "id": "finish", "label": "Finishing", "choices": ["Standard Matte UV", "Gloss Finish", "Dry-Erase Lamination", "Color Matching"] }
+        {
+          "id": "material",
+          "label": "Gauge / Thickness",
+          "choices": [
+            "0.040\" White Enameled Aluminum",
+            "0.024\" Aluminum",
+            "0.063\" Aluminum",
+            "0.080\" Heavy Aluminum"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing",
+          "choices": [
+            "Standard Matte UV",
+            "Gloss Finish",
+            "Dry-Erase Lamination",
+            "Color Matching"
+          ]
+        }
       ],
-      "noteHint": "e.g., rounded corners, pre-drilled post holes, double-sided print request"
+      "noteHint": "e.g., rounded corners, pre-drilled post holes, double-sided print request",
+      "keywords": [
+        "aluminum",
+        "metal",
+        "parking sign",
+        "no parking",
+        "rust proof",
+        "property sign",
+        "exterior"
+      ]
     },
     {
       "id": "pvc-board",
@@ -532,15 +1632,73 @@
       "maxH": 96,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[18,24],[24,36],[36,48],[48,96]],
+      "presets": [
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple cut sizes can be nested onto a 48\" × 96\" sheet — list extra sizes in Notes.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["3 mm (1/8\") Matte White PVC", "6 mm (1/4\") Rigid White PVC"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
-        { "id": "finish", "label": "Finishing / Routing", "choices": ["Standard Matte UV", "Gloss Lamination", "Dry-Erase Lamination", "Free Zund Custom Contour Cut"] },
-        { "id": "grommets", "label": "Grommets / Holes", "choices": ["None", "Grommets — Every 2–3 ft", "Grommets — Corners Only", "Drilled Holes (specify in notes)"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "3 mm (1/8\") Matte White PVC",
+            "6 mm (1/4\") Rigid White PVC"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing / Routing",
+          "choices": [
+            "Standard Matte UV",
+            "Gloss Lamination",
+            "Dry-Erase Lamination",
+            "Free Zund Custom Contour Cut"
+          ]
+        },
+        {
+          "id": "grommets",
+          "label": "Grommets / Holes",
+          "choices": [
+            "None",
+            "Grommets — Every 2–3 ft",
+            "Grommets — Corners Only",
+            "Drilled Holes (specify in notes)"
+          ]
+        }
       ],
-      "noteHint": "e.g., menu board mounting, standoff holes, contour cut shape"
+      "noteHint": "e.g., menu board mounting, standoff holes, contour cut shape",
+      "keywords": [
+        "pvc",
+        "sintra",
+        "menu board",
+        "plastic board",
+        "foam board",
+        "retail wall",
+        "wayfinding"
+      ]
     },
     {
       "id": "car-magnet",
@@ -556,13 +1714,58 @@
       "maxH": 1200,
       "defaultW": 12,
       "defaultH": 24,
-      "presets": [[12,18],[12,24],[18,24],[24,36]],
-      "fields": [
-        { "id": "material", "label": "Stock", "choices": ["30 mil (0.030\") Heavy-Duty Magnet"] },
-        { "id": "corners", "label": "Corners", "choices": ["Standard Square Cut", "Rounded Corners"] },
-        { "id": "lamination", "label": "Protection", "choices": ["Standard UV Print", "Gloss Lamination"] }
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          12,
+          24
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ]
       ],
-      "noteHint": "e.g., pair of magnets (qty 2), driver/passenger side layout"
+      "fields": [
+        {
+          "id": "material",
+          "label": "Stock",
+          "choices": [
+            "30 mil (0.030\") Heavy-Duty Magnet"
+          ]
+        },
+        {
+          "id": "corners",
+          "label": "Corners",
+          "choices": [
+            "Standard Square Cut",
+            "Rounded Corners"
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Protection",
+          "choices": [
+            "Standard UV Print",
+            "Gloss Lamination"
+          ]
+        }
+      ],
+      "noteHint": "e.g., pair of magnets (qty 2), driver/passenger side layout",
+      "keywords": [
+        "magnet",
+        "car magnet",
+        "magnetic sign",
+        "truck magnet",
+        "van door",
+        "removable"
+      ]
     },
     {
       "id": "ultraboard-sign",
@@ -579,14 +1782,62 @@
       "maxH": 96,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,18],[24,36],[36,48],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Color / Thickness", "choices": ["White — 3/16\"", "White — 1/2\"", "Black — 3/16\"", "Black — 1/2\""] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
-        { "id": "finish", "label": "Finishing", "choices": ["Standard Print", "Dry-Erase Lamination", "Custom Contour Cut"] }
+        {
+          "id": "material",
+          "label": "Color / Thickness",
+          "choices": [
+            "White — 3/16\"",
+            "White — 1/2\"",
+            "Black — 3/16\"",
+            "Black — 1/2\""
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing",
+          "choices": [
+            "Standard Print",
+            "Dry-Erase Lamination",
+            "Custom Contour Cut"
+          ]
+        }
       ],
-      "noteHint": "e.g., edge-banded display or mounting hardware needed"
+      "noteHint": "e.g., edge-banded display or mounting hardware needed",
+      "keywords": [
+        "ultraboard",
+        "ultra board",
+        "warp resistant",
+        "heavy foam",
+        "display board"
+      ]
     },
     {
       "id": "clear-acrylic",
@@ -604,15 +1855,75 @@
       "maxH": 96,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple plaques can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["1/8\" Cast Clear Acrylic", "3/16\" Cast Clear Acrylic", "1/4\" Cast Clear Acrylic", "3/8\" Cast Clear Acrylic"] },
-        { "id": "print_surface", "label": "Print Surface", "choices": ["Second Surface (Reverse Print Through Glass)", "First Surface (Printed on Front)"] },
-        { "id": "back_surface", "label": "White Ink / Backing", "choices": ["Spot White (Behind Artwork Only)", "Flood White (Full Opaque Backing)", "No White Ink (Translucent)"] },
-        { "id": "standoffs", "label": "Drilled Holes / Standoffs", "choices": ["No Holes", "Holes — Corners Only (4)", "Holes + Standoffs — Corners Only (4)", "Holes + Standoffs — Every 2–3 ft", "Custom Contour Cut / Layout (specify in notes)"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "1/8\" Cast Clear Acrylic",
+            "3/16\" Cast Clear Acrylic",
+            "1/4\" Cast Clear Acrylic",
+            "3/8\" Cast Clear Acrylic"
+          ]
+        },
+        {
+          "id": "print_surface",
+          "label": "Print Surface",
+          "choices": [
+            "Second Surface (Reverse Print Through Glass)",
+            "First Surface (Printed on Front)"
+          ]
+        },
+        {
+          "id": "back_surface",
+          "label": "White Ink / Backing",
+          "choices": [
+            "Spot White (Behind Artwork Only)",
+            "Flood White (Full Opaque Backing)",
+            "No White Ink (Translucent)"
+          ]
+        },
+        {
+          "id": "standoffs",
+          "label": "Drilled Holes / Standoffs",
+          "choices": [
+            "No Holes",
+            "Holes — Corners Only (4)",
+            "Holes + Standoffs — Corners Only (4)",
+            "Holes + Standoffs — Every 2–3 ft",
+            "Custom Contour Cut / Layout (specify in notes)"
+          ]
+        }
       ],
-      "noteHint": "e.g., silver or chrome standoffs, flame-polished edges, NYC install"
+      "noteHint": "e.g., silver or chrome standoffs, flame-polished edges, NYC install",
+      "keywords": [
+        "clear acrylic",
+        "acrylic",
+        "plexiglass",
+        "lobby sign",
+        "plaque",
+        "standoff",
+        "glass look"
+      ]
     },
     {
       "id": "white-acrylic",
@@ -629,14 +1940,62 @@
       "maxH": 96,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple plaques can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["1/8\" White Acrylic", "3/16\" White Acrylic", "1/4\" White Acrylic"] },
-        { "id": "surface", "label": "Surface Look", "choices": ["Gloss White", "Matte White"] },
-        { "id": "standoffs", "label": "Drilled Holes / Standoffs", "choices": ["No Holes", "Pre-Drilled Corner Holes", "Pre-Drilled Holes + Standoffs"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "1/8\" White Acrylic",
+            "3/16\" White Acrylic",
+            "1/4\" White Acrylic"
+          ]
+        },
+        {
+          "id": "surface",
+          "label": "Surface Look",
+          "choices": [
+            "Gloss White",
+            "Matte White"
+          ]
+        },
+        {
+          "id": "standoffs",
+          "label": "Drilled Holes / Standoffs",
+          "choices": [
+            "No Holes",
+            "Pre-Drilled Corner Holes",
+            "Pre-Drilled Holes + Standoffs"
+          ]
+        }
       ],
-      "noteHint": "e.g., contour cut logo shape, standoff finish preference"
+      "noteHint": "e.g., contour cut logo shape, standoff finish preference",
+      "keywords": [
+        "white acrylic",
+        "acrylic",
+        "plexiglass",
+        "lobby sign",
+        "plaque",
+        "directory"
+      ]
     },
     {
       "id": "polystyrene-sign",
@@ -653,14 +2012,61 @@
       "maxH": 96,
       "defaultW": 18,
       "defaultH": 24,
-      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "presets": [
+        [
+          12,
+          18
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple inserts can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["0.020\" White Polystyrene", "0.040\" White Polystyrene", "0.080\" White Polystyrene"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
-        { "id": "finish", "label": "Finishing", "choices": ["Standard Print", "Dry-Erase Lamination"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "0.020\" White Polystyrene",
+            "0.040\" White Polystyrene",
+            "0.080\" White Polystyrene"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing",
+          "choices": [
+            "Standard Print",
+            "Dry-Erase Lamination"
+          ]
+        }
       ],
-      "noteHint": "e.g., retail channel rail size, A-frame model"
+      "noteHint": "e.g., retail channel rail size, A-frame model",
+      "keywords": [
+        "polystyrene",
+        "styrene",
+        "a-frame insert",
+        "thin plastic",
+        "hanging insert",
+        "sidewalk"
+      ]
     },
     {
       "id": "polycarbonate-sign",
@@ -677,13 +2083,51 @@
       "maxH": 96,
       "defaultW": 24,
       "defaultH": 36,
-      "presets": [[24,36],[36,48],[48,72],[48,96]],
+      "presets": [
+        [
+          24,
+          36
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          48,
+          72
+        ],
+        [
+          48,
+          96
+        ]
+      ],
       "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": [".118\" Semi-Gloss Polycarbonate", ".177\" Heavy-Duty Polycarbonate"] },
-        { "id": "use", "label": "Application", "choices": ["Backlit Cabinet Sign Face", "Non-Lit Exterior Panel"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            ".118\" Semi-Gloss Polycarbonate",
+            ".177\" Heavy-Duty Polycarbonate"
+          ]
+        },
+        {
+          "id": "use",
+          "label": "Application",
+          "choices": [
+            "Backlit Cabinet Sign Face",
+            "Non-Lit Exterior Panel"
+          ]
+        }
       ],
-      "noteHint": "e.g., double-strike ink for LED lighting, frame retainer allowance"
+      "noteHint": "e.g., double-strike ink for LED lighting, frame retainer allowance",
+      "keywords": [
+        "polycarbonate",
+        "lexan",
+        "cabinet face",
+        "shatter resistant",
+        "backlit sign"
+      ]
     },
     {
       "id": "oversized-coroplast",
@@ -701,13 +2145,47 @@
       "maxH": 120,
       "defaultW": 60,
       "defaultH": 120,
-      "presets": [[48,96],[60,96],[60,120]],
+      "presets": [
+        [
+          48,
+          96
+        ],
+        [
+          60,
+          96
+        ],
+        [
+          60,
+          120
+        ]
+      ],
       "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
       "fields": [
-        { "id": "material", "label": "Material", "choices": ["4 mm Fluted Coroplast"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] }
+        {
+          "id": "material",
+          "label": "Material",
+          "choices": [
+            "4 mm Fluted Coroplast"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        }
       ],
-      "noteHint": "e.g., custom trimming, grommets, NYC delivery/install"
+      "noteHint": "e.g., custom trimming, grommets, NYC delivery/install",
+      "keywords": [
+        "oversized",
+        "coro",
+        "coroplast",
+        "5x10",
+        "60x120",
+        "large board"
+      ]
     },
     {
       "id": "oversized-foamcore",
@@ -725,14 +2203,58 @@
       "maxH": 120,
       "defaultW": 60,
       "defaultH": 120,
-      "presets": [[48,96],[60,96],[60,120]],
+      "presets": [
+        [
+          48,
+          96
+        ],
+        [
+          60,
+          96
+        ],
+        [
+          60,
+          120
+        ]
+      ],
       "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["3/16\" White Foamcore", "1/2\" White Foamcore"] },
-        { "id": "finish", "label": "Finishing", "choices": ["Standard Matte UV", "Dry-Erase Lamination", "Zund Custom Contour Cut"] },
-        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Custom Placement (specify in notes)"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "3/16\" White Foamcore",
+            "1/2\" White Foamcore"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing",
+          "choices": [
+            "Standard Matte UV",
+            "Dry-Erase Lamination",
+            "Zund Custom Contour Cut"
+          ]
+        },
+        {
+          "id": "grommets",
+          "label": "Grommets",
+          "choices": [
+            "No Grommets",
+            "Every 2–3 ft",
+            "Custom Placement (specify in notes)"
+          ]
+        }
       ],
-      "noteHint": "e.g., booth panel layout, shipping elevator limits"
+      "noteHint": "e.g., booth panel layout, shipping elevator limits",
+      "keywords": [
+        "oversized",
+        "foam",
+        "foamcore",
+        "5x10",
+        "60x120",
+        "exhibition"
+      ]
     },
     {
       "id": "oversized-acm",
@@ -750,13 +2272,51 @@
       "maxH": 144,
       "defaultW": 60,
       "defaultH": 120,
-      "presets": [[48,96],[60,120],[60,144]],
+      "presets": [
+        [
+          48,
+          96
+        ],
+        [
+          60,
+          120
+        ],
+        [
+          60,
+          144
+        ]
+      ],
       "sizeNote": "5' × 10' and 5' × 12' architectural sheets confirmed in your quote with freight shipping.",
       "fields": [
-        { "id": "material", "label": "Thickness & Sheet Format", "choices": ["3 mm ACM (5' × 10' sheet)", "6 mm ACM (5' × 10' sheet)", "3 mm ACM (5' × 12' sheet)", "6 mm ACM (5' × 12' sheet)"] },
-        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] }
+        {
+          "id": "material",
+          "label": "Thickness & Sheet Format",
+          "choices": [
+            "3 mm ACM (5' × 10' sheet)",
+            "6 mm ACM (5' × 10' sheet)",
+            "3 mm ACM (5' × 12' sheet)",
+            "6 mm ACM (5' × 12' sheet)"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Single-Sided",
+            "Double-Sided"
+          ]
+        }
       ],
-      "noteHint": "e.g., multi-panel storefront seam splits, NYC install request"
+      "noteHint": "e.g., multi-panel storefront seam splits, NYC install request",
+      "keywords": [
+        "oversized",
+        "acm",
+        "dibond",
+        "5x10",
+        "5x12",
+        "facade",
+        "metal"
+      ]
     },
     {
       "id": "oversized-ultraboard",
@@ -774,13 +2334,43 @@
       "maxH": 120,
       "defaultW": 48,
       "defaultH": 96,
-      "presets": [[48,96],[60,120]],
+      "presets": [
+        [
+          48,
+          96
+        ],
+        [
+          60,
+          120
+        ]
+      ],
       "sizeNote": "We confirm exact 48\" × 96\" vs. 60\" × 120\" stock and freight shipping before you commit.",
       "fields": [
-        { "id": "material", "label": "Color / Thickness", "choices": ["3/16\" White UltraBoard", "1/2\" White UltraBoard", "3/16\" Black UltraBoard"] },
-        { "id": "finish", "label": "Finishing", "choices": ["Standard Print", "Dry-Erase Lamination"] }
+        {
+          "id": "material",
+          "label": "Color / Thickness",
+          "choices": [
+            "3/16\" White UltraBoard",
+            "1/2\" White UltraBoard",
+            "3/16\" Black UltraBoard"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finishing",
+          "choices": [
+            "Standard Print",
+            "Dry-Erase Lamination"
+          ]
+        }
       ],
-      "noteHint": "e.g., hanging hardware, edge finish, multi-panel mural join"
+      "noteHint": "e.g., hanging hardware, edge finish, multi-panel mural join",
+      "keywords": [
+        "oversized",
+        "ultraboard",
+        "large panel",
+        "wall display"
+      ]
     },
     {
       "id": "oversized-white-acrylic",
@@ -798,13 +2388,46 @@
       "maxH": 120,
       "defaultW": 60,
       "defaultH": 120,
-      "presets": [[48,96],[60,120]],
+      "presets": [
+        [
+          48,
+          96
+        ],
+        [
+          60,
+          120
+        ]
+      ],
       "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["1/8\" White Acrylic", "3/16\" White Acrylic", "1/4\" White Acrylic"] },
-        { "id": "standoffs", "label": "Holes / Standoffs", "choices": ["No Holes", "Pre-Drilled Holes", "Pre-Drilled Holes + Standoffs"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "1/8\" White Acrylic",
+            "3/16\" White Acrylic",
+            "1/4\" White Acrylic"
+          ]
+        },
+        {
+          "id": "standoffs",
+          "label": "Holes / Standoffs",
+          "choices": [
+            "No Holes",
+            "Pre-Drilled Holes",
+            "Pre-Drilled Holes + Standoffs"
+          ]
+        }
       ],
-      "noteHint": "e.g., gloss vs. matte surface, custom routing, freight dock info"
+      "noteHint": "e.g., gloss vs. matte surface, custom routing, freight dock info",
+      "keywords": [
+        "oversized",
+        "white acrylic",
+        "acrylic",
+        "5x10",
+        "60x120",
+        "feature wall"
+      ]
     },
     {
       "id": "oversized-clear-acrylic",
@@ -822,14 +2445,55 @@
       "maxH": 120,
       "defaultW": 60,
       "defaultH": 120,
-      "presets": [[48,96],[60,120]],
+      "presets": [
+        [
+          48,
+          96
+        ],
+        [
+          60,
+          120
+        ]
+      ],
       "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
       "fields": [
-        { "id": "material", "label": "Thickness", "choices": ["3/16\" Clear Acrylic", "1/8\" Clear Acrylic", "1/4\" Clear Acrylic"] },
-        { "id": "white_ink", "label": "White Ink", "choices": ["Spot White (Behind Artwork Only)", "Flood White (Full Backing)", "No White Ink"] },
-        { "id": "cut", "label": "Routing / Standoffs", "choices": ["Square Cut", "Custom Contour Cut", "Pre-Drilled Holes + Standoffs"] }
+        {
+          "id": "material",
+          "label": "Thickness",
+          "choices": [
+            "3/16\" Clear Acrylic",
+            "1/8\" Clear Acrylic",
+            "1/4\" Clear Acrylic"
+          ]
+        },
+        {
+          "id": "white_ink",
+          "label": "White Ink",
+          "choices": [
+            "Spot White (Behind Artwork Only)",
+            "Flood White (Full Backing)",
+            "No White Ink"
+          ]
+        },
+        {
+          "id": "cut",
+          "label": "Routing / Standoffs",
+          "choices": [
+            "Square Cut",
+            "Custom Contour Cut",
+            "Pre-Drilled Holes + Standoffs"
+          ]
+        }
       ],
-      "noteHint": "e.g., first vs. second surface print, standoff layout, NYC install"
+      "noteHint": "e.g., first vs. second surface print, standoff layout, NYC install",
+      "keywords": [
+        "oversized",
+        "clear acrylic",
+        "acrylic",
+        "5x10",
+        "60x120",
+        "plexiglass"
+      ]
     },
     {
       "id": "oversized-polycarbonate",
@@ -847,13 +2511,51 @@
       "maxH": 168,
       "defaultW": 60,
       "defaultH": 120,
-      "presets": [[48,96],[60,120],[72,144],[72,168]],
+      "presets": [
+        [
+          48,
+          96
+        ],
+        [
+          60,
+          120
+        ],
+        [
+          72,
+          144
+        ],
+        [
+          72,
+          168
+        ]
+      ],
       "sizeNote": "Oversized panels ship via quoted freight carrier — please confirm loading access in notes.",
       "fields": [
-        { "id": "material", "label": "Grade (3/16\" Nominal)", "choices": ["White Sign-Grade Polycarbonate", "Clear Optical-Grade Polycarbonate"] },
-        { "id": "use", "label": "Application", "choices": ["Backlit Cabinet Sign Face", "Non-Lit Exterior Panel"] }
+        {
+          "id": "material",
+          "label": "Grade (3/16\" Nominal)",
+          "choices": [
+            "White Sign-Grade Polycarbonate",
+            "Clear Optical-Grade Polycarbonate"
+          ]
+        },
+        {
+          "id": "use",
+          "label": "Application",
+          "choices": [
+            "Backlit Cabinet Sign Face",
+            "Non-Lit Exterior Panel"
+          ]
+        }
       ],
-      "noteHint": "e.g., cabinet opening measurements, double-strike backlit print"
+      "noteHint": "e.g., cabinet opening measurements, double-strike backlit print",
+      "keywords": [
+        "oversized",
+        "polycarbonate",
+        "lexan",
+        "6x14",
+        "sign cabinet"
+      ]
     },
     {
       "id": "easel-stand",
@@ -864,9 +2566,23 @@
       "specTag": "Up to 5 lb Sign",
       "type": "variant",
       "fields": [
-        { "id": "option", "label": "Stand Type", "choices": ["Freestanding Tubular Steel Tripod Easel (Black, Adjustable Holders)", "Adhesive Chipboard Easel Back (White or Kraft)"] }
+        {
+          "id": "option",
+          "label": "Stand Type",
+          "choices": [
+            "Freestanding Tubular Steel Tripod Easel (Black, Adjustable Holders)",
+            "Adhesive Chipboard Easel Back (White or Kraft)"
+          ]
+        }
       ],
-      "noteHint": "e.g., board size being displayed, event date"
+      "noteHint": "e.g., board size being displayed, event date",
+      "keywords": [
+        "easel",
+        "tripod",
+        "display stand",
+        "metal easel",
+        "black easel"
+      ]
     },
     {
       "id": "step-stakes",
@@ -877,10 +2593,32 @@
       "specTag": "10\" × 30\" · 9-Gauge",
       "type": "variant",
       "fields": [
-        { "id": "grade", "label": "Stake Style", "choices": ["Standard 9-Gauge Zinc-Plated Steel Stake", "Heavy-Duty 9-Gauge Dual-Crossbar Galvanized Stake"] },
-        { "id": "pack", "label": "Packaging Note", "choices": ["Individual Stakes (set exact Qty below)", "Box of 50 Stakes (1 Qty = 1 box)"] }
+        {
+          "id": "grade",
+          "label": "Stake Style",
+          "choices": [
+            "Standard 9-Gauge Zinc-Plated Steel Stake",
+            "Heavy-Duty 9-Gauge Dual-Crossbar Galvanized Stake"
+          ]
+        },
+        {
+          "id": "pack",
+          "label": "Packaging Note",
+          "choices": [
+            "Individual Stakes (set exact Qty below)",
+            "Box of 50 Stakes (1 Qty = 1 box)"
+          ]
+        }
       ],
-      "noteHint": "e.g., pairing with coroplast signs in your quote list"
+      "noteHint": "e.g., pairing with coroplast signs in your quote list",
+      "keywords": [
+        "stake",
+        "stakes",
+        "step stake",
+        "h-frame",
+        "yard sign holder",
+        "wire stake"
+      ]
     },
     {
       "id": "easel-backs",
@@ -891,10 +2629,30 @@
       "specTag": "6\" – 68\" Sizes",
       "type": "variant",
       "fields": [
-        { "id": "size", "label": "Wing Height Range", "choices": ["Compact Counter Easel Back (6\" – 12\")", "Extended Floor & Counter Support (18\" – 68\")"] },
-        { "id": "finish", "label": "Board Finish", "choices": ["Smooth White Paperboard", "Kraft Chipboard"] }
+        {
+          "id": "size",
+          "label": "Wing Height Range",
+          "choices": [
+            "Compact Counter Easel Back (6\" – 12\")",
+            "Extended Floor & Counter Support (18\" – 68\")"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Board Finish",
+          "choices": [
+            "Smooth White Paperboard",
+            "Kraft Chipboard"
+          ]
+        }
       ],
-      "noteHint": "e.g., exact sign height so we match the right wing height"
+      "noteHint": "e.g., exact sign height so we match the right wing height",
+      "keywords": [
+        "easel back",
+        "wing stand",
+        "countertop stand",
+        "chipboard"
+      ]
     },
     {
       "id": "standoffs",
@@ -905,11 +2663,43 @@
       "specTag": "1/2\" / 3/4\" / 1\"",
       "type": "variant",
       "fields": [
-        { "id": "diameter", "label": "Barrel Size / Projection", "choices": ["1/2\" Standoff", "3/4\" Standoff", "1\" Standoff"] },
-        { "id": "finish", "label": "Metal Finish", "choices": ["Silver (Polished / Brushed)", "Chrome (Reflective)"] },
-        { "id": "pack", "label": "Count", "choices": ["4-Pack Set (fits 1 panel)", "Individual Barrels (set exact Qty below)", "8-Pack Set (fits 2 panels)"] }
+        {
+          "id": "diameter",
+          "label": "Barrel Size / Projection",
+          "choices": [
+            "1/2\" Standoff",
+            "3/4\" Standoff",
+            "1\" Standoff"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Metal Finish",
+          "choices": [
+            "Silver (Polished / Brushed)",
+            "Chrome (Reflective)"
+          ]
+        },
+        {
+          "id": "pack",
+          "label": "Count",
+          "choices": [
+            "4-Pack Set (fits 1 panel)",
+            "Individual Barrels (set exact Qty below)",
+            "8-Pack Set (fits 2 panels)"
+          ]
+        }
       ],
-      "noteHint": "e.g., panel thickness & wall type (drywall vs. brick/concrete)"
+      "noteHint": "e.g., panel thickness & wall type (drywall vs. brick/concrete)",
+      "keywords": [
+        "standoff",
+        "standoffs",
+        "barrel mount",
+        "wall mount",
+        "chrome",
+        "silver",
+        "acrylic hardware"
+      ]
     },
     {
       "id": "custom-specialty",
@@ -921,9 +2711,888 @@
       "specTag": "Any Size / Volume",
       "type": "custom_quote",
       "fields": [
-        { "id": "category_hint", "label": "Project Type", "choices": ["Channel Letters / Illuminated Sign", "LED Neon Sign", "Custom Die-Cut / CNC Routing", "Multi-Location Rollout / Kitting", "Branding & Graphic Design + Print", "Other Custom Job"] }
+        {
+          "id": "category_hint",
+          "label": "Project Type",
+          "choices": [
+            "Channel Letters / Illuminated Sign",
+            "LED Neon Sign",
+            "Custom Die-Cut / CNC Routing",
+            "Multi-Location Rollout / Kitting",
+            "Branding & Graphic Design + Print",
+            "Other Custom Job"
+          ]
+        }
       ],
-      "noteHint": "Describe rough dimensions, material ideas, quantity, deadline, and whether you need NYC install"
+      "noteHint": "Describe rough dimensions, material ideas, quantity, deadline, and whether you need NYC install",
+      "keywords": [
+        "custom",
+        "special",
+        "channel letter",
+        "neon",
+        "led",
+        "lightbox",
+        "ada",
+        "braille",
+        "die cut",
+        "kitting",
+        "rollout"
+      ]
+    },
+    {
+      "id": "business-cards",
+      "category": "marketing",
+      "name": "Business Cards",
+      "short": "Thick, sharp full-color cards in standard 2\" × 3.5\", square, or custom sizes — single pieces to bulk runs.",
+      "image": "images/branding/brand-identity-concept.webp",
+      "tag": "Best Seller",
+      "specTag": "2\"×3.5\" · Custom",
+      "type": "variant",
+      "keywords": [
+        "business card",
+        "business cards",
+        "card",
+        "cards",
+        "name card",
+        "bc",
+        "loyalty card",
+        "appointment card",
+        "matte card",
+        "gloss card",
+        "rounded corners"
+      ],
+      "fields": [
+        {
+          "id": "size",
+          "label": "Card Size",
+          "choices": [
+            "Standard 2\" × 3.5\"",
+            "Square 2.5\" × 2.5\"",
+            "Slim 1.75\" × 3.5\"",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "stock",
+          "label": "Paper Stock",
+          "choices": [
+            "14 pt Cardstock",
+            "16 pt Thick Cardstock",
+            "16 pt Matte / Silk",
+            "32 pt Ultra-Thick Painted Edge",
+            "14 pt Uncoated (Writable)"
+          ]
+        },
+        {
+          "id": "coating",
+          "label": "Coating / Corners",
+          "choices": [
+            "Matte Finish — Square Corners",
+            "High-Gloss UV — Square Corners",
+            "Semi-Gloss — Square Corners",
+            "Matte Finish — Rounded Corners",
+            "Spot UV / Foil (describe in notes)"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Double-Sided (Full Color Both Sides)",
+            "Single-Sided (Front Only)"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "100 Cards",
+            "250 Cards",
+            "500 Cards",
+            "1,000 Cards",
+            "2,500 Cards",
+            "5,000+ Cards (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., multiple staff names/versions, vertical orientation, foil or embossed finish"
+    },
+    {
+      "id": "flyers",
+      "category": "marketing",
+      "name": "Flyers",
+      "short": "Vibrant promotional handouts, club flyers, and event sheets printed on gloss, matte, or uncoated stock.",
+      "image": "images/branding/graphic-design-concept.webp",
+      "tag": "Popular",
+      "specTag": "8.5\"×11\" · Custom",
+      "type": "variant",
+      "keywords": [
+        "flyer",
+        "flyers",
+        "handout",
+        "leaflet",
+        "club flyer",
+        "event flyer",
+        "promo sheet",
+        "8.5x11",
+        "half page",
+        "door hanger"
+      ],
+      "fields": [
+        {
+          "id": "size",
+          "label": "Flyer Size",
+          "choices": [
+            "8.5\" × 11\" (Letter)",
+            "5.5\" × 8.5\" (Half Letter)",
+            "4\" × 6\"",
+            "5\" × 7\"",
+            "11\" × 17\" (Tabloid)",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "stock",
+          "label": "Paper Weight / Finish",
+          "choices": [
+            "100 lb Gloss Text (Standard)",
+            "100 lb Matte Text",
+            "100 lb Gloss Cover (Thicker)",
+            "100 lb Uncoated Text (Writable)"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Double-Sided",
+            "Single-Sided"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "100 Flyers",
+            "250 Flyers",
+            "500 Flyers",
+            "1,000 Flyers",
+            "2,500 Flyers",
+            "5,000+ Flyers (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., event date, UV gloss coating, multiple artwork designs"
+    },
+    {
+      "id": "postcards",
+      "category": "marketing",
+      "name": "Postcards",
+      "short": "Heavyweight direct-mail cards, thank-you inserts, and retail promo mailers in standard and EDDM sizes.",
+      "image": "images/branding/graphic-design-concept.webp",
+      "specTag": "4\"×6\" – 6\"×11\"",
+      "type": "variant",
+      "keywords": [
+        "postcard",
+        "postcards",
+        "mailer",
+        "eddm",
+        "direct mail",
+        "thank you card",
+        "promo card",
+        "4x6",
+        "5x7",
+        "6x9"
+      ],
+      "fields": [
+        {
+          "id": "size",
+          "label": "Postcard Size",
+          "choices": [
+            "4\" × 6\" (Standard)",
+            "5\" × 7\"",
+            "6\" × 9\"",
+            "6\" × 11\" (EDDM Size)",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "stock",
+          "label": "Cardstock & Finish",
+          "choices": [
+            "14 pt Gloss UV",
+            "14 pt Matte / Satin",
+            "16 pt Thick Gloss",
+            "16 pt Thick Matte",
+            "14 pt Uncoated (Writable Back)"
+          ]
+        },
+        {
+          "id": "sides",
+          "label": "Print Sides",
+          "choices": [
+            "Double-Sided (Full Color)",
+            "Single-Sided"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "100 Postcards",
+            "250 Postcards",
+            "500 Postcards",
+            "1,000 Postcards",
+            "2,500 Postcards",
+            "5,000+ Postcards (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., mailing panel layout, EDDM bundling, spot gloss front"
+    },
+    {
+      "id": "trifold-brochures",
+      "category": "marketing",
+      "name": "Tri-Fold & Folded Brochures",
+      "short": "Professionally scored and folded brochures ideal for restaurants, clinics, real estate, and service menus.",
+      "image": "images/branding/graphic-design-concept.webp",
+      "tag": "Best Seller",
+      "specTag": "Tri / Half / Z-Fold",
+      "type": "variant",
+      "keywords": [
+        "brochure",
+        "brochures",
+        "tri-fold",
+        "trifold",
+        "tri fold",
+        "bi-fold",
+        "half fold",
+        "z-fold",
+        "folded",
+        "pamphlet",
+        "menu"
+      ],
+      "fields": [
+        {
+          "id": "size",
+          "label": "Flat Size (Unfolded)",
+          "choices": [
+            "8.5\" × 11\" (Folds to 3.67\" × 8.5\")",
+            "8.5\" × 14\" (Legal)",
+            "11\" × 17\" (Tabloid)",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "fold",
+          "label": "Fold Style",
+          "choices": [
+            "Tri-Fold (Standard Letter Fold)",
+            "Half-Fold (Bi-Fold)",
+            "Z-Fold (Accordion)",
+            "Gate Fold / Custom (specify in notes)"
+          ]
+        },
+        {
+          "id": "stock",
+          "label": "Paper Stock",
+          "choices": [
+            "100 lb Gloss Text",
+            "100 lb Matte Text",
+            "100 lb Gloss Cover (Scored)",
+            "80 lb Uncoated Text"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "100 Brochures",
+            "250 Brochures",
+            "500 Brochures",
+            "1,000 Brochures",
+            "2,500+ Brochures (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., double-sided print assumed; mention custom fold panels or design help"
+    },
+    {
+      "id": "booklets-catalogs",
+      "category": "marketing",
+      "name": "Booklets & Catalogs",
+      "short": "Custom multi-page lookbooks, programs, price guides, and product catalogs with crisp binding.",
+      "image": "images/branding/brand-identity-concept.webp",
+      "specTag": "8 – 64+ Pages",
+      "type": "variant",
+      "keywords": [
+        "booklet",
+        "booklets",
+        "catalog",
+        "catalogs",
+        "magazine",
+        "lookbook",
+        "program",
+        "manual",
+        "saddle stitch",
+        "perfect bound",
+        "multi page"
+      ],
+      "fields": [
+        {
+          "id": "size",
+          "label": "Finished Size",
+          "choices": [
+            "5.5\" × 8.5\" (Half Letter)",
+            "8.5\" × 11\" (Letter)",
+            "6\" × 9\"",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "pages",
+          "label": "Page Count (Including Cover)",
+          "choices": [
+            "8 Pages",
+            "12 Pages",
+            "16 Pages",
+            "24 Pages",
+            "32 Pages",
+            "48+ Pages (specify in notes)"
+          ]
+        },
+        {
+          "id": "binding",
+          "label": "Binding Style",
+          "choices": [
+            "Saddle-Stitched (Stapled Spine)",
+            "Perfect Bound (Flat Spine)",
+            "Spiral / Wire-O Coil"
+          ]
+        },
+        {
+          "id": "stock",
+          "label": "Inside & Cover Stock",
+          "choices": [
+            "100 lb Gloss Text + Matching Cover",
+            "100 lb Gloss Text + Thick 100 lb Cover",
+            "100 lb Matte Text + Matte Cover",
+            "80 lb Uncoated (Writable)"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "25 Booklets",
+            "50 Booklets",
+            "100 Booklets",
+            "250 Booklets",
+            "500+ Booklets (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., layout/pagination help, exact page count, deadline"
+    },
+    {
+      "id": "menus-table-tents",
+      "category": "marketing",
+      "name": "Menus & Table Tents",
+      "short": "Durable dine-in laminated menus, takeout tri-folds, bar lists, and folded table tents for hospitality.",
+      "image": "images/branding/graphic-design-concept.webp",
+      "specTag": "Flat / Folded / Lam",
+      "type": "variant",
+      "keywords": [
+        "menu",
+        "menus",
+        "restaurant menu",
+        "takeout menu",
+        "laminated menu",
+        "waterproof menu",
+        "table tent",
+        "drink menu",
+        "cafe"
+      ],
+      "fields": [
+        {
+          "id": "style",
+          "label": "Menu Format",
+          "choices": [
+            "Flat Single-Sheet Menu",
+            "Takeout Tri-Fold Menu",
+            "Half-Fold (Bi-Fold) Menu",
+            "Folded Table Tent",
+            "Synthetic Waterproof Menu"
+          ]
+        },
+        {
+          "id": "size",
+          "label": "Size",
+          "choices": [
+            "8.5\" × 11\"",
+            "8.5\" × 14\"",
+            "11\" × 17\"",
+            "4.25\" × 11\" (Slim Drink/Dessert)",
+            "4\" × 6\" (Table Tent)",
+            "Custom Size (specify in notes)"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Protection / Finish",
+          "choices": [
+            "Standard Gloss/Matte Stock",
+            "Thick Flush-Trimmed Lamination (Wipeable)",
+            "Waterproof Tear-Resistant Synthetic"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "25 pcs",
+            "50 pcs",
+            "100 pcs",
+            "250 pcs",
+            "500 pcs",
+            "1,000+ pcs (Takeout Bulk)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., need menu layout/redesign, bilingual typesetting, multiple menus"
+    },
+    {
+      "id": "die-cut-stickers",
+      "category": "stickers",
+      "name": "Die-Cut Stickers",
+      "short": "Custom contour-cut weatherproof vinyl stickers built to match your logo silhouette — peel-ready singles or sheets.",
+      "image": "images/services/service-02-print.webp",
+      "tag": "Best Seller",
+      "specTag": "Custom Cut Shapes",
+      "type": "custom_size",
+      "minW": 1,
+      "minH": 1,
+      "maxW": 24,
+      "maxH": 24,
+      "defaultW": 2,
+      "defaultH": 2,
+      "presets": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "sizeNote": "Higher quantities significantly lower the per-sticker cost — enter your target count in Notes or Quantity.",
+      "keywords": [
+        "sticker",
+        "stickers",
+        "die-cut",
+        "die cut",
+        "custom sticker",
+        "kiss cut",
+        "logo sticker",
+        "vinyl sticker",
+        "bumper sticker",
+        "holographic",
+        "waterproof sticker",
+        "decal"
+      ],
+      "fields": [
+        {
+          "id": "material",
+          "label": "Sticker Material",
+          "choices": [
+            "White Waterproof Vinyl — Matte",
+            "White Waterproof Vinyl — Gloss",
+            "Clear Transparent Vinyl",
+            "Holographic / Metallic (confirm stock)",
+            "Indoor Paper Sticker (Gloss/Matte)"
+          ]
+        },
+        {
+          "id": "cut_format",
+          "label": "Cut & Delivery Format",
+          "choices": [
+            "Individual Die-Cut Singles",
+            "Kiss-Cut on Sheets (Easy Peel)",
+            "Custom Sticker Sheet (Multiple Logos)"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "50 Stickers",
+            "100 Stickers",
+            "250 Stickers",
+            "500 Stickers",
+            "1,000 Stickers",
+            "2,500+ Stickers (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., white border thickness, clear white-ink backing, outdoor use"
+    },
+    {
+      "id": "roll-labels",
+      "category": "stickers",
+      "name": "Roll Labels & Product Stickers",
+      "short": "Waterproof BOPP, matte, gloss, or kraft labels on rolls — built for bottles, jars, coffee bags, and takeout cups.",
+      "image": "images/services/service-02-print.webp",
+      "specTag": "Rolls · BOPP / Kraft",
+      "type": "custom_size",
+      "minW": 1,
+      "minH": 1,
+      "maxW": 12,
+      "maxH": 18,
+      "defaultW": 3,
+      "defaultH": 3,
+      "presets": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "keywords": [
+        "label",
+        "labels",
+        "roll label",
+        "product label",
+        "bottle label",
+        "jar label",
+        "coffee label",
+        "cup sticker",
+        "bopp",
+        "kraft label",
+        "packaging sticker",
+        "sticker"
+      ],
+      "fields": [
+        {
+          "id": "shape",
+          "label": "Label Shape",
+          "choices": [
+            "Rectangle (Rounded Corners)",
+            "Circle",
+            "Oval",
+            "Square",
+            "Custom Shape"
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Material",
+          "choices": [
+            "Waterproof White BOPP — Gloss",
+            "Waterproof White BOPP — Matte",
+            "Clear BOPP (with White Ink Option)",
+            "Kraft Paper (Natural Matte)",
+            "Metallic / Silver BOPP"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "100 Labels",
+            "250 Labels",
+            "500 Labels",
+            "1,000 Labels",
+            "2,500 Labels",
+            "5,000+ Labels (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., roll unwind direction (#1–#4 for machine applicator), refrigerated/oil exposure"
+    },
+    {
+      "id": "mailer-boxes",
+      "category": "packaging",
+      "name": "Custom Mailer Boxes",
+      "short": "Branded E-flute corrugated shipping and subscription boxes printed full color — built to wow on unboxing.",
+      "image": "images/branding/graphic-design-concept.webp",
+      "tag": "Custom Print",
+      "specTag": "10\"×8\"×4\" & Custom",
+      "type": "variant",
+      "keywords": [
+        "mailer box",
+        "mailer boxes",
+        "box",
+        "boxes",
+        "shipping box",
+        "subscription box",
+        "e-flute",
+        "corrugated box",
+        "packaging",
+        "branded box",
+        "gift box",
+        "ecommerce"
+      ],
+      "fields": [
+        {
+          "id": "size",
+          "label": "Box Size (L × W × H)",
+          "choices": [
+            "10\" × 8\" × 4\" (Standard Mailer)",
+            "6\" × 6\" × 2\" (Compact)",
+            "8\" × 6\" × 3\"",
+            "12\" × 9\" × 4\"",
+            "14\" × 10\" × 4\"",
+            "Custom L × W × H (specify in notes)"
+          ]
+        },
+        {
+          "id": "material",
+          "label": "Board Material",
+          "choices": [
+            "Standard White Corrugated (E-Flute)",
+            "Natural Kraft Brown Corrugated",
+            "Essential White (Gloss/Matte Coat)"
+          ]
+        },
+        {
+          "id": "print_side",
+          "label": "Print Coverage",
+          "choices": [
+            "Outside Full Color Only",
+            "Inside + Outside Full Color",
+            "Outside + Solid Color Inside"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "25 Boxes",
+            "50 Boxes",
+            "100 Boxes",
+            "250 Boxes",
+            "500 Boxes",
+            "1,000+ Boxes (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., exact L×W×H dimensions, product weight inside, ship-to ZIP for freight quote"
+    },
+    {
+      "id": "folding-cartons",
+      "category": "packaging",
+      "name": "Product Boxes & Branded Packaging",
+      "short": "Retail folding cartons, sleeve wraps, kraft takeaway bags, tissue paper, and food-service packaging.",
+      "image": "images/branding/graphic-design-concept.webp",
+      "specTag": "Cartons · Bags · Wrap",
+      "type": "variant",
+      "keywords": [
+        "packaging",
+        "product box",
+        "folding carton",
+        "carton",
+        "box",
+        "boxes",
+        "sleeve",
+        "kraft bag",
+        "takeout bag",
+        "coffee cup",
+        "tissue paper",
+        "retail packaging"
+      ],
+      "fields": [
+        {
+          "id": "type",
+          "label": "Packaging Type",
+          "choices": [
+            "Folding Retail Carton (SBS Board)",
+            "Rigid Gift / Setup Box",
+            "Box Sleeve / Belly Band",
+            "Branded Paper / Kraft Takeout Bag",
+            "Custom Printed Tissue Paper",
+            "Other Packaging (specify in notes)"
+          ]
+        },
+        {
+          "id": "finish",
+          "label": "Finish / Upgrade",
+          "choices": [
+            "Matte Lamination",
+            "Gloss Lamination",
+            "Natural Uncoated Kraft",
+            "Spot UV / Foil Stamp (quote separately)"
+          ]
+        },
+        {
+          "id": "pack_qty",
+          "label": "Target Quantity",
+          "choices": [
+            "50 pcs",
+            "100 pcs",
+            "250 pcs",
+            "500 pcs",
+            "1,000+ pcs (Bulk Quote)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., exact L×W×H size, food-contact requirement, logo/artwork status"
+    },
+    {
+      "id": "custom-tshirts",
+      "category": "apparel",
+      "name": "Custom T-Shirts",
+      "short": "Staff uniforms, promo tees, and event shirts from 1 single test piece to bulk team runs — DTG, screen print, or heat transfer.",
+      "image": "images/services/service-07-tshirt&totebag.webp",
+      "tag": "1 pc to Bulk",
+      "specTag": "S–3XL · Single/Bulk",
+      "type": "variant",
+      "keywords": [
+        "t-shirt",
+        "tshirt",
+        "t shirt",
+        "tee",
+        "tees",
+        "shirt",
+        "shirts",
+        "apparel",
+        "uniform",
+        "custom shirt",
+        "screen print",
+        "dtg",
+        "staff shirt",
+        "clothing",
+        "merch"
+      ],
+      "fields": [
+        {
+          "id": "fit",
+          "label": "Style / Fabric",
+          "choices": [
+            "Unisex / Men's 100% Cotton (Classic)",
+            "Soft Ring-Spun Cotton Blend",
+            "Women's Fitted Tee",
+            "Athletic Dry-Fit Polyester",
+            "Heavyweight Streetwear Tee"
+          ]
+        },
+        {
+          "id": "placement",
+          "label": "Print Placement",
+          "choices": [
+            "Front Only (Full Chest)",
+            "Front Left Chest Only",
+            "Front + Back",
+            "Back Only",
+            "Front + Back + Sleeve (specify in notes)"
+          ]
+        },
+        {
+          "id": "method",
+          "label": "Print Method",
+          "choices": [
+            "Recommend Best Method for My Qty",
+            "Full-Color DTG (Great for 1–24 pcs)",
+            "Screen Printing (Best for Bulk)",
+            "Heat Transfer / Vinyl"
+          ]
+        },
+        {
+          "id": "sizes",
+          "label": "Size Breakdown",
+          "choices": [
+            "Mixed Sizes (list S/M/L/XL/2XL/3XL in notes)",
+            "Single Size — Small",
+            "Single Size — Medium",
+            "Single Size — Large",
+            "Single Size — XL",
+            "Single Size — 2XL / 3XL"
+          ]
+        }
+      ],
+      "noteHint": "e.g., shirt color(s), exact count per size (e.g. 2S / 5M / 5L / 3XL), event deadline"
+    },
+    {
+      "id": "hoodies-totes-promo",
+      "category": "apparel",
+      "name": "Hoodies, Tote Bags & Promo Apparel",
+      "short": "Custom branded canvas totes, pullovers, polos, restaurant aprons, and caps — printed or embroidered.",
+      "image": "images/services/service-07-tshirt&totebag.webp",
+      "specTag": "Totes · Hoodies · Caps",
+      "type": "variant",
+      "keywords": [
+        "hoodie",
+        "hoodies",
+        "sweatshirt",
+        "tote",
+        "tote bag",
+        "bag",
+        "bags",
+        "polo",
+        "apron",
+        "cap",
+        "hat",
+        "caps",
+        "embroidery",
+        "merch",
+        "promo",
+        "apparel",
+        "uniform"
+      ],
+      "fields": [
+        {
+          "id": "item",
+          "label": "Item Type",
+          "choices": [
+            "Canvas Tote Bag",
+            "Pullover Hoodie / Sweatshirt",
+            "Embroidered Polo Shirt",
+            "Restaurant / Barista Apron",
+            "Baseball Cap / Beanie",
+            "Mixed Team Kit (specify in notes)"
+          ]
+        },
+        {
+          "id": "method",
+          "label": "Decoration Method",
+          "choices": [
+            "Full-Color Print",
+            "Screen Print (Bulk)",
+            "Embroidery (Stitched Logo)",
+            "Recommend Best Option"
+          ]
+        },
+        {
+          "id": "placement",
+          "label": "Print / Stitch Area",
+          "choices": [
+            "Front / Center",
+            "Left Chest + Back",
+            "One Side / Two Sides (Tote)",
+            "Custom (specify in notes)"
+          ]
+        }
+      ],
+      "noteHint": "e.g., garment color(s), exact quantities & sizes, stitch count or event date"
     }
   ]
 }

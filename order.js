@@ -11,11 +11,21 @@
   let activeProduct = null;
   let currentSummaryText = '';
   let currentQty = 1;
+  let popupActiveIdx = -1;
+  let popupMatches = [];
   let quoteList = loadList();
 
   const els = {
     catTabs: document.getElementById('catTabs'),
+    heroSearchWrap: document.getElementById('heroSearchWrap'),
+    heroSearch: document.getElementById('heroSearch'),
+    heroSearchClear: document.getElementById('heroSearchClear'),
+    heroSearchBtn: document.getElementById('heroSearchBtn'),
+    searchPopup: document.getElementById('searchPopup'),
+    quickChips: document.querySelectorAll('.quick-chip'),
     searchInput: document.getElementById('shopSearch'),
+    clearSearchInline: document.getElementById('clearSearchInline'),
+    catalogSection: document.getElementById('catalogSection'),
     resultsCount: document.getElementById('resultsCount'),
     grid: document.getElementById('catalogGrid'),
     cartBadges: document.querySelectorAll('[data-cart-count]'),
@@ -70,7 +80,228 @@
     return found ? found.label : id;
   }
 
+  function normalize(str) {
+    return (str || '').toLowerCase().replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function compact(str) {
+    return (str || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  }
+
+  function productSearchText(p) {
+    const fieldText = (p.fields || [])
+      .map(f => `${f.label} ${(f.choices || []).join(' ')}`)
+      .join(' ');
+    const kwText = (p.keywords || []).join(' ');
+    return {
+      nameNorm: normalize(p.name),
+      nameCompact: compact(p.name),
+      catNorm: normalize(getCategoryLabel(p.category)),
+      kwNorm: normalize(kwText),
+      kwCompact: compact(kwText),
+      allNorm: normalize(`${p.name} ${p.short} ${p.specTag || ''} ${getCategoryLabel(p.category)} ${kwText} ${fieldText}`),
+      allCompact: compact(`${p.name} ${p.short} ${p.specTag || ''} ${getCategoryLabel(p.category)} ${kwText} ${fieldText}`)
+    };
+  }
+
+  function scoreProduct(p, rawQuery) {
+    const qNorm = normalize(rawQuery);
+    if (!qNorm) return 1;
+    const tokens = qNorm.split(' ').filter(Boolean);
+    const qCompact = compact(rawQuery);
+    const idx = productSearchText(p);
+
+    // Every whitespace token must match either normalized text or compacted text (handles "tshirt", "trifold", "rollup", etc.)
+    const allTokensHit = tokens.every(tok => {
+      const tc = compact(tok);
+      return idx.allNorm.includes(tok) || (tc && idx.allCompact.includes(tc));
+    });
+    if (!allTokensHit && !(qCompact.length >= 2 && idx.allCompact.includes(qCompact))) {
+      return 0;
+    }
+
+    let score = 10;
+    if (idx.nameNorm === qNorm) score += 100;
+    else if (idx.nameNorm.startsWith(qNorm)) score += 70;
+    else if (idx.nameNorm.includes(qNorm) || (qCompact && idx.nameCompact.includes(qCompact))) score += 50;
+    if (idx.kwNorm.includes(qNorm) || (qCompact && idx.kwCompact.includes(qCompact))) score += 30;
+    if (idx.catNorm.includes(qNorm)) score += 15;
+    tokens.forEach(tok => {
+      if (idx.nameNorm.includes(tok)) score += 12;
+      if (idx.kwNorm.includes(tok)) score += 6;
+    });
+    return score;
+  }
+
+  function getSearchMatches(rawQuery) {
+    if (!catalog?.products) return [];
+    const q = (rawQuery || '').trim();
+    if (!q) return catalog.products.slice();
+    return catalog.products
+      .map(p => ({ product: p, score: scoreProduct(p, q) }))
+      .filter(item => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(item => item.product);
+  }
+
+  function appendHighlighted(parent, text, rawQuery) {
+    const q = (rawQuery || '').trim();
+    if (!q) {
+      parent.textContent = text;
+      return;
+    }
+    const tokens = q.split(/[\s-]+/).filter(t => t.length >= 1)
+      .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!tokens.length) {
+      parent.textContent = text;
+      return;
+    }
+    const re = new RegExp(`(${tokens.join('|')})`, 'ig');
+    let last = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      const mark = document.createElement('mark');
+      mark.className = 'search-hl';
+      mark.textContent = m[0];
+      parent.appendChild(mark);
+      last = m.index + m[0].length;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+
+  function setQuery(next, options = {}) {
+    searchQuery = next;
+    if (els.heroSearch && els.heroSearch.value !== next) els.heroSearch.value = next;
+    if (els.searchInput && els.searchInput.value !== next) els.searchInput.value = next;
+    if (els.heroSearchClear) els.heroSearchClear.hidden = !next.trim();
+    if (els.clearSearchInline) els.clearSearchInline.hidden = !next.trim();
+    renderTabs();
+    renderGrid();
+    if (options.showPopup) renderSearchPopup();
+  }
+
+  function hideSearchPopup() {
+    if (!els.searchPopup) return;
+    els.searchPopup.hidden = true;
+    els.heroSearch?.setAttribute('aria-expanded', 'false');
+    popupActiveIdx = -1;
+  }
+
+  function updatePopupActive() {
+    const rows = els.searchPopup.querySelectorAll('.search-popup-item');
+    rows.forEach((row, idx) => {
+      const active = idx === popupActiveIdx;
+      row.classList.toggle('is-active', active);
+      row.setAttribute('aria-selected', String(active));
+      if (active) row.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function renderSearchPopup() {
+    if (!els.searchPopup || !catalog) return;
+    const q = searchQuery.trim();
+    if (!q) {
+      hideSearchPopup();
+      return;
+    }
+
+    popupMatches = getSearchMatches(q);
+    popupActiveIdx = -1;
+    els.searchPopup.innerHTML = '';
+
+    const header = document.createElement('div');
+    header.className = 'search-popup-header';
+    const countSpan = document.createElement('span');
+    countSpan.textContent = popupMatches.length
+      ? `${popupMatches.length} matching product${popupMatches.length === 1 ? '' : 's'} for "${q}"`
+      : `No exact matches for "${q}"`;
+    const escHint = document.createElement('span');
+    escHint.textContent = 'ESC to close';
+    header.append(countSpan, escHint);
+    els.searchPopup.appendChild(header);
+
+    if (!popupMatches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'search-popup-empty';
+      empty.textContent = 'We can still make it! Try a broader keyword (like "sign", "vinyl", "card", "box", "shirt") or send us a custom request.';
+      els.searchPopup.appendChild(empty);
+
+      const customBtn = document.createElement('button');
+      customBtn.type = 'button';
+      customBtn.className = 'search-popup-footer';
+      customBtn.textContent = `Request Custom Quote for "${q}" →`;
+      customBtn.addEventListener('click', () => {
+        hideSearchPopup();
+        const customItem = catalog.products.find(p => p.id === 'custom-specialty');
+        if (customItem) openConfigurator(customItem, `Looking for: ${q}`);
+      });
+      els.searchPopup.appendChild(customBtn);
+    } else {
+      const list = document.createElement('div');
+      list.className = 'search-popup-list';
+
+      popupMatches.forEach((p, idx) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'search-popup-item';
+        row.setAttribute('role', 'option');
+        row.setAttribute('aria-selected', 'false');
+
+        const thumb = document.createElement('img');
+        thumb.className = 'search-popup-thumb';
+        thumb.src = p.image;
+        thumb.alt = p.name;
+        thumb.loading = 'lazy';
+
+        const info = document.createElement('span');
+        info.className = 'search-popup-info';
+        const name = document.createElement('span');
+        name.className = 'search-popup-name';
+        appendHighlighted(name, p.name, q);
+
+        const meta = document.createElement('span');
+        meta.className = 'search-popup-meta';
+        meta.textContent = `${getCategoryLabel(p.category)} · ${p.specTag || 'Custom Specs'}`;
+        info.append(name, meta);
+
+        const cta = document.createElement('span');
+        cta.className = 'search-popup-cta';
+        cta.textContent = 'Select Specs →';
+
+        row.append(thumb, info, cta);
+        row.addEventListener('mouseenter', () => {
+          popupActiveIdx = idx;
+          updatePopupActive();
+        });
+        row.addEventListener('click', () => {
+          hideSearchPopup();
+          openConfigurator(p);
+        });
+        list.appendChild(row);
+      });
+
+      els.searchPopup.appendChild(list);
+
+      const footer = document.createElement('button');
+      footer.type = 'button';
+      footer.className = 'search-popup-footer';
+      footer.textContent = `Show all ${popupMatches.length} matching product${popupMatches.length === 1 ? '' : 's'} in grid ↓`;
+      footer.addEventListener('click', () => {
+        hideSearchPopup();
+        els.catalogSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      els.searchPopup.appendChild(footer);
+    }
+
+    els.searchPopup.hidden = false;
+    els.heroSearch?.setAttribute('aria-expanded', 'true');
+  }
+
   function renderTabs() {
+    if (!catalog) return;
+    const isSearching = Boolean(searchQuery.trim());
     els.catTabs.innerHTML = '';
     catalog.categories.forEach(cat => {
       const count = cat.id === 'all'
@@ -78,48 +309,73 @@
         : catalog.products.filter(p => p.category === cat.id).length;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'cat-tab' + (cat.id === activeCategory ? ' active' : '');
+      const isActive = isSearching ? cat.id === 'all' : cat.id === activeCategory;
+      btn.className = 'cat-tab' + (isActive ? ' active' : '');
       btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', String(cat.id === activeCategory));
+      btn.setAttribute('aria-selected', String(isActive));
       btn.textContent = `${cat.label} (${count})`;
       btn.addEventListener('click', () => {
         activeCategory = cat.id;
-        renderTabs();
-        renderGrid();
+        // Switching to a category clears active keyword search so the user sees the category cleanly
+        if (searchQuery.trim()) {
+          setQuery('', { showPopup: false });
+          hideSearchPopup();
+        } else {
+          renderTabs();
+          renderGrid();
+        }
       });
       els.catTabs.appendChild(btn);
     });
   }
 
   function filteredProducts() {
-    const q = searchQuery.trim().toLowerCase();
-    return catalog.products.filter(p => {
-      const catOk = activeCategory === 'all' || p.category === activeCategory;
-      if (!catOk) return false;
-      if (!q) return true;
-      const fieldText = (p.fields || [])
-        .map(f => `${f.label} ${(f.choices || []).join(' ')}`)
-        .join(' ')
-        .toLowerCase();
-      return (
-        p.name.toLowerCase().includes(q) ||
-        p.short.toLowerCase().includes(q) ||
-        (p.specTag || '').toLowerCase().includes(q) ||
-        fieldText.includes(q) ||
-        getCategoryLabel(p.category).toLowerCase().includes(q)
-      );
-    });
+    const q = searchQuery.trim();
+    if (q) {
+      // Cross-category keyword search so users never miss a product because another tab was selected
+      return getSearchMatches(q);
+    }
+    return catalog.products.filter(p => activeCategory === 'all' || p.category === activeCategory);
   }
 
   function renderGrid() {
+    const q = searchQuery.trim();
     const items = filteredProducts();
-    els.resultsCount.textContent = `SHOWING ${items.length} OF ${catalog.products.length} PRODUCTS`;
+    els.resultsCount.textContent = q
+      ? `SHOWING ${items.length} MATCH${items.length === 1 ? '' : 'ES'} FOR "${q.toUpperCase()}" ACROSS ${catalog.products.length} PRODUCTS`
+      : `SHOWING ${items.length} OF ${catalog.products.length} PRODUCTS`;
     els.grid.innerHTML = '';
 
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
-      empty.textContent = 'No matching products found. Try clearing your search or selecting All Products.';
+      const msg = document.createElement('p');
+      msg.textContent = `No products matched "${q}". Try a shorter keyword or send us a custom print request.`;
+      const actions = document.createElement('div');
+      actions.className = 'empty-actions';
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'shop-card-btn';
+      clearBtn.textContent = 'Show All 54 Products';
+      clearBtn.addEventListener('click', () => {
+        activeCategory = 'all';
+        setQuery('', { showPopup: false });
+        hideSearchPopup();
+      });
+
+      const customBtn = document.createElement('button');
+      customBtn.type = 'button';
+      customBtn.className = 'cfg-secondary-btn';
+      customBtn.style.width = 'auto';
+      customBtn.textContent = `Request Custom Quote for "${q}" →`;
+      customBtn.addEventListener('click', () => {
+        const customItem = catalog.products.find(p => p.id === 'custom-specialty');
+        if (customItem) openConfigurator(customItem, `Looking for: ${q}`);
+      });
+
+      actions.append(clearBtn, customBtn);
+      empty.append(msg, actions);
       els.grid.appendChild(empty);
       return;
     }
@@ -154,7 +410,7 @@
 
       const title = document.createElement('h3');
       title.className = 'shop-card-title';
-      title.textContent = p.name;
+      appendHighlighted(title, p.name, q);
       title.addEventListener('click', () => openConfigurator(p));
 
       const desc = document.createElement('p');
@@ -188,7 +444,7 @@
     return `${w}" × ${h}" (${wf} ft × ${hf} ft · ${sqft} sq ft)`;
   }
 
-  function openConfigurator(p) {
+  function openConfigurator(p, prefillNote = '') {
     activeProduct = p;
     els.modalImg.src = p.image;
     els.modalImg.alt = p.name;
@@ -350,7 +606,7 @@
     const qtyLbl = document.createElement('label');
     qtyLbl.className = 'cfg-label';
     qtyLbl.htmlFor = 'cfgQty';
-    qtyLbl.textContent = 'Quantity';
+    qtyLbl.textContent = 'Quantity / Sets';
     const qtyIn = document.createElement('input');
     qtyIn.id = 'cfgQty';
     qtyIn.type = 'number';
@@ -376,6 +632,7 @@
     noteIn.id = 'cfgNote';
     noteIn.type = 'text';
     noteIn.placeholder = p.noteHint || 'e.g., deadline, Pantone color match, special cutting';
+    if (prefillNote) noteIn.value = prefillNote;
     noteIn.className = 'cfg-control';
     noteGroup.append(noteLbl, noteIn);
     els.modalFields.appendChild(noteGroup);
@@ -602,10 +859,70 @@
   }
 
   function bindEvents() {
-    els.searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderGrid();
+    // Prominent hero search bar + live popup
+    els.heroSearch?.addEventListener('input', (e) => {
+      setQuery(e.target.value, { showPopup: true });
     });
+    els.heroSearch?.addEventListener('focus', () => {
+      if (searchQuery.trim()) renderSearchPopup();
+    });
+    els.heroSearch?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' && !els.searchPopup.hidden && popupMatches.length) {
+        e.preventDefault();
+        popupActiveIdx = (popupActiveIdx + 1) % popupMatches.length;
+        updatePopupActive();
+      } else if (e.key === 'ArrowUp' && !els.searchPopup.hidden && popupMatches.length) {
+        e.preventDefault();
+        popupActiveIdx = (popupActiveIdx - 1 + popupMatches.length) % popupMatches.length;
+        updatePopupActive();
+      } else if (e.key === 'Enter') {
+        if (!els.searchPopup.hidden && popupActiveIdx >= 0 && popupMatches[popupActiveIdx]) {
+          e.preventDefault();
+          const chosen = popupMatches[popupActiveIdx];
+          hideSearchPopup();
+          openConfigurator(chosen);
+        } else {
+          hideSearchPopup();
+          els.catalogSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      } else if (e.key === 'Escape') {
+        hideSearchPopup();
+      }
+    });
+    els.heroSearchClear?.addEventListener('click', () => {
+      setQuery('', { showPopup: false });
+      hideSearchPopup();
+      els.heroSearch?.focus();
+    });
+    els.heroSearchBtn?.addEventListener('click', () => {
+      hideSearchPopup();
+      els.catalogSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    els.quickChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const kw = chip.dataset.keyword || chip.textContent.trim();
+        setQuery(kw, { showPopup: true });
+        els.heroSearch?.focus();
+      });
+    });
+
+    // Sync sticky toolbar filter input
+    els.searchInput?.addEventListener('input', (e) => {
+      setQuery(e.target.value, { showPopup: false });
+      hideSearchPopup();
+    });
+    els.clearSearchInline?.addEventListener('click', () => {
+      setQuery('', { showPopup: false });
+      hideSearchPopup();
+    });
+
+    // Close popup when clicking outside hero search wrapper
+    document.addEventListener('click', (e) => {
+      if (els.heroSearchWrap && !els.heroSearchWrap.contains(e.target)) {
+        hideSearchPopup();
+      }
+    });
+
     els.modalClose.addEventListener('click', closeConfigurator);
     els.modalBackdrop.addEventListener('click', (e) => {
       if (e.target === els.modalBackdrop) closeConfigurator();
@@ -623,7 +940,8 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (els.modalBackdrop.classList.contains('open')) closeConfigurator();
-        if (els.drawerBackdrop.classList.contains('open')) closeDrawer();
+        else if (els.drawerBackdrop.classList.contains('open')) closeDrawer();
+        else if (!els.searchPopup.hidden) hideSearchPopup();
       }
     });
   }
@@ -632,13 +950,19 @@
     updateBadges();
     bindEvents();
     try {
-      const res = await fetch('data/shop-catalog.json?v=3');
+      const res = await fetch('data/shop-catalog.json?v=4');
       if (!res.ok) throw new Error('Catalog load failed');
       catalog = await res.json();
-      const paramCat = (new URLSearchParams(window.location.search).get('category') || '').toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const paramCat = (params.get('category') || '').toLowerCase();
       if (catalog.categories.some(c => c.id === paramCat)) activeCategory = paramCat;
-      renderTabs();
-      renderGrid();
+      const paramQ = params.get('q') || '';
+      if (paramQ) {
+        setQuery(paramQ, { showPopup: false });
+      } else {
+        renderTabs();
+        renderGrid();
+      }
     } catch {
       els.resultsCount.textContent = 'UNABLE TO LOAD CATALOG';
       els.grid.innerHTML = '<div class="empty-state">Unable to load products right now. Please refresh or call (917) 860-6506.</div>';
