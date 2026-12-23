@@ -489,9 +489,9 @@
     const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
 
     if (subtotal >= threshold) {
-      els.shippingMsg.textContent = 'Unlocked: FREE standard U.S. shipping on this order.';
+      els.shippingMsg.textContent = 'Unlocked: FREE standard U.S. parcel shipping (freight quoted separately).';
     } else {
-      els.shippingMsg.textContent = `Add ${money(Math.round((threshold - subtotal) * 100) / 100)} more to unlock free U.S. shipping.`;
+      els.shippingMsg.textContent = `Add ${money(Math.round((threshold - subtotal) * 100) / 100)} more for free U.S. parcel shipping (freight quoted separately).`;
     }
     els.shippingFill.style.width = `${pct}%`;
     els.cartSubtotal.textContent = money(subtotal);
