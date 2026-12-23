@@ -424,6 +424,15 @@
     document.addEventListener("DOMContentLoaded", function() {
       const contactForm = document.getElementById('contact-page-form');
       if (contactForm) {
+        // The branding page links here with a fixed, allowlisted service value.
+        const requestedService = new URLSearchParams(window.location.search).get('service');
+        const launchServices = {
+          branding: 'Branding & Graphic Design',
+          launch: 'Full-Service Project'
+        };
+        if (Object.prototype.hasOwnProperty.call(launchServices, requestedService)) {
+          document.getElementById('contact-service').value = launchServices[requestedService];
+        }
         contactForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const submitBtn = contactForm.querySelector('button[type="submit"]');
