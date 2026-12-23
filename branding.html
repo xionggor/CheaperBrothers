@@ -456,7 +456,8 @@
     .branding-page .launch-cta-band p { max-width: 43rem; color: rgba(255,255,255,.88); }
     .branding-page .portfolio-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
     .branding-page .portfolio-slot { margin: 0; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .branding-page .slot-image { aspect-ratio: 4 / 3; background: var(--surface); display: flex; align-items: center; justify-content: center; padding: var(--space-md); text-align: center; }
+    .branding-page .slot-image { aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
+    .branding-page .slot-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
     .branding-page .portfolio-slot figcaption { padding: var(--space-md); background: var(--bg); }
     .branding-page .portfolio-slot figcaption strong { display: block; }
     .branding-page .portfolio-slot figcaption span { font-size: .86rem; color: var(--text-secondary); }
@@ -638,23 +639,20 @@
 
   <section class="section" style="background: var(--surface);" id="creative-portfolio">
     <div class="container">
-      <div class="section-header"><h2>Creative Portfolio</h2><span class="mono label">Project images coming soon</span></div>
-      <p class="project-note">We are preparing examples of our branding and design work. Explore the types of projects we can discuss with you below.</p>
+      <div class="section-header"><h2>Creative Portfolio</h2><span class="mono label">AI-generated concept examples</span></div>
+      <p class="project-note">Explore possible creative directions for your business. These AI-generated, fictional concept mockups illustrate the kinds of branding and graphic design projects we can discuss with you. They are not past client work or completed installations.</p>
       <div class="portfolio-slots">
         <figure class="portfolio-slot">
-          <!-- Future verified client image: brand identity -->
-          <div class="slot-image"><span class="mono label">Brand identity preview coming soon</span></div>
-          <figcaption><strong>Brand Identity</strong><span>Logo systems, color palettes and cohesive visual direction.</span></figcaption>
+          <div class="slot-image"><img src="images/branding/brand-identity-concept.webp" alt="Fictional brand identity concept showing coordinated business cards, stationery, a logo, typography and color swatches" width="960" height="720" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Brand Identity Concept</strong><span>Logo systems, color palettes and cohesive visual direction.</span></figcaption>
         </figure>
         <figure class="portfolio-slot">
-          <!-- Future verified client image: graphic design -->
-          <div class="slot-image"><span class="mono label">Graphic design preview coming soon</span></div>
-          <figcaption><strong>Graphic Design</strong><span>Menus, business materials, promotional graphics and mockups.</span></figcaption>
+          <div class="slot-image"><img src="images/branding/graphic-design-concept.webp" alt="Fictional restaurant graphic design concept with coordinated printed menus, takeaway packaging and promotional cards" width="960" height="720" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Graphic Design Concept</strong><span>Menus, business materials, promotional graphics and mockups.</span></figcaption>
         </figure>
         <figure class="portfolio-slot">
-          <!-- Future verified client image: complete launch -->
-          <div class="slot-image"><span class="mono label">Business launch preview coming soon</span></div>
-          <figcaption><strong>Complete Launch</strong><span>A consistent brand across print, signage and physical products.</span></figcaption>
+          <div class="slot-image"><img src="images/branding/storefront-launch-concept.webp" alt="Fictional storefront launch concept with coordinated blue and yellow exterior signage, window graphics and sidewalk sign" width="960" height="720" loading="lazy" decoding="async"></div>
+          <figcaption><strong>Complete Launch Concept</strong><span>A consistent brand across print, signage and physical products.</span></figcaption>
         </figure>
       </div>
     </div>
