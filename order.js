@@ -3,7 +3,7 @@
   'use strict';
 
   const ORDER_ENDPOINT = 'https://cheaper-quotes.cheaperbrothersnyc.workers.dev';
-  const CART_KEY = 'cb_online_order_cart_v1';
+  const CART_KEY = 'cb_online_order_cart_v2';
 
   let catalog = null;
   let activeCategory = 'all';
@@ -102,9 +102,12 @@
       };
     }
 
-    const w = Math.max(4, Math.min(p.maxW || 1200, Number(state.w) || p.defaultW));
-    const h = Math.max(4, Math.min(p.maxH || 7200, Number(state.h) || p.defaultH));
-    const sqft = (w * h) / 144;
+    const minW = p.minW || 4;
+    const minH = p.minH || 4;
+    const w = Math.max(minW, Math.min(p.maxW || 1200, Number(state.w) || p.defaultW));
+    const h = Math.max(minH, Math.min(p.maxH || 7200, Number(state.h) || p.defaultH));
+    const rawSqft = (w * h) / 144;
+    const sqft = Math.max(p.minSqFt || 0, rawSqft);
     const mat = p.materials[state.matIdx] || p.materials[0];
     const opt = p.options[state.optIdx] || p.options[0];
 
@@ -119,7 +122,7 @@
       sqft: Math.round(sqft * 100) / 100,
       unitTotal: unit,
       lineTotal,
-      spec: `${w}" × ${h}" (${(Math.round(sqft * 10) / 10)} sq ft) · ${mat.label} · ${opt.label}`
+      spec: `${w}" × ${h}" (${(Math.round(sqft * 10) / 10)} sq ft billed) · ${mat.label} · ${opt.label}`
     };
   }
 
@@ -194,7 +197,7 @@
 
       const cat = document.createElement('span');
       cat.className = 'shop-card-cat';
-      cat.textContent = getCategoryLabel(p.category);
+      cat.textContent = getCategoryLabel(p.category) + (p.shippingType === 'freight' ? ' · Freight Separately' : '');
 
       const title = document.createElement('h3');
       title.className = 'shop-card-title';
@@ -251,10 +254,11 @@
     const refreshPrice = () => {
       const calc = computeLineItemTotal(p, state);
       els.modalTotal.textContent = money(calc.lineTotal);
+      const freightNote = p.shippingType === 'freight' ? ' · Shipping quoted separately' : '';
       if (p.type === 'sqft') {
-        els.modalMeta.textContent = `${calc.sqft} sq ft · ${state.qty} pc(s) · Proof included before print`;
+        els.modalMeta.textContent = `${calc.sqft} sq ft · ${state.qty} pc(s) · Proof included${freightNote}`;
       } else {
-        els.modalMeta.textContent = `${state.qty} unit(s) · Proof included before print`;
+        els.modalMeta.textContent = `${state.qty} unit(s) · Proof included${freightNote}`;
       }
       els.modalAddBtn.dataset.calcSpec = calc.spec;
       els.modalAddBtn.dataset.calcTotal = String(calc.lineTotal);
@@ -276,7 +280,7 @@
       const wIn = document.createElement('input');
       wIn.id = 'cfgW';
       wIn.type = 'number';
-      wIn.min = '4';
+      wIn.min = String(p.minW || 4);
       wIn.max = String(p.maxW || 1200);
       wIn.value = String(state.w);
       wIn.className = 'cfg-control';
@@ -292,7 +296,7 @@
       const hIn = document.createElement('input');
       hIn.id = 'cfgH';
       hIn.type = 'number';
-      hIn.min = '4';
+      hIn.min = String(p.minH || 4);
       hIn.max = String(p.maxH || 7200);
       hIn.value = String(state.h);
       hIn.className = 'cfg-control';
@@ -387,7 +391,7 @@
     const qtyLbl = document.createElement('label');
     qtyLbl.className = 'cfg-label';
     qtyLbl.htmlFor = 'cfgQty';
-    qtyLbl.textContent = 'Quantity';
+    qtyLbl.textContent = p.shippingType === 'freight' && p.type === 'fixed' ? 'Number of Sheets' : 'Quantity';
     const qtyIn = document.createElement('input');
     qtyIn.id = 'cfgQty';
     qtyIn.type = 'number';
@@ -402,20 +406,27 @@
     qtyGroup.append(qtyLbl, qtyIn);
     els.modalFields.appendChild(qtyGroup);
 
-    // Optional artwork note
+    // Optional artwork / nesting note
     const noteGroup = document.createElement('div');
     noteGroup.className = 'cfg-group';
     const noteLbl = document.createElement('label');
     noteLbl.className = 'cfg-label';
     noteLbl.htmlFor = 'cfgNote';
-    noteLbl.textContent = 'Item Notes (Optional)';
+    noteLbl.textContent = p.noteHint ? 'Cut Sizes / Nesting Notes (Optional)' : 'Item Notes (Optional)';
     const noteIn = document.createElement('input');
     noteIn.id = 'cfgNote';
     noteIn.type = 'text';
-    noteIn.placeholder = 'e.g., grommets every 2 ft, rush date, matching colors';
+    noteIn.placeholder = p.noteHint || 'e.g., grommets every 2 ft, rush date, matching colors';
     noteIn.className = 'cfg-control';
     noteGroup.append(noteLbl, noteIn);
     els.modalFields.appendChild(noteGroup);
+
+    if (p.noteHint || p.shippingType === 'freight') {
+      const hint = document.createElement('div');
+      hint.className = 'checkout-note';
+      hint.textContent = (p.noteHint ? p.noteHint + ' ' : '') + (p.shippingType === 'freight' ? 'Rigid/oversized sheets ship via quoted carrier — shipping is calculated separately and excluded from free parcel shipping.' : '');
+      els.modalFields.appendChild(hint);
+    }
 
     refreshPrice();
     els.modalBackdrop.classList.add('open');
@@ -442,6 +453,7 @@
       spec,
       note,
       qty,
+      shippingType: activeProduct.shippingType || 'parcel',
       baseLine: total,
       baseQty: qty,
       lineTotal: total
@@ -486,12 +498,18 @@
   function renderCart() {
     const subtotal = getSubtotal();
     const threshold = catalog?.freeShippingThreshold || 400;
-    const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+    const hasFreight = cart.some(i => i.shippingType === 'freight');
+    const pct = hasFreight ? 100 : Math.min(100, Math.round((subtotal / threshold) * 100));
 
-    if (subtotal >= threshold) {
-      els.shippingMsg.textContent = 'Unlocked: FREE standard U.S. parcel shipping (freight quoted separately).';
+    if (hasFreight) {
+      els.shippingMsg.textContent = 'Rigid/oversized sheets in bag: shipping & freight quoted separately on invoice (not free parcel shipping).';
+      els.shippingFill.style.background = '#f4c754';
+    } else if (subtotal >= threshold) {
+      els.shippingMsg.textContent = 'Unlocked: FREE standard U.S. parcel shipping on this order.';
+      els.shippingFill.style.background = '#00c78b';
     } else {
-      els.shippingMsg.textContent = `Add ${money(Math.round((threshold - subtotal) * 100) / 100)} more for free U.S. parcel shipping (freight quoted separately).`;
+      els.shippingMsg.textContent = `Add ${money(Math.round((threshold - subtotal) * 100) / 100)} more for free U.S. parcel shipping.`;
+      els.shippingFill.style.background = '#00c78b';
     }
     els.shippingFill.style.width = `${pct}%`;
     els.cartSubtotal.textContent = money(subtotal);
@@ -576,7 +594,11 @@
     if (!cart.length) return;
 
     const subtotal = getSubtotal();
-    const freeShip = subtotal >= (catalog?.freeShippingThreshold || 400);
+    const hasFreight = cart.some(i => i.shippingType === 'freight');
+    const freeShip = !hasFreight && subtotal >= (catalog?.freeShippingThreshold || 400);
+    const shippingLine = hasFreight
+      ? 'Shipping: Rigid/oversized sheet freight quoted separately (NOT free parcel shipping)'
+      : (freeShip ? 'FREE U.S. standard parcel shipping (Order over $400)' : 'Standard U.S. parcel shipping quoted on invoice');
     const lines = cart.map((item, idx) =>
       `${idx + 1}. ${item.name} × ${item.qty} — ${money(item.lineTotal)}\n   Specs: ${item.spec}${item.note ? `\n   Note: ${item.note}` : ''}`
     ).join('\n\n');
@@ -591,7 +613,7 @@
 
     const message = [
       `ONLINE ORDER SUMMARY (Subtotal: ${money(subtotal)})`,
-      `Shipping: ${freeShip ? 'FREE U.S. Shipping (Order over $400)' : 'Standard U.S. shipping quoted on invoice'}`,
+      shippingLine,
       `NYC Installation Requested: ${nycInstall ? 'YES (quote separately)' : 'No'}`,
       `Artwork Status: ${artwork}`,
       `Delivery Address: ${address || '(not provided)'}`,
@@ -662,7 +684,7 @@
     updateCartBadges();
     bindEvents();
     try {
-      const res = await fetch('data/shop-catalog.json');
+      const res = await fetch('data/shop-catalog.json?v=2');
       if (!res.ok) throw new Error('Catalog load failed');
       catalog = await res.json();
       const paramCat = (new URLSearchParams(window.location.search).get('category') || '').toLowerCase();
