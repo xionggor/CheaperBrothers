@@ -501,16 +501,18 @@
 
     gtag('config', 'AW-18410327595');
   </script>
+  <link rel="stylesheet" href="site-header.css">
+  <script defer src="site-header.js"></script>
 </head>
 <body class="branding-page">
   <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <div class="top-bar-left">Free shipping on all US orders over $400.</div>
-      <div class="top-bar-right">
+  <div class="cb-top-bar">
+    <div class="cb-bar-inner">
+      <div class="cb-bar-left">Free shipping on all US orders over $400.</div>
+      <div class="cb-bar-right">
         <a href="tel:+19178606506">TEL: (917) 860-6506</a>
         <a href="mailto:info@cheaperbrothers.com">EMAIL: info@cheaperbrothers.com</a>
-        <a href="https://www.instagram.com/cheaperbrothers" target="_blank" aria-label="Instagram" style="display: inline-flex; align-items: center;">
+        <a href="https://www.instagram.com/cheaperbrothers" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="cb-social">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -521,22 +523,22 @@
     </div>
   </div>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-logo">
+  <!-- Shared site header -->
+  <header class="cb-site-header">
+    <div class="cb-header-inner">
+      <div class="cb-header-logo">
         <a href="main.html">CHEAPER BROTHERS <small>// INC.</small></a>
       </div>
-      <nav class="header-nav" id="mainNav">
+      <nav class="cb-header-nav" id="mainNav" aria-label="Main navigation">
         <a href="main.html">Home</a>
         <a href="portfolio.html">Portfolio</a>
         <a href="main.html#services">Services</a>
-        <a href="branding.html" aria-current="page" style="color: var(--text-primary); font-weight: 700;">Branding &amp; Design</a>
+        <a href="branding.html" aria-current="page">Branding &amp; Design</a>
         <a href="main.html#about">About</a>
         <a href="contact.html">Contact</a>
-        <a href="contact.html?service=launch" class="nav-cta-btn">Get a Quote</a>
+        <a href="main.html#contact" class="cb-nav-cta">Get a Quote</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <button class="cb-hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -680,19 +682,5 @@
   <span>© 2026 Cheaper Brothers Inc.</span>
   <span>Branding, Design, Print &amp; Signage — <a href="mailto:info@cheaperbrothers.com">Brooklyn, NY</a></span>
 </footer>
-<script>
-(function () {
-  const hamburger = document.getElementById('hamburger');
-  const nav = document.getElementById('mainNav');
-  hamburger.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', String(isOpen));
-  });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }));
-})();
-</script>
 </body>
 </html>

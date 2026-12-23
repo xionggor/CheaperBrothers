@@ -549,25 +549,50 @@
 
     gtag('config', 'AW-18410327595');
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site-header.css">
+  <script defer src="site-header.js"></script>
 </head>
 <body>
 
   <!-- Header -->
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-logo">
+  <div class="cb-top-bar">
+    <div class="cb-bar-inner">
+      <div class="cb-bar-left">Free shipping on all US orders over $400.</div>
+      <div class="cb-bar-right">
+        <a href="tel:+19178606506">TEL: (917) 860-6506</a>
+        <a href="mailto:info@cheaperbrothers.com">EMAIL: info@cheaperbrothers.com</a>
+        <a href="https://www.instagram.com/cheaperbrothers" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="cb-social">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared site header -->
+  <header class="cb-site-header">
+    <div class="cb-header-inner">
+      <div class="cb-header-logo">
         <a href="main.html">CHEAPER BROTHERS <small>// INC.</small></a>
       </div>
-      <div class="header-right">
-        <nav class="header-nav" id="mainNav">
-          <a href="main.html">Home</a>
-          <a href="portfolio.html" class="active">Portfolio</a>
-          <a href="main.html#services">Services</a>
-          <a href="contact.html">Contact</a>
-          <a href="main.html#about">About</a>
-        </nav>
-        <a href="tel:+19178606506" class="header-phone">(917) 860-6506</a>
-      </div>
+      <nav class="cb-header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="main.html">Home</a>
+        <a href="portfolio.html" aria-current="page">Portfolio</a>
+        <a href="main.html#services">Services</a>
+        <a href="branding.html">Branding &amp; Design</a>
+        <a href="main.html#about">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="main.html#contact" class="cb-nav-cta">Get a Quote</a>
+      </nav>
+      <button class="cb-hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 

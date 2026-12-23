@@ -617,32 +617,44 @@
       .quote-form .form-row { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="site-header.css">
+  <script defer src="site-header.js"></script>
 </head>
 <body>
 
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <div class="top-bar-left">
-        Free shipping on all US orders over $400. <a href="#contact" style="text-decoration: underline;">Shop Now!</a>
-      </div>
-      <div class="top-bar-right" style="display: flex; gap: var(--space-lg);">
+  <div class="cb-top-bar">
+    <div class="cb-bar-inner">
+      <div class="cb-bar-left">Free shipping on all US orders over $400.</div>
+      <div class="cb-bar-right">
         <a href="tel:+19178606506">TEL: (917) 860-6506</a>
-        <a href="mailto:danielwuyanzu@icloud.com">EMAIL: danielwuyanzu@icloud.com</a>
+        <a href="mailto:info@cheaperbrothers.com">EMAIL: info@cheaperbrothers.com</a>
+        <a href="https://www.instagram.com/cheaperbrothers" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="cb-social">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
 
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-logo">CHEAPER BROTHERS <small>// INC.</small></div>
-      <nav class="header-nav" id="mainNav">
-        <a href="#">Home</a>
-        <a href="#services">Services</a>
-        <a href="#portfolio">Portfolio</a>
-        <a href="#contact">Contact</a>
-        <a href="#about">About</a>
+  <!-- Shared site header -->
+  <header class="cb-site-header">
+    <div class="cb-header-inner">
+      <div class="cb-header-logo">
+        <a href="main.html">CHEAPER BROTHERS <small>// INC.</small></a>
+      </div>
+      <nav class="cb-header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="main.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="main.html#services">Services</a>
+        <a href="branding.html">Branding &amp; Design</a>
+        <a href="main.html#about">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="main.html#contact" class="cb-nav-cta">Get a Quote</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
+      <button class="cb-hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -891,22 +903,5 @@
     <span>Bespoke Signage &amp; Printing — <a href="mailto:danielwuyanzu@icloud.com">Brooklyn, NY</a></span>
   </footer>
 
-  <script>
-    (function() {
-      'use strict';
-      const hamburger = document.getElementById('hamburger');
-      const nav = document.getElementById('mainNav');
-      
-      hamburger.addEventListener('click', () => {
-        nav.classList.toggle('open');
-      });
-      
-      document.querySelectorAll('.header-nav a').forEach(link => {
-        link.addEventListener('click', () => {
-          nav.classList.remove('open');
-        });
-      });
-    })();
-  </script>
 </body>
 </html>

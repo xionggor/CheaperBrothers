@@ -1,0 +1,132 @@
+/* Cheaper Brothers — shared public navigation.
+   Uses the homepage's original typography, spacing, red contact bar and yellow quote button. */
+.cb-top-bar, .cb-site-header {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(15px, 0.5vw + 12px, 18px);
+  line-height: 1.6;
+}
+.cb-top-bar {
+  background: #a81010;
+  color: #fff;
+  padding: 10px 0;
+  letter-spacing: .04em;
+}
+.cb-bar-inner, .cb-header-inner {
+  width: 94vw;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 64px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cb-bar-inner {
+  font-size: clamp(12px, .8vw + 8px, 15.3px);
+  gap: 12px;
+}
+.cb-bar-right { display: flex; gap: 1.5em; align-items: center; }
+.cb-bar-right a { color: #fff; text-decoration: none; }
+.cb-bar-right a:hover { opacity: .8; }
+.cb-social { display: inline-flex; align-items: center; }
+.cb-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #d2d2d7;
+}
+.cb-header-inner { padding-block: 1em; gap: 1.25em; }
+.cb-header-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  color: #1d1d1f;
+  font-size: clamp(19.2px, 1.5vw + 12.8px, 28.8px);
+  line-height: 1;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.cb-header-logo a { text-decoration: none; color: inherit; }
+.cb-header-logo small {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #86868b;
+  margin-left: 4px;
+}
+.cb-header-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.1vw, 36px);
+}
+.cb-header-nav a {
+  color: #515154;
+  font-weight: 500;
+  font-size: .95em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.cb-header-nav a:hover,
+.cb-header-nav a[aria-current="page"] { color: #1d1d1f; }
+.cb-header-nav a[aria-current="page"] { font-weight: 700; }
+.cb-header-nav .cb-nav-cta {
+  padding: 8px 16px;
+  background: #f4c754;
+  color: #1d1d1f;
+  font-weight: 700;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: .8em;
+  letter-spacing: .06em;
+  transition: background .2s ease;
+}
+.cb-header-nav .cb-nav-cta:hover { background: #e5b843; }
+.cb-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.cb-hamburger span { width: 22px; height: 2px; display: block; background: #1d1d1f; }
+.cb-site-header a:focus-visible, .cb-hamburger:focus-visible {
+  outline: 2px solid #0071e3; outline-offset: 4px;
+}
+.cb-top-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 1150px) {
+  .cb-header-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    padding: 18px 20px;
+    gap: 4px;
+    box-shadow: 0 10px 20px rgba(0,0,0,.05);
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .cb-header-nav.open { display: flex; }
+  .cb-header-nav a { padding: 8px 16px; }
+  .cb-header-nav .cb-nav-cta { margin-top: 4px; }
+  .cb-hamburger { display: flex; }
+}
+@media (max-width: 900px) {
+  .cb-bar-inner, .cb-header-inner { width: 90vw; padding-inline: 20px; }
+}
+@media (max-width: 768px) {
+  .cb-bar-inner { flex-direction: column; gap: 8px; text-align: center; }
+  .cb-bar-right { flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+}
+@media (max-width: 360px) {
+  .cb-header-inner { padding-inline: 10px; gap: 4px; }
+  .cb-header-logo { font-size: 20px; }
+  .cb-header-logo small { font-size: 10px; margin-left: 2px; }
+}
