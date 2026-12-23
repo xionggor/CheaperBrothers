@@ -1,0 +1,855 @@
+{
+  "currency": "USD",
+  "freeShippingThreshold": 400,
+  "categories": [
+    { "id": "all", "label": "All Products" },
+    { "id": "banners", "label": "Banners" },
+    { "id": "adhesive", "label": "Adhesive Vinyl" },
+    { "id": "rigid", "label": "Rigid Signs" },
+    { "id": "oversized", "label": "Oversized Panels" },
+    { "id": "misc", "label": "Hardware & Misc" }
+  ],
+  "products": [
+    {
+      "id": "vinyl-banner",
+      "category": "banners",
+      "name": "Custom Vinyl Banner",
+      "short": "Heavy-duty scrim vinyl with free reinforced hems & grommets.",
+      "image": "images/shop/vinyl-banner.webp",
+      "tag": "Best Seller",
+      "type": "sqft",
+      "minSubtotal": 15,
+      "baseFee": 10,
+      "defaultW": 36,
+      "defaultH": 72,
+      "maxW": 1200,
+      "maxH": 7200,
+      "presets": [[24,48],[36,72],[48,96],[48,120]],
+      "materials": [
+        { "label": "13 oz Matte Vinyl (Indoor / Short-Term Outdoor)", "rate": 2.00 },
+        { "label": "15 oz Smooth Vinyl (Outdoor)", "rate": 2.50 },
+        { "label": "18 oz Heavy-Duty Blockout (Long-Term Outdoor)", "rate": 3.25 }
+      ],
+      "options": [
+        { "label": "Hems & Grommets (Included)", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Pole Pockets (Top & Bottom)", "addPerSqFt": 0.25, "addFlat": 0 },
+        { "label": "Wind Slits + Hems & Grommets", "addPerSqFt": 0.15, "addFlat": 0 },
+        { "label": "Double-Sided Print", "multiplier": 1.65, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "mesh-banner",
+      "category": "banners",
+      "name": "Mesh Banner",
+      "short": "Wind-through perforated vinyl for fences, scaffolding, and outdoor fronts.",
+      "image": "images/shop/mesh-banner.webp",
+      "tag": "Outdoor",
+      "type": "sqft",
+      "minSubtotal": 18,
+      "baseFee": 10,
+      "defaultW": 48,
+      "defaultH": 96,
+      "maxW": 1200,
+      "maxH": 7200,
+      "presets": [[36,72],[48,96],[72,144]],
+      "materials": [
+        { "label": "8–10 oz Perforated Mesh Vinyl", "rate": 2.75 },
+        { "label": "Heavy-Duty 11 oz Mesh Vinyl", "rate": 3.25 }
+      ],
+      "options": [
+        { "label": "Reinforced Hems & Grommets", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Pole Pockets (Top & Bottom)", "addPerSqFt": 0.25, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "retractable-banner",
+      "category": "banners",
+      "name": "Retractable Banner Stand",
+      "short": "33\" × 80\" anti-curl matte roll-up graphic with aluminum stand & carry bag.",
+      "image": "images/shop/retractable-stand.webp",
+      "tag": "Trade Show",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "Economy Aluminum Stand + Print (33\" × 80\")", "price": 75 },
+        { "label": "Premium Heavy-Duty Stand + Print (33\" × 80\")", "price": 115 },
+        { "label": "Replacement Graphic Only (33\" × 80\")", "price": 49 }
+      ]
+    },
+    {
+      "id": "vinyl-poster",
+      "category": "banners",
+      "name": "Vinyl Poster Print",
+      "short": "Sharp, tear-resistant indoor/outdoor poster prints in custom sizes.",
+      "image": "images/shop/poster-canvas.webp",
+      "type": "sqft",
+      "minSubtotal": 15,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 60,
+      "maxH": 180,
+      "presets": [[18,24],[24,36],[36,48]],
+      "materials": [
+        { "label": "Matte Photo / Poster Stock", "rate": 3.00 },
+        { "label": "Semi-Gloss Tear-Resistant Vinyl Poster", "rate": 3.50 }
+      ],
+      "options": [
+        { "label": "Unlaminated", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Matte or Gloss Lamination", "addPerSqFt": 1.25, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "backlit-film",
+      "category": "banners",
+      "name": "Backlit Film (Light Box Insert)",
+      "short": "Translucent non-adhesive film built for glowing snap frames & menu boards.",
+      "image": "images/shop/backlit-lightbox.webp",
+      "tag": "Illuminated",
+      "type": "sqft",
+      "minSubtotal": 20,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 60,
+      "maxH": 180,
+      "presets": [[18,24],[24,36],[36,48],[48,72]],
+      "materials": [
+        { "label": "7–10 mil Matte Backlit Film (Single Strike)", "rate": 4.50 },
+        { "label": "Double-Strike High-Density Backlit Film", "rate": 5.75 }
+      ],
+      "options": [
+        { "label": "Standard Print", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Matte Protective Lamination", "addPerSqFt": 1.50, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "step-and-repeat",
+      "category": "banners",
+      "name": "Step & Repeat Backdrop",
+      "short": "Glare-free matte logo wall for launches, red carpets, and photo ops.",
+      "image": "images/shop/step-repeat.webp",
+      "tag": "Events",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "8' × 8' Banner Only (Matte Vinyl)", "price": 115 },
+        { "label": "8' × 8' Banner + Adjustable Stand Kit", "price": 220 },
+        { "label": "8' × 10' Banner Only (Matte Vinyl)", "price": 140 },
+        { "label": "8' × 10' Banner + Adjustable Stand Kit", "price": 260 },
+        { "label": "10' × 10' Fabric Backdrop + Stand Kit", "price": 310 }
+      ]
+    },
+    {
+      "id": "backlit-banner",
+      "category": "banners",
+      "name": "Backlit Banner",
+      "short": "Heavy-duty translucent banner stock for exterior illuminated sign boxes.",
+      "image": "images/shop/backlit-lightbox.webp",
+      "type": "sqft",
+      "minSubtotal": 25,
+      "baseFee": 10,
+      "defaultW": 36,
+      "defaultH": 72,
+      "maxW": 180,
+      "maxH": 600,
+      "presets": [[24,48],[36,72],[48,96]],
+      "materials": [
+        { "label": "15–16 oz Translucent Backlit Vinyl", "rate": 5.50 },
+        { "label": "20 oz Heavy-Duty Flex Face Vinyl", "rate": 6.75 }
+      ],
+      "options": [
+        { "label": "Trimmed Flush", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Hems & Grommets", "addPerSqFt": 0.25, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "x-frame-banner",
+      "category": "banners",
+      "name": "X-Frame Banner Stand",
+      "short": "Lightweight 24\" × 63\" tripod X-stand for lobbies, cafés, and pop-ups.",
+      "image": "images/shop/xframe-stand.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "Complete Stand + Matte Vinyl Print (24\" × 63\")", "price": 55 },
+        { "label": "Replacement Graphic Only (24\" × 63\")", "price": 25 },
+        { "label": "Stand Hardware Only (24\" × 63\")", "price": 28 }
+      ]
+    },
+    {
+      "id": "fabric-banner",
+      "category": "banners",
+      "name": "Fabric Banner",
+      "short": "Wrinkle-resistant dye-sublimated polyester for sleek indoor events.",
+      "image": "images/shop/step-repeat.webp",
+      "type": "sqft",
+      "minSubtotal": 22,
+      "baseFee": 10,
+      "defaultW": 36,
+      "defaultH": 72,
+      "maxW": 120,
+      "maxH": 360,
+      "presets": [[36,60],[36,72],[48,96]],
+      "materials": [
+        { "label": "9 oz Matte Display Polyester Fabric", "rate": 4.25 },
+        { "label": "Blockout Tension Fabric (Opaque)", "rate": 5.25 }
+      ],
+      "options": [
+        { "label": "Sewn Edges & Grommets", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Pole Pockets (Top & Bottom)", "addPerSqFt": 0.35, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "canvas-banner",
+      "category": "banners",
+      "name": "Canvas Banner Print",
+      "short": "Rich textured artist canvas for galleries, hospitality, and retail walls.",
+      "image": "images/shop/poster-canvas.webp",
+      "type": "sqft",
+      "minSubtotal": 28,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 60,
+      "maxH": 240,
+      "presets": [[18,24],[24,36],[36,48]],
+      "materials": [
+        { "label": "Unstretched Woven Matte Canvas (Rolled)", "rate": 6.50 }
+      ],
+      "options": [
+        { "label": "Trimmed Edge", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Pole Pockets or Grommets", "addPerSqFt": 0.50, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "vehicle-wrap",
+      "category": "adhesive",
+      "name": "Vehicle Wrap Vinyl (Print Only)",
+      "short": "Air-release cast wrap film laminated for curves, fleets, and vans.",
+      "image": "images/shop/vehicle-wrap.webp",
+      "tag": "Fleet Ready",
+      "type": "sqft",
+      "minSubtotal": 40,
+      "baseFee": 10,
+      "defaultW": 60,
+      "defaultH": 48,
+      "maxW": 60,
+      "maxH": 1800,
+      "presets": [[48,24],[60,48],[60,120]],
+      "materials": [
+        { "label": "Premium Cast Wrap Film + UV Laminate", "rate": 5.25 },
+        { "label": "3M Cast Wrap Film + UV Laminate", "rate": 6.75 }
+      ],
+      "options": [
+        { "label": "Gloss UV Overlaminate", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Matte / Satin UV Overlaminate", "addPerSqFt": 0, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "one-way-window",
+      "category": "adhesive",
+      "name": "One-Way Vision Window Perf",
+      "short": "Bold storefront graphics outside; clear daylight see-through from inside.",
+      "image": "images/shop/window-graphics.webp",
+      "tag": "Storefront",
+      "type": "sqft",
+      "minSubtotal": 28,
+      "baseFee": 10,
+      "defaultW": 36,
+      "defaultH": 60,
+      "maxW": 60,
+      "maxH": 600,
+      "presets": [[24,36],[36,60],[48,84]],
+      "materials": [
+        { "label": "60/40 Perforated Window Film", "rate": 5.75 },
+        { "label": "70/30 High-Density Window Perf", "rate": 6.25 }
+      ],
+      "options": [
+        { "label": "Unlaminated (Standard)", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Optically Clear Overlaminate", "addPerSqFt": 1.50, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "premium-adhesive-vinyl",
+      "category": "adhesive",
+      "name": "Premium Adhesive Vinyl",
+      "short": "Permanent commercial-grade decals for walls, signs, and smooth glass.",
+      "image": "images/shop/floor-reflective.webp",
+      "tag": "Best Seller",
+      "type": "sqft",
+      "minSubtotal": 22,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 60,
+      "maxH": 1800,
+      "presets": [[18,24],[24,36],[36,60],[48,96]],
+      "materials": [
+        { "label": "Calendered Commercial Vinyl (3.2 mil)", "rate": 3.75 },
+        { "label": "3M IJ35C Air-Release Vinyl", "rate": 5.25 }
+      ],
+      "options": [
+        { "label": "Unlaminated", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Matte Lamination", "addPerSqFt": 1.50, "addFlat": 0 },
+        { "label": "Gloss Lamination", "addPerSqFt": 1.50, "addFlat": 0 },
+        { "label": "Luster Lamination + Contour Cut", "addPerSqFt": 2.25, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "static-cling",
+      "category": "adhesive",
+      "name": "Static Cling Window Graphic",
+      "short": "Glue-free, reusable glass decals ideal for seasonal promos & leased spaces.",
+      "image": "images/shop/window-graphics.webp",
+      "type": "sqft",
+      "minSubtotal": 22,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 54,
+      "maxH": 240,
+      "presets": [[12,18],[18,24],[24,36]],
+      "materials": [
+        { "label": "White Static Cling", "rate": 4.50 },
+        { "label": "Clear Static Cling (Inside Glass)", "rate": 5.00 }
+      ],
+      "options": [
+        { "label": "Square Cut", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Custom Contour Cut", "addPerSqFt": 0.75, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "backlit-vinyl",
+      "category": "adhesive",
+      "name": "Adhesive Backlit Vinyl",
+      "short": "Translucent sticky-back film engineered for glowing acrylic & glass boxes.",
+      "image": "images/shop/backlit-lightbox.webp",
+      "type": "sqft",
+      "minSubtotal": 28,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 48,
+      "maxW": 60,
+      "maxH": 600,
+      "presets": [[24,36],[24,48],[36,72]],
+      "materials": [
+        { "label": "Translucent Cast Backlit Vinyl", "rate": 6.00 }
+      ],
+      "options": [
+        { "label": "Standard Print", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "UV Matte/Gloss Lamination", "addPerSqFt": 1.75, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "low-tac-vinyl",
+      "category": "adhesive",
+      "name": "Low-Tac Removable Vinyl",
+      "short": "Residue-free removable graphics built for painted walls and short campaigns.",
+      "image": "images/shop/floor-reflective.webp",
+      "type": "sqft",
+      "minSubtotal": 25,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 54,
+      "maxH": 600,
+      "presets": [[18,24],[24,36],[48,72]],
+      "materials": [
+        { "label": "Low-Tac Removable Vinyl", "rate": 4.75 },
+        { "label": "Repositionable Wall Fabric", "rate": 5.75 }
+      ],
+      "options": [
+        { "label": "Square Cut", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Matte Lamination", "addPerSqFt": 1.50, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "floor-graphics",
+      "category": "adhesive",
+      "name": "Anti-Slip Floor Graphics",
+      "short": "Scuff-proof textured floor decals for foot traffic, events, and wayfinding.",
+      "image": "images/shop/floor-reflective.webp",
+      "type": "sqft",
+      "minSubtotal": 32,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 24,
+      "maxW": 54,
+      "maxH": 240,
+      "presets": [[12,12],[18,18],[24,24],[36,36]],
+      "materials": [
+        { "label": "Indoor Non-Skid Laminated Floor Vinyl", "rate": 7.50 },
+        { "label": "Outdoor Textured Sidewalk Graphic", "rate": 9.25 }
+      ],
+      "options": [
+        { "label": "Square / Circle Cut", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Custom Die-Cut Shape", "addPerSqFt": 0.75, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "clear-vinyl",
+      "category": "adhesive",
+      "name": "Clear Adhesive Vinyl",
+      "short": "Optically clean transparent decals for glass doors, mirrors, and offices.",
+      "image": "images/shop/window-graphics.webp",
+      "type": "sqft",
+      "minSubtotal": 22,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 54,
+      "maxH": 600,
+      "presets": [[12,18],[18,24],[24,36]],
+      "materials": [
+        { "label": "Clear Vinyl (Color Only)", "rate": 4.50 },
+        { "label": "Clear Vinyl + White Ink Underbase", "rate": 6.25 }
+      ],
+      "options": [
+        { "label": "Square Cut", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Custom Contour Cut", "addPerSqFt": 0.75, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "reflective-vinyl",
+      "category": "adhesive",
+      "name": "Reflective Vinyl",
+      "short": "High-visibility engineer-grade film that pops in headlights at night.",
+      "image": "images/shop/floor-reflective.webp",
+      "type": "sqft",
+      "minSubtotal": 38,
+      "baseFee": 10,
+      "defaultW": 18,
+      "defaultH": 24,
+      "maxW": 48,
+      "maxH": 600,
+      "presets": [[12,18],[18,24],[24,36]],
+      "materials": [
+        { "label": "Engineer-Grade Reflective Film", "rate": 10.50 }
+      ],
+      "options": [
+        { "label": "Unlaminated", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "UV Lamination", "addPerSqFt": 1.75, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "coroplast-sign",
+      "category": "rigid",
+      "name": "Coroplast Sign (Corrugated Plastic)",
+      "short": "Lightweight, waterproof signs for real estate, jobsites, and yard promos.",
+      "image": "images/shop/rigid-boards.webp",
+      "tag": "Best Seller",
+      "type": "sqft",
+      "minSubtotal": 14,
+      "baseFee": 10,
+      "defaultW": 18,
+      "defaultH": 24,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[18,24],[24,36],[36,48]],
+      "materials": [
+        { "label": "4 mm Standard Coroplast", "rate": 3.50 },
+        { "label": "10 mm Heavy-Duty Coroplast", "rate": 6.00 }
+      ],
+      "options": [
+        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Sided", "multiplier": 1.45, "addFlat": 0 },
+        { "label": "Single-Sided + Grommets", "addPerSqFt": 0, "addFlat": 4 },
+        { "label": "Double-Sided + Contour Cut", "multiplier": 1.60, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "foamcore-board",
+      "category": "rigid",
+      "name": "Foamcore Board",
+      "short": "Crisp matte indoor presentation boards for menus, events, and galleries.",
+      "image": "images/shop/rigid-boards.webp",
+      "type": "sqft",
+      "minSubtotal": 16,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[18,24],[24,36],[36,48]],
+      "materials": [
+        { "label": "3/16\" White Foamcore", "rate": 4.00 },
+        { "label": "1/2\" Thick Foamcore", "rate": 5.50 }
+      ],
+      "options": [
+        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Sided", "multiplier": 1.50, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "acm-aluminum",
+      "category": "rigid",
+      "name": "ACM Aluminum Composite Sign",
+      "short": "Architectural Dibond-style rigid panels built for long-term storefronts.",
+      "image": "images/shop/metal-acm.webp",
+      "tag": "Commercial",
+      "type": "sqft",
+      "minSubtotal": 35,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[18,24],[24,36],[36,48]],
+      "materials": [
+        { "label": "3 mm White ACM Composite", "rate": 8.50 },
+        { "label": "3 mm Brushed Silver ACM", "rate": 9.50 },
+        { "label": "6 mm Heavy-Duty ACM", "rate": 11.50 }
+      ],
+      "options": [
+        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Sided", "multiplier": 1.45, "addFlat": 0 },
+        { "label": "Corner Mounting Holes", "addPerSqFt": 0, "addFlat": 5 }
+      ]
+    },
+    {
+      "id": "aluminum-sign",
+      "category": "rigid",
+      "name": "Aluminum Sign",
+      "short": "Rust-proof heavy metal signage for parking, facades, and outdoor posts.",
+      "image": "images/shop/metal-acm.webp",
+      "type": "sqft",
+      "minSubtotal": 30,
+      "baseFee": 10,
+      "defaultW": 18,
+      "defaultH": 24,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[12,18],[18,24],[24,36]],
+      "materials": [
+        { "label": ".040 Standard White Aluminum", "rate": 9.50 },
+        { "label": ".080 Heavy-Gauge Aluminum", "rate": 12.50 }
+      ],
+      "options": [
+        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Sided", "multiplier": 1.45, "addFlat": 0 },
+        { "label": "Rounded Corners + Holes", "addPerSqFt": 0, "addFlat": 5 }
+      ]
+    },
+    {
+      "id": "pvc-board",
+      "category": "rigid",
+      "name": "PVC Foam Board",
+      "short": "Smooth, dent-resistant plastic sheets for menus, retail walls, and trade shows.",
+      "image": "images/shop/rigid-boards.webp",
+      "tag": "Popular",
+      "type": "sqft",
+      "minSubtotal": 22,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[18,24],[24,36],[36,48]],
+      "materials": [
+        { "label": "3 mm Matte White PVC", "rate": 5.50 },
+        { "label": "6 mm Rigid White PVC", "rate": 7.50 }
+      ],
+      "options": [
+        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Sided", "multiplier": 1.45, "addFlat": 0 },
+        { "label": "Custom Contour Cut", "addPerSqFt": 1.00, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "car-magnet",
+      "category": "rigid",
+      "name": "Custom Car Magnet (30 mil)",
+      "short": "Removable heavy-duty magnetic signs for work vans, sedans, and trucks.",
+      "image": "images/shop/vehicle-wrap.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "12\" × 18\" Single Magnet", "price": 16 },
+        { "label": "12\" × 18\" Pair (Set of 2)", "price": 29 },
+        { "label": "12\" × 24\" Single Magnet", "price": 20 },
+        { "label": "12\" × 24\" Pair (Set of 2)", "price": 36 },
+        { "label": "18\" × 24\" Single Magnet", "price": 28 },
+        { "label": "18\" × 24\" Pair (Set of 2)", "price": 52 }
+      ]
+    },
+    {
+      "id": "ultraboard-sign",
+      "category": "rigid",
+      "name": "UltraBoard Sign",
+      "short": "Warp-resistant styrene-faced foam panel built for premium retail displays.",
+      "image": "images/shop/rigid-boards.webp",
+      "type": "sqft",
+      "minSubtotal": 28,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[18,24],[24,36],[36,48]],
+      "materials": [
+        { "label": "3/16\" White UltraBoard", "rate": 7.00 },
+        { "label": "1/2\" Heavy UltraBoard", "rate": 9.00 }
+      ],
+      "options": [
+        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Sided", "multiplier": 1.45, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "clear-acrylic",
+      "category": "rigid",
+      "name": "Clear Acrylic Sign",
+      "short": "Glass-like polished acrylic panels printed on back with vibrant white ink.",
+      "image": "images/shop/acrylic-poly.webp",
+      "tag": "Premium",
+      "type": "sqft",
+      "minSubtotal": 35,
+      "baseFee": 10,
+      "defaultW": 18,
+      "defaultH": 24,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[12,18],[18,24],[24,36]],
+      "materials": [
+        { "label": "1/8\" Clear Cast Acrylic", "rate": 13.00 },
+        { "label": "1/4\" Thick Clear Cast Acrylic", "rate": 16.00 }
+      ],
+      "options": [
+        { "label": "Full White Backing", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Spot White Behind Artwork (Clear Areas)", "addPerSqFt": 1.50, "addFlat": 0 },
+        { "label": "Pre-Drilled Corner Holes for Standoffs", "addPerSqFt": 0, "addFlat": 8 }
+      ]
+    },
+    {
+      "id": "white-acrylic",
+      "category": "rigid",
+      "name": "White Acrylic Sign",
+      "short": "Sleek glossy white rigid plaques ideal for offices, studios, and lobbies.",
+      "image": "images/shop/acrylic-poly.webp",
+      "type": "sqft",
+      "minSubtotal": 34,
+      "baseFee": 10,
+      "defaultW": 18,
+      "defaultH": 24,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[12,18],[18,24],[24,36]],
+      "materials": [
+        { "label": "1/8\" Gloss White Acrylic", "rate": 12.50 },
+        { "label": "1/4\" Thick Gloss White Acrylic", "rate": 15.50 }
+      ],
+      "options": [
+        { "label": "Standard Square Cut", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Pre-Drilled Corner Holes for Standoffs", "addPerSqFt": 0, "addFlat": 8 }
+      ]
+    },
+    {
+      "id": "polystyrene-sign",
+      "category": "rigid",
+      "name": "Polystyrene Sign Insert",
+      "short": "Thin, flexible plastic sheets engineered for A-frames and hanging frames.",
+      "image": "images/shop/rigid-boards.webp",
+      "type": "sqft",
+      "minSubtotal": 18,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[18,24],[22,28],[24,36]],
+      "materials": [
+        { "label": ".060 White Styrene Sheet", "rate": 3.80 }
+      ],
+      "options": [
+        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Sided", "multiplier": 1.45, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "polycarbonate-sign",
+      "category": "rigid",
+      "name": "Polycarbonate Sign",
+      "short": "Impact-resistant Lexan-style panels built for outdoor cabinets and light boxes.",
+      "image": "images/shop/acrylic-poly.webp",
+      "type": "sqft",
+      "minSubtotal": 36,
+      "baseFee": 10,
+      "defaultW": 24,
+      "defaultH": 36,
+      "maxW": 48,
+      "maxH": 96,
+      "presets": [[24,36],[36,48],[48,72]],
+      "materials": [
+        { "label": "3/16\" Translucent Polycarbonate", "rate": 12.00 },
+        { "label": "3/16\" Clear Impact Polycarbonate", "rate": 12.50 }
+      ],
+      "options": [
+        { "label": "Standard Flat Panel", "addPerSqFt": 0, "addFlat": 0 },
+        { "label": "Double-Strike Backlit Print", "addPerSqFt": 2.00, "addFlat": 0 }
+      ]
+    },
+    {
+      "id": "oversized-coroplast",
+      "category": "oversized",
+      "name": "Oversized Coroplast Panel",
+      "short": "Full-sheet corrugated plastic boards ready for big jobsite & event walls.",
+      "image": "images/shop/rigid-boards.webp",
+      "tag": "4'×8' Sheet",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4' × 6' · 4 mm Single-Sided", "price": 72 },
+        { "label": "4' × 8' · 4 mm Single-Sided", "price": 86 },
+        { "label": "4' × 8' · 4 mm Double-Sided", "price": 125 },
+        { "label": "4' × 8' · 10 mm Heavy-Duty Single-Sided", "price": 135 }
+      ]
+    },
+    {
+      "id": "oversized-foamcore",
+      "category": "oversized",
+      "name": "Oversized Foamcore Board",
+      "short": "Large-format 4' × 8' indoor display sheets for exhibitions and pop-ups.",
+      "image": "images/shop/rigid-boards.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4' × 6' · 3/16\" Single-Sided", "price": 78 },
+        { "label": "4' × 8' · 3/16\" Single-Sided", "price": 95 },
+        { "label": "4' × 8' · 3/16\" Double-Sided", "price": 138 }
+      ]
+    },
+    {
+      "id": "oversized-acm",
+      "category": "oversized",
+      "name": "Oversized ACM Aluminum Panel",
+      "short": "Full architectural facade panels up to 5' × 10' built for years outdoors.",
+      "image": "images/shop/metal-acm.webp",
+      "tag": "Heavy Duty",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4' × 8' · 3 mm White ACM", "price": 210 },
+        { "label": "4' × 8' · 3 mm Brushed Silver ACM", "price": 238 },
+        { "label": "4' × 10' · 3 mm White ACM", "price": 260 },
+        { "label": "5' × 10' · 3 mm White ACM", "price": 325 }
+      ]
+    },
+    {
+      "id": "oversized-ultraboard",
+      "category": "oversized",
+      "name": "Oversized UltraBoard Panel",
+      "short": "Giant rigid interior panels engineered to stay dead-flat without warping.",
+      "image": "images/shop/rigid-boards.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4' × 8' · 3/16\" Single-Sided", "price": 165 },
+        { "label": "4' × 8' · 1/2\" Heavy Single-Sided", "price": 215 }
+      ]
+    },
+    {
+      "id": "oversized-white-acrylic",
+      "category": "oversized",
+      "name": "Oversized White Acrylic Panel",
+      "short": "Seamless glossy white architectural sheet up to 4' × 8' for flagship interiors.",
+      "image": "images/shop/acrylic-poly.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4' × 8' · 1/8\" White Acrylic", "price": 290 },
+        { "label": "4' × 8' · 1/4\" Thick White Acrylic", "price": 365 }
+      ]
+    },
+    {
+      "id": "oversized-clear-acrylic",
+      "category": "oversized",
+      "name": "Oversized Clear Acrylic Panel",
+      "short": "Museum-grade full-sheet clear acrylic panels printed with solid or spot white.",
+      "image": "images/shop/acrylic-poly.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4' × 8' · 1/8\" Clear Acrylic", "price": 310 },
+        { "label": "4' × 8' · 1/4\" Thick Clear Acrylic", "price": 390 }
+      ]
+    },
+    {
+      "id": "oversized-polycarbonate",
+      "category": "oversized",
+      "name": "Oversized Polycarbonate Panel",
+      "short": "Large translucent shatter-resistant faces for big backlit sign cabinets.",
+      "image": "images/shop/acrylic-poly.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4' × 8' · 3/16\" Translucent", "price": 280 },
+        { "label": "4' × 10' · 3/16\" Translucent", "price": 350 }
+      ]
+    },
+    {
+      "id": "easel-stand",
+      "category": "misc",
+      "name": "Portable Tripod Easel Stand",
+      "short": "Collapsible black aluminum display easel for foamcore, PVC, and event signs.",
+      "image": "images/shop/display-hardware.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "Single Tripod Easel w/ Carry Case", "price": 25 },
+        { "label": "Set of 2 Tripod Easels", "price": 46 }
+      ]
+    },
+    {
+      "id": "step-stakes",
+      "category": "misc",
+      "name": "Yard Sign Wire Step Stakes",
+      "short": "Galvanized 10\" × 30\" H-frame wire stakes sized for 4 mm coroplast signs.",
+      "image": "images/shop/display-hardware.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "10-Pack H-Frame Stakes", "price": 18 },
+        { "label": "25-Pack H-Frame Stakes", "price": 42 },
+        { "label": "50-Pack H-Frame Stakes", "price": 79 }
+      ]
+    },
+    {
+      "id": "easel-backs",
+      "category": "misc",
+      "name": "Self-Adhesive Easel Backs",
+      "short": "Peel-and-stick white wing stands that turn rigid boards into countertop displays.",
+      "image": "images/shop/display-hardware.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "5-Pack (9\" Tabletop)", "price": 14 },
+        { "label": "10-Pack (15\" Display)", "price": 26 },
+        { "label": "25-Pack (9\" Bulk)", "price": 48 }
+      ]
+    },
+    {
+      "id": "standoffs",
+      "category": "misc",
+      "name": "Stainless Sign Standoffs (4-Pack)",
+      "short": "Brushed stainless steel barrel mounts for floating acrylic and metal plaques.",
+      "image": "images/shop/display-hardware.webp",
+      "type": "fixed",
+      "baseFee": 10,
+      "variants": [
+        { "label": "4-Pack · 3/4\" × 1\" Brushed Silver", "price": 15 },
+        { "label": "4-Pack · 1\" × 1\" Brushed Silver", "price": 19 },
+        { "label": "4-Pack · 1\" × 1\" Matte Black", "price": 21 }
+      ]
+    },
+    {
+      "id": "custom-specialty",
+      "category": "misc",
+      "name": "Custom Print / Specialty Job",
+      "short": "Unique shapes, kitting, multi-location drops, or anything not listed above.",
+      "image": "images/shop/vinyl-banner.webp",
+      "tag": "Custom",
+      "type": "quote"
+    }
+  ]
+}

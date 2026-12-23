@@ -22,6 +22,6 @@
   document.addEventListener('click', (event) => {
     if (!header.contains(event.target)) setOpen(false);
   });
-  const desktop = window.matchMedia('(min-width: 1151px)');
+  const desktop = window.matchMedia('(min-width: 1221px)');
   desktop.addEventListener('change', () => setOpen(false));
 })();

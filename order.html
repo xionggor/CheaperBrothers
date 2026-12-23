@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Online — Cheaper Brothers Inc.</title>
+  <meta name="description" content="Order custom banners, adhesive vinyl, rigid signs, oversized panels, and display hardware online with instant pricing. Free U.S. shipping over $400 and NYC-only installation." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://cheaperbrothers.com/order.html" />
+  <meta property="og:title" content="Order Online — Cheaper Brothers Inc." />
+  <meta property="og:description" content="Instant online pricing on 42 print &amp; signage products — single pieces to bulk runs. Free U.S. shipping over $400." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cheaperbrothers.com/order.html" />
+  <meta property="og:image" content="https://cheaperbrothers.com/images/shop/vinyl-banner.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site-header.css" />
+  <link rel="stylesheet" href="order.css" />
+  <script defer src="site-header.js"></script>
+  <script defer src="order.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18410327595"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'AW-18410327595');
+  </script>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="cb-top-bar">
+    <div class="cb-bar-inner">
+      <div class="cb-bar-left">Free shipping on all US orders over $400.</div>
+      <div class="cb-bar-right">
+        <a href="tel:+19178606506">TEL: (917) 860-6506</a>
+        <a href="mailto:info@cheaperbrothers.com">EMAIL: info@cheaperbrothers.com</a>
+        <a href="https://www.instagram.com/cheaperbrothers" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="cb-social">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared site header -->
+  <header class="cb-site-header">
+    <div class="cb-header-inner">
+      <div class="cb-header-logo">
+        <a href="main.html">CHEAPER BROTHERS <small>// INC.</small></a>
+      </div>
+      <nav class="cb-header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="main.html">Home</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="order.html" aria-current="page">Order Online</a>
+        <a href="main.html#services">Services</a>
+        <a href="branding.html">Branding &amp; Design</a>
+        <a href="main.html#about">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="main.html#contact" class="cb-nav-cta">Get a Quote</a>
+      </nav>
+      <button class="cb-hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="shop-hero">
+      <div class="container shop-hero-inner">
+        <div>
+          <span class="mono shop-eyebrow">Direct Online Ordering</span>
+          <h1>PRINT &amp; SIGNAGE.<br><span>PRICED INSTANTLY.</span></h1>
+          <p class="shop-hero-sub">Configure size, material, and finishing on 42 commercial print products — from single pieces to bulk runs. Lock your price online, review a free digital proof, and pay via secure link once approved.</p>
+          <div class="shop-hero-meta">
+            <span class="shop-hero-pill">FREE U.S. SHIPPING OVER $400</span>
+            <span class="shop-hero-pill">FREE DIGITAL PROOF BEFORE PRINT</span>
+            <span class="shop-hero-pill">NYC-ONLY INSTALLATION AVAILABLE</span>
+          </div>
+        </div>
+        <button type="button" class="hero-cart-btn" data-open-cart>
+          <span>Order Bag</span>
+          <span class="cart-count-badge" data-cart-count>0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Sticky Filter & Search Toolbar -->
+    <div class="shop-toolbar">
+      <div class="container toolbar-inner">
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Product categories"></div>
+        <div class="toolbar-right">
+          <input type="search" id="shopSearch" class="shop-search" placeholder="Search 42 products..." aria-label="Search products" />
+          <button type="button" class="toolbar-cart-btn" data-open-cart>
+            Bag (<span data-cart-count>0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Catalog -->
+    <section class="shop-section">
+      <div class="container">
+        <div class="shop-results-bar">
+          <span class="shop-results-count" id="resultsCount">LOADING CATALOG...</span>
+          <span class="shop-results-count">SINGLE PIECES TO BULK RUNS</span>
+        </div>
+        <div class="product-catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- How Ordering Works -->
+    <section class="order-steps-band">
+      <div class="container order-steps-grid">
+        <div class="order-step">
+          <span class="order-step-num">01 — CONFIGURE &amp; ADD</span>
+          <h3>Instant Pricing</h3>
+          <p>Enter exact dimensions, pick your material and finishing, and see your upfront price — no waiting on a quote for standard items.</p>
+        </div>
+        <div class="order-step">
+          <span class="order-step-num">02 — RESERVE &amp; PROOF</span>
+          <h3>No Card Needed Yet</h3>
+          <p>Submit your bag to lock pricing. Within 2 hours (9am–5pm ET), we confirm your files, send a free digital proof, and share a secure payment link (Card / Stripe / Zelle).</p>
+        </div>
+        <div class="order-step">
+          <span class="order-step-num">03 — PRINT &amp; SHIP</span>
+          <h3>U.S. Delivery or NYC Install</h3>
+          <p>Approved jobs go straight to print. Orders ship nationwide (free over $400), with optional professional installation in New York City only.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© 2026 Cheaper Brothers Inc.</span>
+    <span>Direct Online Print &amp; Signage · Brooklyn, NY</span>
+  </footer>
+
+  <!-- Configurator Modal -->
+  <div class="modal-backdrop" id="configBackdrop" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
+    <div class="config-modal">
+      <button type="button" class="modal-close" id="configClose" aria-label="Close configurator">×</button>
+      <div class="modal-media">
+        <img id="cfgImg" src="images/shop/vinyl-banner.webp" alt="" />
+        <div class="modal-media-note">
+          <strong>Free digital proof included.</strong> Print-ready artwork can be emailed right after checkout to <a href="mailto:info@cheaperbrothers.com" style="text-decoration: underline;">info@cheaperbrothers.com</a>. Need design help? Mention it in your bag.
+        </div>
+      </div>
+      <div class="modal-body">
+        <span class="modal-cat" id="cfgCat"></span>
+        <h2 class="modal-title" id="cfgTitle"></h2>
+        <p class="modal-desc" id="cfgDesc"></p>
+        <div id="cfgFields" style="display:flex; flex-direction:column; gap:12px;"></div>
+        <div class="cfg-price-box">
+          <span class="cfg-price-meta" id="cfgPriceMeta"></span>
+          <span class="cfg-price-total" id="cfgPriceTotal">$0</span>
+        </div>
+        <button type="button" class="cfg-add-btn" id="cfgAddBtn">Add to Order Bag →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" role="dialog" aria-modal="true" aria-label="Order bag">
+    <aside class="cart-drawer">
+      <div class="drawer-header">
+        <h2>Your Order Bag</h2>
+        <button type="button" class="drawer-close" id="cartClose" aria-label="Close order bag">×</button>
+      </div>
+      <div class="shipping-bar">
+        <div id="shippingMsg">Add $400 more to unlock free U.S. shipping.</div>
+        <div class="shipping-track"><div class="shipping-fill" id="shippingFill" style="width:0%"></div></div>
+      </div>
+      <div class="drawer-scroll">
+        <div id="cartItems" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+        <form id="orderCheckoutForm" class="checkout-box" style="display:none;">
+          <h3>Reserve &amp; Checkout</h3>
+          <div class="checkout-note">
+            No card charged here. Submitting locks your price — we'll send your free proof &amp; secure payment link (Card / Stripe / Zelle) within <strong>2 hours (9am–5pm ET)</strong>.
+          </div>
+          <div class="cfg-group">
+            <label class="cfg-label" for="ordName">Your Name *</label>
+            <input type="text" id="ordName" class="cfg-control" placeholder="Alex Rivera" required />
+          </div>
+          <div class="cfg-row">
+            <div class="cfg-group">
+              <label class="cfg-label" for="ordEmail">Email *</label>
+              <input type="email" id="ordEmail" class="cfg-control" placeholder="you@company.com" required />
+            </div>
+            <div class="cfg-group">
+              <label class="cfg-label" for="ordPhone">Phone (Optional)</label>
+              <input type="tel" id="ordPhone" class="cfg-control" placeholder="(917) 000-0000" />
+            </div>
+          </div>
+          <div class="cfg-group">
+            <label class="cfg-label" for="ordAddress">Shipping Address / City &amp; ZIP *</label>
+            <input type="text" id="ordAddress" class="cfg-control" placeholder="123 Main St, Brooklyn, NY 11201" required />
+          </div>
+          <div class="cfg-group">
+            <label class="cfg-label" for="ordArtwork">Artwork Status</label>
+            <select id="ordArtwork" class="cfg-control">
+              <option value="I will email print-ready files">I'll email print-ready files after checkout</option>
+              <option value="Need file check / resizing">I have a logo — need file check / layout</option>
+              <option value="Need custom design from scratch">I need custom design from scratch</option>
+            </select>
+          </div>
+          <label class="check-inline">
+            <input type="checkbox" id="ordNycInstall" />
+            <span>Request NYC-only professional installation quote (quoted separately based on site).</span>
+          </label>
+          <div class="cfg-group">
+            <label class="cfg-label" for="ordNotes">Order Notes (Optional)</label>
+            <textarea id="ordNotes" class="cfg-control" rows="2" placeholder="Target deadline, delivery instructions, or bulk pricing note..."></textarea>
+          </div>
+        </form>
+      </div>
+      <div class="drawer-footer">
+        <div class="subtotal-row">
+          <span>EST. SUBTOTAL</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <button type="submit" form="orderCheckoutForm" id="submitOrderBtn" class="cfg-add-btn" disabled>Submit Order &amp; Get Payment Link →</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="shop-toast" id="shopToast" role="status" aria-live="polite"></div>
+</body>
+</html>
