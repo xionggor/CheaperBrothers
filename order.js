@@ -1,15 +1,17 @@
-/* Cheaper Brothers — Interactive Online Order Engine */
+/* Cheaper Brothers — Spec-Gathering Quote Request Catalog Engine */
 (() => {
   'use strict';
 
-  const ORDER_ENDPOINT = 'https://cheaper-quotes.cheaperbrothersnyc.workers.dev';
-  const CART_KEY = 'cb_online_order_cart_v2';
+  const QUOTE_ENDPOINT = 'https://cheaper-quotes.cheaperbrothersnyc.workers.dev';
+  const QUOTE_LIST_KEY = 'cb_quote_list_v1';
 
   let catalog = null;
   let activeCategory = 'all';
   let searchQuery = '';
   let activeProduct = null;
-  let cart = loadCart();
+  let currentSummaryText = '';
+  let currentQty = 1;
+  let quoteList = loadList();
 
   const els = {
     catTabs: document.getElementById('catTabs'),
@@ -27,30 +29,22 @@
     modalTitle: document.getElementById('cfgTitle'),
     modalDesc: document.getElementById('cfgDesc'),
     modalFields: document.getElementById('cfgFields'),
-    modalMeta: document.getElementById('cfgPriceMeta'),
-    modalTotal: document.getElementById('cfgPriceTotal'),
-    modalAddBtn: document.getElementById('cfgAddBtn'),
+    modalSpecSummary: document.getElementById('cfgSpecSummary'),
+    modalQuoteNowBtn: document.getElementById('cfgQuoteNowBtn'),
+    modalAddKeepBtn: document.getElementById('cfgAddKeepBtn'),
     // Drawer
     drawerBackdrop: document.getElementById('cartBackdrop'),
     drawerClose: document.getElementById('cartClose'),
-    shippingMsg: document.getElementById('shippingMsg'),
-    shippingFill: document.getElementById('shippingFill'),
+    freightWarning: document.getElementById('freightWarning'),
     cartItems: document.getElementById('cartItems'),
-    cartSubtotal: document.getElementById('cartSubtotal'),
-    checkoutForm: document.getElementById('orderCheckoutForm'),
+    cartSummary: document.getElementById('cartSummary'),
+    quoteForm: document.getElementById('orderQuoteForm'),
     submitBtn: document.getElementById('submitOrderBtn')
   };
 
-  function money(n) {
-    return '$' + Number(n || 0).toLocaleString('en-US', {
-      minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-      maximumFractionDigits: 2
-    });
-  }
-
-  function loadCart() {
+  function loadList() {
     try {
-      const raw = localStorage.getItem(CART_KEY);
+      const raw = localStorage.getItem(QUOTE_LIST_KEY);
       const parsed = raw ? JSON.parse(raw) : [];
       return Array.isArray(parsed) ? parsed : [];
     } catch {
@@ -58,9 +52,9 @@
     }
   }
 
-  function saveCart() {
-    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch {}
-    updateCartBadges();
+  function saveList() {
+    try { localStorage.setItem(QUOTE_LIST_KEY, JSON.stringify(quoteList)); } catch {}
+    updateBadges();
   }
 
   function showToast(msg) {
@@ -68,62 +62,12 @@
     els.toast.textContent = msg;
     els.toast.classList.add('show');
     clearTimeout(showToast._timer);
-    showToast._timer = setTimeout(() => els.toast.classList.remove('show'), 2400);
+    showToast._timer = setTimeout(() => els.toast.classList.remove('show'), 2600);
   }
 
   function getCategoryLabel(id) {
     const found = catalog?.categories?.find(c => c.id === id);
     return found ? found.label : id;
-  }
-
-  function startingPrice(p) {
-    if (p.type === 'quote') return 'Custom Quote';
-    if (p.type === 'fixed') {
-      const minVar = Math.min(...p.variants.map(v => v.price));
-      return `From ${money(minVar + (p.baseFee || 0))}`;
-    }
-    if (p.type === 'sqft') {
-      return `From ${money(p.minSubtotal + (p.baseFee || 0))}`;
-    }
-    return 'Get Quote';
-  }
-
-  function computeLineItemTotal(p, state) {
-    if (p.type === 'quote') return 0;
-    const qty = Math.max(1, parseInt(state.qty, 10) || 1);
-    const fee = p.baseFee || 0;
-
-    if (p.type === 'fixed') {
-      const variant = p.variants[state.variantIdx] || p.variants[0];
-      return {
-        unitTotal: variant.price,
-        lineTotal: Math.round((variant.price * qty + fee) * 100) / 100,
-        spec: variant.label
-      };
-    }
-
-    const minW = p.minW || 4;
-    const minH = p.minH || 4;
-    const w = Math.max(minW, Math.min(p.maxW || 1200, Number(state.w) || p.defaultW));
-    const h = Math.max(minH, Math.min(p.maxH || 7200, Number(state.h) || p.defaultH));
-    const rawSqft = (w * h) / 144;
-    const sqft = Math.max(p.minSqFt || 0, rawSqft);
-    const mat = p.materials[state.matIdx] || p.materials[0];
-    const opt = p.options[state.optIdx] || p.options[0];
-
-    let unit = Math.max(sqft * mat.rate, p.minSubtotal || 0);
-    if (opt.multiplier) unit *= opt.multiplier;
-    if (opt.addPerSqFt) unit += sqft * opt.addPerSqFt;
-    if (opt.addFlat) unit += opt.addFlat;
-
-    unit = Math.round(unit * 100) / 100;
-    const lineTotal = Math.round((unit * qty + fee) * 100) / 100;
-    return {
-      sqft: Math.round(sqft * 100) / 100,
-      unitTotal: unit,
-      lineTotal,
-      spec: `${w}" × ${h}" (${(Math.round(sqft * 10) / 10)} sq ft billed) · ${mat.label} · ${opt.label}`
-    };
   }
 
   function renderTabs() {
@@ -135,6 +79,8 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'cat-tab' + (cat.id === activeCategory ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(cat.id === activeCategory));
       btn.textContent = `${cat.label} (${count})`;
       btn.addEventListener('click', () => {
         activeCategory = cat.id;
@@ -151,9 +97,15 @@
       const catOk = activeCategory === 'all' || p.category === activeCategory;
       if (!catOk) return false;
       if (!q) return true;
+      const fieldText = (p.fields || [])
+        .map(f => `${f.label} ${(f.choices || []).join(' ')}`)
+        .join(' ')
+        .toLowerCase();
       return (
         p.name.toLowerCase().includes(q) ||
         p.short.toLowerCase().includes(q) ||
+        (p.specTag || '').toLowerCase().includes(q) ||
+        fieldText.includes(q) ||
         getCategoryLabel(p.category).toLowerCase().includes(q)
       );
     });
@@ -184,6 +136,7 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
+      media.addEventListener('click', () => openConfigurator(p));
 
       if (p.tag) {
         const tag = document.createElement('span');
@@ -197,11 +150,12 @@
 
       const cat = document.createElement('span');
       cat.className = 'shop-card-cat';
-      cat.textContent = getCategoryLabel(p.category) + (p.shippingType === 'freight' ? ' · Freight Separately' : '');
+      cat.textContent = getCategoryLabel(p.category) + (p.shippingType === 'freight' ? ' · Freight Quoted' : '');
 
       const title = document.createElement('h3');
       title.className = 'shop-card-title';
       title.textContent = p.name;
+      title.addEventListener('click', () => openConfigurator(p));
 
       const desc = document.createElement('p');
       desc.className = 'shop-card-desc';
@@ -210,34 +164,35 @@
       const footer = document.createElement('div');
       footer.className = 'shop-card-footer';
 
-      const price = document.createElement('span');
-      price.className = 'shop-card-price';
-      price.textContent = startingPrice(p);
+      const spec = document.createElement('span');
+      spec.className = 'shop-card-spec';
+      spec.textContent = p.specTag || 'Custom Specs';
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'shop-card-btn';
-      btn.textContent = p.type === 'quote' ? 'Request Quote →' : 'Configure →';
-      btn.addEventListener('click', () => {
-        if (p.type === 'quote') {
-          window.location.href = 'contact.html?service=other';
-        } else {
-          openConfigurator(p);
-        }
-      });
+      btn.textContent = p.type === 'custom_quote' ? 'Describe Job →' : 'Select Specs →';
+      btn.addEventListener('click', () => openConfigurator(p));
 
-      footer.append(price, btn);
+      footer.append(spec, btn);
       body.append(cat, title, desc, footer);
       card.append(media, body);
       els.grid.appendChild(card);
     });
   }
 
+  function formatDimensions(w, h) {
+    const wf = Math.round((w / 12) * 10) / 10;
+    const hf = Math.round((h / 12) * 10) / 10;
+    const sqft = Math.round(((w * h) / 144) * 100) / 100;
+    return `${w}" × ${h}" (${wf} ft × ${hf} ft · ${sqft} sq ft)`;
+  }
+
   function openConfigurator(p) {
     activeProduct = p;
     els.modalImg.src = p.image;
     els.modalImg.alt = p.name;
-    els.modalCat.textContent = getCategoryLabel(p.category);
+    els.modalCat.textContent = getCategoryLabel(p.category) + (p.shippingType === 'freight' ? ' · Freight Quoted Separately' : '');
     els.modalTitle.textContent = p.name;
     els.modalDesc.textContent = p.short;
     els.modalFields.innerHTML = '';
@@ -245,27 +200,43 @@
     const state = {
       w: p.defaultW || 24,
       h: p.defaultH || 36,
-      matIdx: 0,
-      optIdx: 0,
-      variantIdx: 0,
-      qty: 1
+      customSizeText: '',
+      qty: 1,
+      selections: {}
     };
+    (p.fields || []).forEach(f => {
+      state.selections[f.id] = f.choices[0] || '';
+    });
 
-    const refreshPrice = () => {
-      const calc = computeLineItemTotal(p, state);
-      els.modalTotal.textContent = money(calc.lineTotal);
-      const freightNote = p.shippingType === 'freight' ? ' · Shipping quoted separately' : '';
-      if (p.type === 'sqft') {
-        els.modalMeta.textContent = `${calc.sqft} sq ft · ${state.qty} pc(s) · Proof included${freightNote}`;
-      } else {
-        els.modalMeta.textContent = `${state.qty} unit(s) · Proof included${freightNote}`;
+    let dimReadout = null;
+
+    const refreshSummary = () => {
+      const parts = [];
+      if (p.type === 'custom_size') {
+        const minW = p.minW || 1;
+        const minH = p.minH || 1;
+        const maxW = p.maxW || 1800;
+        const maxH = p.maxH || 7200;
+        const w = Math.max(minW, Math.min(maxW, Number(state.w) || p.defaultW || 24));
+        const h = Math.max(minH, Math.min(maxH, Number(state.h) || p.defaultH || 36));
+        const dimStr = formatDimensions(w, h);
+        parts.push(dimStr);
+        if (dimReadout) dimReadout.textContent = `Selected Size: ${dimStr}`;
+      } else if (p.type === 'custom_quote' && state.customSizeText.trim()) {
+        parts.push(`Size: ${state.customSizeText.trim()}`);
       }
-      els.modalAddBtn.dataset.calcSpec = calc.spec;
-      els.modalAddBtn.dataset.calcTotal = String(calc.lineTotal);
-      els.modalAddBtn.dataset.calcQty = String(state.qty);
+
+      (p.fields || []).forEach(f => {
+        if (state.selections[f.id]) parts.push(state.selections[f.id]);
+      });
+
+      const qty = Math.max(1, parseInt(state.qty, 10) || 1);
+      currentQty = qty;
+      currentSummaryText = parts.join(' · ');
+      els.modalSpecSummary.textContent = `${qty} pc(s) — ${currentSummaryText || 'Standard configuration'}`;
     };
 
-    if (p.type === 'sqft') {
+    if (p.type === 'custom_size') {
       const sizeGroup = document.createElement('div');
       sizeGroup.className = 'cfg-group';
       const row = document.createElement('div');
@@ -276,15 +247,16 @@
       const wLbl = document.createElement('label');
       wLbl.className = 'cfg-label';
       wLbl.htmlFor = 'cfgW';
-      wLbl.textContent = 'Width (inches)';
+      wLbl.textContent = `Width (in · ${p.minW || 1}–${p.maxW || 1800})`;
       const wIn = document.createElement('input');
       wIn.id = 'cfgW';
       wIn.type = 'number';
-      wIn.min = String(p.minW || 4);
-      wIn.max = String(p.maxW || 1200);
+      wIn.min = String(p.minW || 1);
+      wIn.max = String(p.maxW || 1800);
+      wIn.step = 'any';
       wIn.value = String(state.w);
       wIn.className = 'cfg-control';
-      wIn.addEventListener('input', () => { state.w = wIn.value; refreshPrice(); });
+      wIn.addEventListener('input', () => { state.w = wIn.value; refreshSummary(); });
       wWrap.append(wLbl, wIn);
 
       const hWrap = document.createElement('div');
@@ -292,19 +264,24 @@
       const hLbl = document.createElement('label');
       hLbl.className = 'cfg-label';
       hLbl.htmlFor = 'cfgH';
-      hLbl.textContent = 'Height (inches)';
+      hLbl.textContent = `Height (in · ${p.minH || 1}–${p.maxH || 7200})`;
       const hIn = document.createElement('input');
       hIn.id = 'cfgH';
       hIn.type = 'number';
-      hIn.min = String(p.minH || 4);
+      hIn.min = String(p.minH || 1);
       hIn.max = String(p.maxH || 7200);
+      hIn.step = 'any';
       hIn.value = String(state.h);
       hIn.className = 'cfg-control';
-      hIn.addEventListener('input', () => { state.h = hIn.value; refreshPrice(); });
+      hIn.addEventListener('input', () => { state.h = hIn.value; refreshSummary(); });
       hWrap.append(hLbl, hIn);
 
       row.append(wWrap, hWrap);
       sizeGroup.appendChild(row);
+
+      dimReadout = document.createElement('div');
+      dimReadout.className = 'dim-readout';
+      sizeGroup.appendChild(dimReadout);
 
       if (p.presets?.length) {
         const presetRow = document.createElement('div');
@@ -317,73 +294,55 @@
           chip.addEventListener('click', () => {
             state.w = pw; state.h = ph;
             wIn.value = String(pw); hIn.value = String(ph);
-            refreshPrice();
+            refreshSummary();
           });
           presetRow.appendChild(chip);
         });
         sizeGroup.appendChild(presetRow);
       }
       els.modalFields.appendChild(sizeGroup);
-
-      // Material
-      const matGroup = document.createElement('div');
-      matGroup.className = 'cfg-group';
-      const matLbl = document.createElement('label');
-      matLbl.className = 'cfg-label';
-      matLbl.htmlFor = 'cfgMat';
-      matLbl.textContent = 'Material';
-      const matSel = document.createElement('select');
-      matSel.id = 'cfgMat';
-      matSel.className = 'cfg-control';
-      p.materials.forEach((m, i) => {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = m.label;
-        matSel.appendChild(opt);
-      });
-      matSel.addEventListener('change', () => { state.matIdx = Number(matSel.value); refreshPrice(); });
-      matGroup.append(matLbl, matSel);
-      els.modalFields.appendChild(matGroup);
-
-      // Option / Finishing
-      const optGroup = document.createElement('div');
-      optGroup.className = 'cfg-group';
-      const optLbl = document.createElement('label');
-      optLbl.className = 'cfg-label';
-      optLbl.htmlFor = 'cfgOpt';
-      optLbl.textContent = 'Finishing / Sides';
-      const optSel = document.createElement('select');
-      optSel.id = 'cfgOpt';
-      optSel.className = 'cfg-control';
-      p.options.forEach((o, i) => {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = o.label;
-        optSel.appendChild(opt);
-      });
-      optSel.addEventListener('change', () => { state.optIdx = Number(optSel.value); refreshPrice(); });
-      optGroup.append(optLbl, optSel);
-      els.modalFields.appendChild(optGroup);
-    } else if (p.type === 'fixed') {
-      const varGroup = document.createElement('div');
-      varGroup.className = 'cfg-group';
-      const varLbl = document.createElement('label');
-      varLbl.className = 'cfg-label';
-      varLbl.htmlFor = 'cfgVar';
-      varLbl.textContent = 'Size / Package';
-      const varSel = document.createElement('select');
-      varSel.id = 'cfgVar';
-      varSel.className = 'cfg-control';
-      p.variants.forEach((v, i) => {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = `${v.label} — ${money(v.price + (p.baseFee || 0))}`;
-        varSel.appendChild(opt);
-      });
-      varSel.addEventListener('change', () => { state.variantIdx = Number(varSel.value); refreshPrice(); });
-      varGroup.append(varLbl, varSel);
-      els.modalFields.appendChild(varGroup);
+    } else if (p.type === 'custom_quote') {
+      const dimGroup = document.createElement('div');
+      dimGroup.className = 'cfg-group';
+      const dimLbl = document.createElement('label');
+      dimLbl.className = 'cfg-label';
+      dimLbl.htmlFor = 'cfgCustomDim';
+      dimLbl.textContent = 'Approximate Size / Dimensions (Optional)';
+      const dimIn = document.createElement('input');
+      dimIn.id = 'cfgCustomDim';
+      dimIn.type = 'text';
+      dimIn.className = 'cfg-control';
+      dimIn.placeholder = 'e.g., 10 ft wide storefront sign, or 36" × 24" die-cut logo';
+      dimIn.addEventListener('input', () => { state.customSizeText = dimIn.value; refreshSummary(); });
+      dimGroup.append(dimLbl, dimIn);
+      els.modalFields.appendChild(dimGroup);
     }
+
+    // Dynamic spec fields
+    (p.fields || []).forEach((f, idx) => {
+      const fGroup = document.createElement('div');
+      fGroup.className = 'cfg-group';
+      const fLbl = document.createElement('label');
+      fLbl.className = 'cfg-label';
+      const fid = `cfgField_${idx}`;
+      fLbl.htmlFor = fid;
+      fLbl.textContent = f.label;
+      const sel = document.createElement('select');
+      sel.id = fid;
+      sel.className = 'cfg-control';
+      f.choices.forEach(choice => {
+        const opt = document.createElement('option');
+        opt.value = choice;
+        opt.textContent = choice;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', () => {
+        state.selections[f.id] = sel.value;
+        refreshSummary();
+      });
+      fGroup.append(fLbl, sel);
+      els.modalFields.appendChild(fGroup);
+    });
 
     // Quantity
     const qtyGroup = document.createElement('div');
@@ -391,7 +350,7 @@
     const qtyLbl = document.createElement('label');
     qtyLbl.className = 'cfg-label';
     qtyLbl.htmlFor = 'cfgQty';
-    qtyLbl.textContent = p.shippingType === 'freight' && p.type === 'fixed' ? 'Number of Sheets' : 'Quantity';
+    qtyLbl.textContent = 'Quantity';
     const qtyIn = document.createElement('input');
     qtyIn.id = 'cfgQty';
     qtyIn.type = 'number';
@@ -401,34 +360,39 @@
     qtyIn.className = 'cfg-control';
     qtyIn.addEventListener('input', () => {
       state.qty = Math.max(1, Math.min(5000, parseInt(qtyIn.value, 10) || 1));
-      refreshPrice();
+      refreshSummary();
     });
     qtyGroup.append(qtyLbl, qtyIn);
     els.modalFields.appendChild(qtyGroup);
 
-    // Optional artwork / nesting note
+    // Notes
     const noteGroup = document.createElement('div');
     noteGroup.className = 'cfg-group';
     const noteLbl = document.createElement('label');
     noteLbl.className = 'cfg-label';
     noteLbl.htmlFor = 'cfgNote';
-    noteLbl.textContent = p.noteHint ? 'Cut Sizes / Nesting Notes (Optional)' : 'Item Notes (Optional)';
+    noteLbl.textContent = p.nestingNote ? 'Extra Cut Sizes / Nesting Notes (Optional)' : 'Item Notes / Special Requests (Optional)';
     const noteIn = document.createElement('input');
     noteIn.id = 'cfgNote';
     noteIn.type = 'text';
-    noteIn.placeholder = p.noteHint || 'e.g., grommets every 2 ft, rush date, matching colors';
+    noteIn.placeholder = p.noteHint || 'e.g., deadline, Pantone color match, special cutting';
     noteIn.className = 'cfg-control';
     noteGroup.append(noteLbl, noteIn);
     els.modalFields.appendChild(noteGroup);
 
-    if (p.noteHint || p.shippingType === 'freight') {
+    // Informational callouts (size note, nesting note, freight note)
+    const callouts = [p.sizeNote, p.nestingNote].filter(Boolean);
+    if (p.shippingType === 'freight') {
+      callouts.push('Rigid/oversized sheets ship via quoted freight carrier — delivery cost is included clearly in your estimate.');
+    }
+    if (callouts.length) {
       const hint = document.createElement('div');
       hint.className = 'checkout-note';
-      hint.textContent = (p.noteHint ? p.noteHint + ' ' : '') + (p.shippingType === 'freight' ? 'Rigid/oversized sheets ship via quoted carrier — shipping is calculated separately and excluded from free parcel shipping.' : '');
+      hint.textContent = callouts.join(' ');
       els.modalFields.appendChild(hint);
     }
 
-    refreshPrice();
+    refreshSummary();
     els.modalBackdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -439,97 +403,85 @@
     activeProduct = null;
   }
 
-  function addToCart() {
+  function addItemFromModal(openDrawerAfter) {
     if (!activeProduct) return;
-    const total = Number(els.modalAddBtn.dataset.calcTotal) || 0;
-    const spec = els.modalAddBtn.dataset.calcSpec || '';
-    const qty = Math.max(1, parseInt(els.modalAddBtn.dataset.calcQty, 10) || 1);
+    const productName = activeProduct.name;
+    const productId = activeProduct.id;
+    const shippingType = activeProduct.shippingType || 'parcel';
+    const spec = currentSummaryText;
+    const qty = Math.max(1, currentQty || 1);
     const note = (document.getElementById('cfgNote')?.value || '').trim();
 
-    cart.push({
+    quoteList.push({
       uid: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      productId: activeProduct.id,
-      name: activeProduct.name,
+      productId,
+      name: productName,
       spec,
       note,
       qty,
-      shippingType: activeProduct.shippingType || 'parcel',
-      baseLine: total,
-      baseQty: qty,
-      lineTotal: total
+      shippingType
     });
 
-    saveCart();
+    saveList();
     closeConfigurator();
-    renderCart();
-    showToast(`Added ${activeProduct.name} to order`);
-    openCart();
+    renderList();
+
+    if (openDrawerAfter) {
+      showToast(`Added ${productName} — finish below to request your quote`);
+      openDrawer();
+    } else {
+      showToast(`Added ${productName} (${quoteList.length} in Quote List)`);
+    }
   }
 
-  function updateCartBadges() {
-    const count = cart.length;
+  function updateBadges() {
+    const count = quoteList.length;
     els.cartBadges.forEach(b => { b.textContent = String(count); });
   }
 
-  function getSubtotal() {
-    return Math.round(cart.reduce((sum, item) => sum + Number(item.lineTotal || 0), 0) * 100) / 100;
-  }
-
   function updateItemQty(uid, delta) {
-    const item = cart.find(i => i.uid === uid);
+    const item = quoteList.find(i => i.uid === uid);
     if (!item) return;
-    const nextQty = Math.max(1, item.qty + delta);
-    // Preserve flat $10 line fee by scaling only the variable portion
-    const product = catalog?.products?.find(p => p.id === item.productId);
-    const fee = product?.baseFee || 0;
-    const variablePerUnit = item.baseQty > 0 ? Math.max(0, item.baseLine - fee) / item.baseQty : 0;
-    item.qty = nextQty;
-    item.lineTotal = Math.round((variablePerUnit * nextQty + fee) * 100) / 100;
-    saveCart();
-    renderCart();
+    item.qty = Math.max(1, Math.min(5000, item.qty + delta));
+    saveList();
+    renderList();
   }
 
   function removeItem(uid) {
-    cart = cart.filter(i => i.uid !== uid);
-    saveCart();
-    renderCart();
+    quoteList = quoteList.filter(i => i.uid !== uid);
+    saveList();
+    renderList();
   }
 
-  function renderCart() {
-    const subtotal = getSubtotal();
-    const threshold = catalog?.freeShippingThreshold || 400;
-    const hasFreight = cart.some(i => i.shippingType === 'freight');
-    const pct = hasFreight ? 100 : Math.min(100, Math.round((subtotal / threshold) * 100));
+  function renderList() {
+    const hasFreight = quoteList.some(i => i.shippingType === 'freight');
+    const totalUnits = quoteList.reduce((sum, i) => sum + (parseInt(i.qty, 10) || 1), 0);
 
-    if (hasFreight) {
-      els.shippingMsg.textContent = 'Rigid/oversized sheets in bag: shipping & freight quoted separately on invoice (not free parcel shipping).';
-      els.shippingFill.style.background = '#f4c754';
-    } else if (subtotal >= threshold) {
-      els.shippingMsg.textContent = 'Unlocked: FREE standard U.S. parcel shipping on this order.';
-      els.shippingFill.style.background = '#00c78b';
-    } else {
-      els.shippingMsg.textContent = `Add ${money(Math.round((threshold - subtotal) * 100) / 100)} more for free U.S. parcel shipping.`;
-      els.shippingFill.style.background = '#00c78b';
+    els.cartSummary.textContent = quoteList.length
+      ? `${quoteList.length} item${quoteList.length === 1 ? '' : 's'} · ${totalUnits} unit${totalUnits === 1 ? '' : 's'}`
+      : '0 items';
+
+    if (els.freightWarning) {
+      els.freightWarning.style.display = hasFreight ? 'block' : 'none';
     }
-    els.shippingFill.style.width = `${pct}%`;
-    els.cartSubtotal.textContent = money(subtotal);
+
     els.cartItems.innerHTML = '';
 
-    if (!cart.length) {
+    if (!quoteList.length) {
       const empty = document.createElement('p');
       empty.style.fontSize = '0.88rem';
       empty.style.color = '#86868b';
-      empty.textContent = 'Your order bag is empty. Configure any product to see instant pricing and add it here.';
+      empty.textContent = 'Your quote list is empty. Select any product to pick exact sizes, materials, and finishing, then send your specs to us in one click.';
       els.cartItems.appendChild(empty);
-      els.checkoutForm.style.display = 'none';
+      els.quoteForm.style.display = 'none';
       els.submitBtn.disabled = true;
       return;
     }
 
-    els.checkoutForm.style.display = 'flex';
+    els.quoteForm.style.display = 'flex';
     els.submitBtn.disabled = false;
 
-    cart.forEach(item => {
+    quoteList.forEach(item => {
       const card = document.createElement('div');
       card.className = 'cart-item';
 
@@ -538,14 +490,14 @@
       const name = document.createElement('span');
       name.className = 'cart-item-name';
       name.textContent = item.name;
-      const price = document.createElement('span');
-      price.className = 'cart-item-price';
-      price.textContent = money(item.lineTotal);
-      top.append(name, price);
+      const qtyTag = document.createElement('span');
+      qtyTag.className = 'cart-item-qty-tag';
+      qtyTag.textContent = `Qty × ${item.qty}`;
+      top.append(name, qtyTag);
 
       const spec = document.createElement('div');
       spec.className = 'cart-item-spec';
-      spec.textContent = item.spec + (item.note ? ` · Note: ${item.note}` : '');
+      spec.textContent = (item.spec || 'Standard specs') + (item.note ? ` · Note: ${item.note}` : '');
 
       const actions = document.createElement('div');
       actions.className = 'cart-item-actions';
@@ -578,29 +530,24 @@
     });
   }
 
-  function openCart() {
-    renderCart();
+  function openDrawer() {
+    renderList();
     els.drawerBackdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeCart() {
+  function closeDrawer() {
     els.drawerBackdrop.classList.remove('open');
     document.body.style.overflow = '';
   }
 
-  async function submitOrder(e) {
+  async function submitQuoteRequest(e) {
     e.preventDefault();
-    if (!cart.length) return;
+    if (!quoteList.length) return;
 
-    const subtotal = getSubtotal();
-    const hasFreight = cart.some(i => i.shippingType === 'freight');
-    const freeShip = !hasFreight && subtotal >= (catalog?.freeShippingThreshold || 400);
-    const shippingLine = hasFreight
-      ? 'Shipping: Rigid/oversized sheet freight quoted separately (NOT free parcel shipping)'
-      : (freeShip ? 'FREE U.S. standard parcel shipping (Order over $400)' : 'Standard U.S. parcel shipping quoted on invoice');
-    const lines = cart.map((item, idx) =>
-      `${idx + 1}. ${item.name} × ${item.qty} — ${money(item.lineTotal)}\n   Specs: ${item.spec}${item.note ? `\n   Note: ${item.note}` : ''}`
+    const hasFreight = quoteList.some(i => i.shippingType === 'freight');
+    const lines = quoteList.map((item, idx) =>
+      `${idx + 1}. ${item.name} — Qty: ${item.qty}\n   Specs: ${item.spec || 'Standard'}${item.note ? `\n   Item Notes: ${item.note}` : ''}`
     ).join('\n\n');
 
     const name = document.getElementById('ordName').value.trim();
@@ -612,27 +559,27 @@
     const extraNotes = document.getElementById('ordNotes').value.trim();
 
     const message = [
-      `ONLINE ORDER SUMMARY (Subtotal: ${money(subtotal)})`,
-      shippingLine,
+      `CATALOG QUOTE REQUEST (${quoteList.length} item${quoteList.length === 1 ? '' : 's'})`,
+      hasFreight ? 'Shipping Note: Includes rigid/oversized sheet(s) — quote freight carrier.' : 'Shipping Note: Standard parcel delivery.',
       `NYC Installation Requested: ${nycInstall ? 'YES (quote separately)' : 'No'}`,
       `Artwork Status: ${artwork}`,
       `Delivery Address: ${address || '(not provided)'}`,
       '',
-      'ITEMS:',
+      'REQUESTED ITEMS & SPECS:',
       lines,
       extraNotes ? `\nAdditional Notes:\n${extraNotes}` : ''
     ].join('\n');
 
     const originalLabel = els.submitBtn.textContent;
-    els.submitBtn.textContent = 'Submitting Order...';
+    els.submitBtn.textContent = 'Sending Request...';
     els.submitBtn.disabled = true;
 
     try {
-      const res = await fetch(ORDER_ENDPOINT, {
+      const res = await fetch(QUOTE_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          service: `Online Order (${money(subtotal)} · ${cart.length} item${cart.length === 1 ? '' : 's'})`,
+          service: `Catalog Quote Request (${quoteList.length} item${quoteList.length === 1 ? '' : 's'})`,
           name,
           email,
           phone,
@@ -640,11 +587,11 @@
         })
       });
       if (res.ok) {
-        cart = [];
-        saveCart();
+        quoteList = [];
+        saveList();
         window.location.href = 'thank-you.html';
       } else {
-        alert('Could not submit your order right now. Please try again or email info@cheaperbrothers.com.');
+        alert('Could not send your quote request right now. Please try again or email info@cheaperbrothers.com.');
       }
     } catch {
       alert('Network error. Please check your connection and try again.');
@@ -663,28 +610,29 @@
     els.modalBackdrop.addEventListener('click', (e) => {
       if (e.target === els.modalBackdrop) closeConfigurator();
     });
-    els.modalAddBtn.addEventListener('click', addToCart);
+    els.modalQuoteNowBtn.addEventListener('click', () => addItemFromModal(true));
+    els.modalAddKeepBtn.addEventListener('click', () => addItemFromModal(false));
 
-    els.openCartBtns.forEach(btn => btn.addEventListener('click', openCart));
-    els.drawerClose.addEventListener('click', closeCart);
+    els.openCartBtns.forEach(btn => btn.addEventListener('click', openDrawer));
+    els.drawerClose.addEventListener('click', closeDrawer);
     els.drawerBackdrop.addEventListener('click', (e) => {
-      if (e.target === els.drawerBackdrop) closeCart();
+      if (e.target === els.drawerBackdrop) closeDrawer();
     });
-    els.checkoutForm.addEventListener('submit', submitOrder);
+    els.quoteForm.addEventListener('submit', submitQuoteRequest);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (els.modalBackdrop.classList.contains('open')) closeConfigurator();
-        if (els.drawerBackdrop.classList.contains('open')) closeCart();
+        if (els.drawerBackdrop.classList.contains('open')) closeDrawer();
       }
     });
   }
 
   async function init() {
-    updateCartBadges();
+    updateBadges();
     bindEvents();
     try {
-      const res = await fetch('data/shop-catalog.json?v=2');
+      const res = await fetch('data/shop-catalog.json?v=3');
       if (!res.ok) throw new Error('Catalog load failed');
       catalog = await res.json();
       const paramCat = (new URLSearchParams(window.location.search).get('category') || '').toLowerCase();

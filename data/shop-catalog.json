@@ -1,6 +1,4 @@
 {
-  "currency": "USD",
-  "freeShippingThreshold": 400,
   "categories": [
     { "id": "all", "label": "All Products" },
     { "id": "banners", "label": "Banners" },
@@ -14,767 +12,918 @@
       "id": "vinyl-banner",
       "category": "banners",
       "name": "Custom Vinyl Banner",
-      "short": "Heavy-duty scrim vinyl with free reinforced hems & grommets. Starts at 8\" × 8\" (1 sq ft min).",
+      "short": "Heavy-duty scrim vinyl with free 1\" heat-welded hems and custom grommets, pole pockets, or wind slits.",
       "image": "images/shop/vinyl-banner.webp",
       "tag": "Best Seller",
-      "type": "sqft",
-      "minSubtotal": 0.99,
-      "minSqFt": 1,
+      "specTag": "8\"×8\" – 100'×600'",
+      "type": "custom_size",
       "minW": 8,
       "minH": 8,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
       "maxW": 1200,
       "maxH": 7200,
+      "defaultW": 24,
+      "defaultH": 36,
       "presets": [[12,12],[24,36],[36,72],[48,96]],
-      "materials": [
-        { "label": "13 oz Matte Vinyl (Indoor / Short-Term Outdoor)", "rate": 0.99 },
-        { "label": "15 oz Smooth Vinyl (Outdoor — est. upgrade)", "rate": 1.35 },
-        { "label": "18 oz Heavy-Duty Blockout (est. upgrade)", "rate": 1.85 }
+      "sizeNote": "Seamless up to 10' × 165'; larger banners are heat-welded. Custom sizes start at 8\" × 8\".",
+      "fields": [
+        { "id": "material", "label": "Material / Weight", "choices": ["13 oz Matte Vinyl", "15 oz Smooth Vinyl", "18 oz Heavy-Duty Blockout"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
+        { "id": "hems", "label": "Hems & Pole Pockets", "choices": ["1\" Heat-Welded Hems (Included)", "Trimmed Flush (No Hem)", "2\" Pole Pockets — Top & Bottom", "2\" Pole Pockets — Top Only", "2\" Pole Pockets — Bottom Only", "2\" Pole Pockets — Left & Right", "3\" Pole Pockets — Top & Bottom", "3\" Pole Pockets — Top Only"] },
+        { "id": "grommets", "label": "Grommets", "choices": ["Every 2–3 ft (Standard)", "Corners Only", "No Grommets", "Custom Placement (specify in notes)"] },
+        { "id": "extras", "label": "Wind Slits / Color Match", "choices": ["None", "Wind Slits", "Color Matching", "Wind Slits + Color Matching"] }
       ],
-      "options": [
-        { "label": "Hems & Grommets (Included)", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Pole Pockets (Top & Bottom)", "addPerSqFt": 0.25, "addFlat": 0 },
-        { "label": "Wind Slits + Hems & Grommets", "addPerSqFt": 0.15, "addFlat": 0 },
-        { "label": "Double-Sided Print (Confirmed on Proof)", "multiplier": 1.65, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., rush date, custom grommet spacing, Pantone color match, or seam placement"
     },
     {
       "id": "mesh-banner",
       "category": "banners",
       "name": "Mesh Banner",
-      "short": "Wind-through perforated vinyl for fences, scaffolding, and outdoor fronts.",
+      "short": "Wind-through 70/30 perforated vinyl built for fences, scaffolding, construction sites, and storefronts.",
       "image": "images/shop/mesh-banner.webp",
       "tag": "Outdoor",
-      "type": "sqft",
-      "minSubtotal": 2.25,
-      "minSqFt": 1,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
-      "maxW": 1200,
+      "specTag": "1'×1' – 150'×600'",
+      "type": "custom_size",
+      "minW": 12,
+      "minH": 12,
+      "maxW": 1800,
       "maxH": 7200,
+      "defaultW": 36,
+      "defaultH": 72,
       "presets": [[24,36],[36,72],[48,96],[72,144]],
-      "materials": [
-        { "label": "Standard Perforated Mesh Vinyl", "rate": 2.25 },
-        { "label": "Heavy-Duty 11 oz Mesh (est. upgrade)", "rate": 2.85 }
+      "sizeNote": "Matte UV print on perforated mesh for high-wind outdoor installs. Larger runs are welded.",
+      "fields": [
+        { "id": "material", "label": "Material / Weight", "choices": ["Standard 8 oz Mesh Vinyl (70/30 Perf)", "Heavy-Duty 10 oz Mesh Vinyl"] },
+        { "id": "hems", "label": "Hems & Pole Pockets", "choices": ["Heat-Welded Reinforced Hems (Included)", "2\" Pole Pockets — Top", "2\" Pole Pockets — Left & Right", "2\" Pole Pockets — Top & Bottom", "3\" Pole Pockets — Top", "3\" Pole Pockets — Top & Bottom", "Trimmed Flush (No Hem)"] },
+        { "id": "grommets", "label": "Grommets", "choices": ["Every 2–3 ft (Standard)", "Corners Only", "No Grommets", "Custom Placement (specify in notes)"] },
+        { "id": "extras", "label": "Wind Slits / Welding", "choices": ["None", "Wind Slits", "Welded Perimeter / Seams", "Wind Slits + Welding"] }
       ],
-      "options": [
-        { "label": "Reinforced Hems & Grommets", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Pole Pockets (Top & Bottom)", "addPerSqFt": 0.25, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., fence tie spacing, scaffolding wrap dimensions, or wind slit locations"
     },
     {
       "id": "retractable-banner",
       "category": "banners",
       "name": "Retractable Banner Stand",
-      "short": "33\" × 81\" anti-curl matte roll-up graphic — aluminum stand & carry bag included.",
+      "short": "33\" × 81\" anti-curl matte roll-up banner display — aluminum stand and padded carry bag included.",
       "image": "images/shop/retractable-stand.webp",
       "tag": "Stand Included",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "Standard Stand + Print + Bag (33\" × 81\")", "price": 100 },
-        { "label": "Heavy-Duty Premium Stand + Print + Bag (33\" × 81\")", "price": 135 },
-        { "label": "Replacement Graphic Only (33\" × 81\")", "price": 65 }
-      ]
+      "specTag": "33\" × 81\" Display",
+      "type": "variant",
+      "fields": [
+        { "id": "package", "label": "Stand & Package", "choices": ["Economy Stand + Print + Carry Bag (33\" × 81\")", "Premium Heavy-Duty Stand + Print + Bag (33\" × 81\")", "Replacement Graphic Only (33\" × 81\")"] },
+        { "id": "material", "label": "Graphic Stock", "choices": ["Anti-Curl Matte PET Film", "No-Curl Smooth Blockout"] }
+      ],
+      "noteHint": "e.g., event date, matching set quantity, or custom width/height request"
     },
     {
       "id": "vinyl-poster",
       "category": "banners",
-      "name": "Vinyl Poster Print",
-      "short": "Sharp, tear-resistant indoor/outdoor poster prints in custom sizes.",
+      "name": "Poster Print",
+      "short": "Crisp, tear-resistant indoor and short-term outdoor posters in custom sizes with optional lamination.",
       "image": "images/shop/poster-canvas.webp",
-      "type": "sqft",
-      "minSubtotal": 2.00,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "4\"×4\" – 5'×150'",
+      "type": "custom_size",
+      "minW": 4,
+      "minH": 4,
+      "maxW": 60,
+      "maxH": 1800,
       "defaultW": 24,
       "defaultH": 36,
-      "maxW": 60,
-      "maxH": 180,
-      "presets": [[18,24],[24,36],[36,48]],
-      "materials": [
-        { "label": "Standard Vinyl Poster Stock", "rate": 2.00 },
-        { "label": "Laminated Vinyl Poster (est. upgrade)", "rate": 3.25 }
+      "presets": [[18,24],[24,36],[36,48],[48,72]],
+      "fields": [
+        { "id": "material", "label": "Material", "choices": ["14 mil PVC Popup (Glare-Free Matte UV)", "13 oz Standard Vinyl (Matte UV)", "13 oz Standard Vinyl (Gloss UV)", "200 GSM / 8 mil Semi-Gloss Poster"] },
+        { "id": "lamination", "label": "Lamination / Finish", "choices": ["None (Standard)", "Matte Lamination", "Gloss Lamination", "Dry-Erase Lamination"] }
       ],
-      "options": [
-        { "label": "Unlaminated", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Matte or Gloss Lamination", "addPerSqFt": 1.25, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., snap-frame fit, dry-erase menu use, or multiple artwork versions"
     },
     {
       "id": "backlit-film",
       "category": "banners",
       "name": "Backlit Film (Light Box Insert)",
-      "short": "Translucent non-adhesive film built for glowing snap frames & menu boards.",
+      "short": "Translucent non-adhesive film built for glowing snap frames, cinema boxes, and illuminated menus.",
       "image": "images/shop/backlit-lightbox.webp",
       "tag": "Illuminated",
-      "type": "sqft",
-      "minSubtotal": 4.00,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "Custom Sizes",
+      "type": "custom_size",
+      "minW": 4,
+      "minH": 4,
+      "maxW": 500,
+      "maxH": 500,
       "defaultW": 24,
       "defaultH": 36,
-      "maxW": 60,
-      "maxH": 180,
       "presets": [[18,24],[24,36],[36,48],[48,72]],
-      "materials": [
-        { "label": "Standard Matte Backlit Film", "rate": 4.00 },
-        { "label": "Double-Strike High-Density Film (est. upgrade)", "rate": 5.25 }
+      "sizeNote": "Non-adhesive translucent stock for interior LED light boxes. Oversized panels may be paneled or confirmed in quote.",
+      "fields": [
+        { "id": "material", "label": "Film Thickness", "choices": ["Standard 7.5 mil Semi-Matte Backlit Film", "Heavy-Duty 10 mil Matte Backlit Film"] },
+        { "id": "finish", "label": "Protective Finish", "choices": ["Standard (No Lamination)", "Matte Protective Lamination"] }
       ],
-      "options": [
-        { "label": "Standard Print", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Matte Protective Lamination", "addPerSqFt": 1.50, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., visible vs. full insert frame size, double-strike color density"
     },
     {
       "id": "step-and-repeat",
       "category": "banners",
       "name": "Step & Repeat Backdrop",
-      "short": "Glare-free matte logo wall — adjustable telescopic stand included.",
+      "short": "Glare-free matte logo wall for events and red carpets — adjustable telescopic stand and carry bag included.",
       "image": "images/shop/step-repeat.webp",
       "tag": "Stand Included",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "8' × 8' Backdrop + Stand Included", "price": 200 },
-        { "label": "8' × 10' Backdrop + Stand Included", "price": 245 },
-        { "label": "10' × 10' Backdrop + Stand Included", "price": 295 }
-      ]
+      "specTag": "8'×8' / 8'×10' / 10'×10'",
+      "type": "variant",
+      "fields": [
+        { "id": "size", "label": "Backdrop Size", "choices": ["7'11\" × 7'11\" (approx. 8' × 8') + Stand & Bag", "10' × 7'11\" (approx. 8' × 10') + Stand & Bag", "10' × 10' Backdrop + Stand & Bag", "Graphic Only — 7'11\" × 7'11\"", "Graphic Only — 10' × 7'11\"", "Custom Size (specify in notes)"] },
+        { "id": "material", "label": "Material", "choices": ["9 oz Wrinkle-Free Matte Fabric (Dye-Sub)", "13 oz Matte Anti-Glare Vinyl"] },
+        { "id": "pockets", "label": "Finishing", "choices": ["3\" Pole Pockets — Top & Bottom", "Grommets / Custom (specify in notes)"] }
+      ],
+      "noteHint": "e.g., event date, logo repeat layout help, or custom backdrop dimensions"
     },
     {
       "id": "backlit-banner",
       "category": "banners",
       "name": "Backlit Banner",
-      "short": "Heavy-duty translucent banner stock for exterior illuminated sign boxes.",
+      "short": "Heavyweight translucent flex-face scrim stock built for exterior illuminated sign cabinets.",
       "image": "images/shop/backlit-lightbox.webp",
-      "type": "sqft",
-      "minSubtotal": 5.00,
-      "minSqFt": 1,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
-      "maxW": 180,
-      "maxH": 600,
-      "presets": [[24,36],[36,72],[48,96]],
-      "materials": [
-        { "label": "Standard Translucent Backlit Vinyl", "rate": 5.00 },
-        { "label": "Heavy-Duty Flex Face Vinyl (est. upgrade)", "rate": 6.50 }
+      "specTag": "1'×1' – 100'×300'",
+      "type": "custom_size",
+      "minW": 12,
+      "minH": 12,
+      "maxW": 1200,
+      "maxH": 3600,
+      "defaultW": 36,
+      "defaultH": 72,
+      "presets": [[24,36],[36,72],[48,96],[48,144]],
+      "fields": [
+        { "id": "material", "label": "Substrate", "choices": ["Heavyweight Translucent Backlit Scrim (Semi-Matte)", "Heavy-Duty Exterior Flex Face"] },
+        { "id": "edge", "label": "Edge Finishing", "choices": ["Standard Cut (Flush for Cabinet Frame)", "Welded Perimeter"] },
+        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Custom Placement (specify in notes)"] },
+        { "id": "extras", "label": "Extras", "choices": ["None", "Color Matching", "Welding + Color Matching"] }
       ],
-      "options": [
-        { "label": "Trimmed Flush", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Hems & Grommets", "addPerSqFt": 0.25, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., cabinet visible opening vs. wrap allowance, bleed margin needed"
     },
     {
       "id": "x-frame-banner",
       "category": "banners",
       "name": "X-Frame Banner Stand",
-      "short": "Complete tripod X-frame stand, full-color matte print & carry bag included.",
+      "short": "Lightweight tripod X-frame display with full-color matte vinyl print and padded carry bag.",
       "image": "images/shop/xframe-stand.webp",
       "tag": "Stand + Bag",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "Complete Stand + Matte Print + Carry Bag", "price": 100 }
-      ]
+      "specTag": "32\" × 72\" / 2'9\" × 6'",
+      "type": "variant",
+      "fields": [
+        { "id": "package", "label": "Package", "choices": ["Full Kit (X-Frame Stand + Print + Carry Bag)", "Replacement Graphic Only (No Stand)"] },
+        { "id": "size", "label": "Size", "choices": ["32\" × 72\" (2'9\" × 6' Standard)", "Custom Size (specify in notes)"] },
+        { "id": "material", "label": "Material", "choices": ["13 oz Smooth Matte Vinyl"] }
+      ],
+      "noteHint": "e.g., event deadline or multiple graphic designs"
     },
     {
       "id": "fabric-banner",
       "category": "banners",
       "name": "Fabric Banner",
-      "short": "Wrinkle-resistant polyester fabric for sleek indoor events and booths.",
+      "short": "Wrinkle-resistant matte polyester knit and stretch display fabric for booths, retail, and interiors.",
       "image": "images/shop/step-repeat.webp",
-      "type": "sqft",
-      "minSubtotal": 3.50,
-      "minSqFt": 1,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
+      "specTag": "1'×1' – 10'×150'",
+      "type": "custom_size",
+      "minW": 12,
+      "minH": 12,
       "maxW": 120,
-      "maxH": 360,
-      "presets": [[24,36],[36,72],[48,96]],
-      "materials": [
-        { "label": "Standard Display Polyester Fabric", "rate": 3.50 },
-        { "label": "Blockout Tension Fabric (est. upgrade)", "rate": 4.75 }
+      "maxH": 1800,
+      "defaultW": 36,
+      "defaultH": 72,
+      "presets": [[24,36],[36,72],[48,96],[96,96]],
+      "fields": [
+        { "id": "material", "label": "Fabric Type", "choices": ["6.8 oz Standard Polyester Knit (Matte)", "8.8 oz Premium Stretch Display Fabric (2-Way Stretch)"] },
+        { "id": "hems", "label": "Finishing", "choices": ["Free Sewn Hems", "Pole Pockets — Top & Bottom", "Pole Pockets — Top Only", "Trimmed Edge"] },
+        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Corners Only", "Custom Placement (specify in notes)"] }
       ],
-      "options": [
-        { "label": "Sewn Edges & Grommets", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Pole Pockets (Top & Bottom)", "addPerSqFt": 0.35, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., trade show frame type, silicone edge / velcro requests"
     },
     {
       "id": "canvas-banner",
       "category": "banners",
       "name": "Canvas Banner Print",
-      "short": "Rich textured artist canvas for galleries, hospitality, and retail walls.",
+      "short": "15 mil / 11 oz poly-cotton artist canvas shipped rolled and unstretched for walls, hospitality, and galleries.",
       "image": "images/shop/poster-canvas.webp",
-      "type": "sqft",
-      "minSubtotal": 4.99,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "1'×1' – 8'2\"×150'",
+      "type": "custom_size",
+      "minW": 12,
+      "minH": 12,
+      "maxW": 98,
+      "maxH": 1800,
       "defaultW": 24,
       "defaultH": 36,
-      "maxW": 60,
-      "maxH": 240,
-      "presets": [[18,24],[24,36],[36,48]],
-      "materials": [
-        { "label": "Unstretched Woven Matte Canvas (Rolled)", "rate": 4.99 }
+      "presets": [[18,24],[24,36],[36,48],[48,72]],
+      "sizeNote": "Shipped rolled and unstretched. Leave extra border allowance in notes if stretching over bars.",
+      "fields": [
+        { "id": "material", "label": "Canvas Finish", "choices": ["15 mil / 11 oz Matte Artist Canvas", "15 mil / 11 oz Semi-Gloss Poly-Cotton Canvas"] },
+        { "id": "edge", "label": "Edge Finishing", "choices": ["Trimmed Edge (Rolled)", "Extra White Bleed for Stretching", "Pole Pockets or Grommets"] }
       ],
-      "options": [
-        { "label": "Trimmed Edge", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Pole Pockets or Grommets", "addPerSqFt": 0.50, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., mirrored bleed width for framing, gallery hang requirements"
     },
     {
       "id": "vehicle-wrap",
       "category": "adhesive",
       "name": "Vehicle Wrap Vinyl (Print Only)",
-      "short": "Air-release cast wrap film printed for curves, fleets, and commercial vans.",
+      "short": "Air-release cast wrap film built for curves, commercial vans, trucks, and fleet branding.",
       "image": "images/shop/vehicle-wrap.webp",
       "tag": "Fleet Ready",
-      "type": "sqft",
-      "minSubtotal": 3.79,
-      "minSqFt": 1,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
-      "maxW": 60,
-      "maxH": 1800,
+      "specTag": "1\"×6\" – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 1,
+      "minH": 6,
+      "maxW": 1800,
+      "maxH": 200,
+      "defaultW": 60,
+      "defaultH": 120,
       "presets": [[24,36],[48,24],[60,48],[60,120]],
-      "materials": [
-        { "label": "Standard Cast Wrap Film", "rate": 3.79 },
-        { "label": "Cast Wrap Film + UV Laminate (est. upgrade)", "rate": 5.50 }
+      "sizeNote": "Print-only cast wrap panels. Need wrap design or NYC-only installation? Check the box in your quote list.",
+      "fields": [
+        { "id": "material", "label": "Cast Film Brand", "choices": ["3M IJ180C (Air-Release Cast, 4 mil w/ lam)", "Avery 1105 (Air-Release Cast, 4 mil w/ lam)"] },
+        { "id": "lamination", "label": "Overlaminate", "choices": ["Cast Gloss Lamination", "Cast Matte Lamination", "Standard Gloss Lamination", "Standard Matte Lamination", "Luster / Satin Lamination", "Unlaminated"] }
       ],
-      "options": [
-        { "label": "Standard Print", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Gloss or Matte UV Overlaminate", "addPerSqFt": 1.75, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., vehicle year/make/model, panel overlap/bleed, partial vs. full wrap"
     },
     {
       "id": "one-way-window",
       "category": "adhesive",
       "name": "One-Way Vision Window Perf",
-      "short": "Bold storefront graphics outside; clear daylight see-through from inside.",
+      "short": "6 mil perforated storefront film: bold color graphics outside with clear daylight view from inside.",
       "image": "images/shop/window-graphics.webp",
       "tag": "Storefront",
-      "type": "sqft",
-      "minSubtotal": 3.50,
-      "minSqFt": 1,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
-      "maxW": 60,
-      "maxH": 600,
-      "presets": [[24,36],[36,60],[48,84]],
-      "materials": [
-        { "label": "Perforated Window Film (Standard)", "rate": 3.50 },
-        { "label": "70/30 High-Density Window Perf (est. upgrade)", "rate": 4.25 }
+      "specTag": "2\"×2\" – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 2,
+      "minH": 2,
+      "maxW": 1800,
+      "maxH": 200,
+      "defaultW": 36,
+      "defaultH": 60,
+      "presets": [[24,36],[36,60],[48,84],[60,96]],
+      "fields": [
+        { "id": "material", "label": "Perforation Ratio", "choices": ["70/30 Perforation (6 mil, richer print)", "50/50 Perforation (6 mil, higher visibility inside)"] },
+        { "id": "lamination", "label": "Overlaminate", "choices": ["Unlaminated (Standard)", "Optically Clear Laminate (up to 54\" wide)"] }
       ],
-      "options": [
-        { "label": "Unlaminated (Standard)", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Optically Clear Overlaminate", "addPerSqFt": 1.50, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., exact pane-by-pane sizes, tiling overlaps, NYC install request"
     },
     {
       "id": "premium-adhesive-vinyl",
       "category": "adhesive",
       "name": "Premium Adhesive Vinyl",
-      "short": "Permanent commercial-grade decals for walls, signs, and smooth glass.",
+      "short": "Commercial permanent decals for storefront glass, walls, vehicles, and panel mounting.",
       "image": "images/shop/floor-reflective.webp",
       "tag": "Best Seller",
-      "type": "sqft",
-      "minSubtotal": 2.99,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "2\"×2\" – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 2,
+      "minH": 2,
+      "maxW": 1800,
+      "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "maxW": 60,
-      "maxH": 1800,
       "presets": [[18,24],[24,36],[36,60],[48,96]],
-      "materials": [
-        { "label": "Standard Commercial Adhesive Vinyl", "rate": 2.99 },
-        { "label": "3M IJ35C Air-Release Vinyl (est. upgrade)", "rate": 4.75 }
+      "fields": [
+        { "id": "material", "label": "Vinyl Brand / Film", "choices": ["Briteline 3.2 mil (Permanent)", "3M IJ35C 3.2 mil (Air-Release)"] },
+        { "id": "lamination", "label": "Lamination", "choices": ["Unlaminated", "Matte Lamination", "Gloss Lamination", "Luster Lamination"] },
+        { "id": "cut", "label": "Cutting / Color Match", "choices": ["Square Cut", "Custom Contour / Kiss Cut", "Square Cut + Color Match", "Contour Cut + Color Match"] }
       ],
-      "options": [
-        { "label": "Unlaminated", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Matte Lamination", "addPerSqFt": 1.50, "addFlat": 0 },
-        { "label": "Gloss Lamination", "addPerSqFt": 1.50, "addFlat": 0 },
-        { "label": "Luster Lamination + Contour Cut", "addPerSqFt": 2.25, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., indoor wall vs. outdoor window, multiple panel dimensions, tiling"
     },
     {
       "id": "static-cling",
       "category": "adhesive",
       "name": "Static Cling Window Graphic",
-      "short": "Glue-free, reusable glass decals ideal for seasonal promos & leased spaces.",
+      "short": "7 mil glue-free, reusable static cling film ideal for seasonal promos, retail glass, and leased spaces.",
       "image": "images/shop/window-graphics.webp",
-      "type": "sqft",
-      "minSubtotal": 3.00,
-      "minSqFt": 1,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
-      "maxW": 54,
-      "maxH": 240,
-      "presets": [[12,18],[18,24],[24,36]],
-      "materials": [
-        { "label": "Standard Static Cling", "rate": 3.00 },
-        { "label": "Clear Static Cling (Inside Glass, est. upgrade)", "rate": 3.75 }
+      "specTag": "6\"×6\" – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 6,
+      "minH": 6,
+      "maxW": 1800,
+      "maxH": 200,
+      "defaultW": 18,
+      "defaultH": 24,
+      "presets": [[12,18],[18,24],[24,36],[36,48]],
+      "fields": [
+        { "id": "material", "label": "Cling Film", "choices": ["7 mil White Static Cling", "7 mil Clear Static Cling (Inside Glass)"] },
+        { "id": "cut", "label": "Cut Style", "choices": ["Square Cut", "Custom Contour Cut"] }
       ],
-      "options": [
-        { "label": "Square Cut", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Custom Contour Cut", "addPerSqFt": 0.75, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., mounted inside glass facing out vs. outside facing out"
     },
     {
       "id": "backlit-vinyl",
       "category": "adhesive",
       "name": "Adhesive Backlit Vinyl",
-      "short": "Translucent sticky-back film engineered for glowing acrylic & glass boxes.",
+      "short": "3.2 mil white matte translucent film with clear adhesive engineered for glowing acrylic and glass boxes.",
       "image": "images/shop/backlit-lightbox.webp",
-      "type": "sqft",
-      "minSubtotal": 5.00,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "1'×1' – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 12,
+      "minH": 12,
+      "maxW": 1800,
+      "maxH": 200,
       "defaultW": 24,
-      "defaultH": 36,
-      "maxW": 60,
-      "maxH": 600,
-      "presets": [[24,36],[24,48],[36,72]],
-      "materials": [
-        { "label": "Translucent Backlit Vinyl (Standard)", "rate": 5.00 }
+      "defaultH": 48,
+      "presets": [[24,36],[24,48],[36,72],[48,96]],
+      "fields": [
+        { "id": "material", "label": "Material", "choices": ["3.2 mil Translucent Diffusive Vinyl (Clear Adhesive)"] },
+        { "id": "lamination", "label": "Lamination", "choices": ["Unlaminated Standard Matte", "Matte Lamination", "Gloss Lamination"] }
       ],
-      "options": [
-        { "label": "Standard Print", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "UV Matte/Gloss Lamination", "addPerSqFt": 1.75, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., acrylic/glass face size, double-strike ink note"
     },
     {
       "id": "low-tac-vinyl",
       "category": "adhesive",
       "name": "Low-Tac Removable Vinyl",
-      "short": "Residue-free removable graphics built for painted walls and short campaigns.",
+      "short": "Residue-free removable and repositionable graphics built for painted walls, exhibits, and pop-ups.",
       "image": "images/shop/floor-reflective.webp",
-      "type": "sqft",
-      "minSubtotal": 3.47,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "2\"×2\" – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 2,
+      "minH": 2,
+      "maxW": 1800,
+      "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "maxW": 54,
-      "maxH": 600,
-      "presets": [[18,24],[24,36],[48,72]],
-      "materials": [
-        { "label": "Standard Low-Tac Removable Vinyl", "rate": 3.47 },
-        { "label": "Repositionable Wall Fabric (est. upgrade)", "rate": 4.75 }
+      "presets": [[18,24],[24,36],[48,72],[48,96]],
+      "fields": [
+        { "id": "material", "label": "Film / Brand", "choices": ["4.0 mil Standard Removable Vinyl (Briteline)", "6.0 mil Premium Repositionable Film", "3M IJ40C Removable Vinyl"] },
+        { "id": "lamination", "label": "Lamination", "choices": ["Unlaminated", "Matte Lamination", "Gloss Lamination", "Luster Lamination"] },
+        { "id": "cut", "label": "Cut Style", "choices": ["Square Cut", "Custom Contour Cut"] }
       ],
-      "options": [
-        { "label": "Square Cut", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Matte Lamination", "addPerSqFt": 1.50, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., wall paint type, drywall vs. glass, campaign duration"
     },
     {
       "id": "floor-graphics",
       "category": "adhesive",
       "name": "Anti-Slip Floor Graphics",
-      "short": "Durable textured floor decals — anti-slip protective overlaminate included.",
+      "short": "Commercial floor decals with matte anti-slip overlaminate included standard, or textured concrete/carpet grip.",
       "image": "images/shop/floor-reflective.webp",
       "tag": "Laminate Included",
-      "type": "sqft",
-      "minSubtotal": 3.00,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "6\"×6\" – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 6,
+      "minH": 6,
+      "maxW": 1800,
+      "maxH": 200,
       "defaultW": 24,
-      "defaultH": 36,
-      "maxW": 54,
-      "maxH": 240,
+      "defaultH": 24,
       "presets": [[12,12],[18,18],[24,24],[24,36]],
-      "materials": [
-        { "label": "Floor Vinyl w/ Anti-Slip Laminate (Included)", "rate": 3.00 }
+      "sizeNote": "Standard floor vinyl includes matte anti-slip protective overlaminate.",
+      "fields": [
+        { "id": "material", "label": "Surface Material", "choices": ["Standard Floor Vinyl w/ Anti-Slip Laminate (Included)", "MULTI-GRIP Textured Vinyl (Concrete / Brick / Stucco / Carpet)"] },
+        { "id": "cut", "label": "Cut Shape", "choices": ["Square Cut", "Circle / Oval Cut", "Custom Die-Cut Shape"] }
       ],
-      "options": [
-        { "label": "Square / Circle Cut (Laminated)", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Custom Die-Cut Shape (Laminated)", "addPerSqFt": 0.75, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., indoor tile vs. outdoor sidewalk/asphalt, traffic volume"
     },
     {
       "id": "clear-vinyl",
       "category": "adhesive",
       "name": "Clear Adhesive Vinyl",
-      "short": "Optically clear decals for glass doors & mirrors — Flood or Spot White ink included.",
+      "short": "Optically clear decals for glass doors, partitions, and mirrors — Flood or Spot White ink included.",
       "image": "images/shop/window-graphics.webp",
       "tag": "White Ink Included",
-      "type": "sqft",
-      "minSubtotal": 6.49,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "2\"×2\" – 150'×16'8\"",
+      "type": "custom_size",
+      "minW": 2,
+      "minH": 2,
+      "maxW": 1800,
+      "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "maxW": 54,
-      "maxH": 600,
-      "presets": [[12,18],[18,24],[24,36]],
-      "materials": [
-        { "label": "Clear Vinyl — Flood White (Full White Backing)", "rate": 6.49 },
-        { "label": "Clear Vinyl — Spot White (Behind Artwork Only)", "rate": 6.49 }
+      "presets": [[12,18],[18,24],[24,36],[36,48]],
+      "sizeNote": "Flood White or Spot White backing ink is included standard on clear vinyl.",
+      "fields": [
+        { "id": "white_ink", "label": "White Ink", "choices": ["Spot White (Behind Artwork Only)", "Flood White (Full White Backing)", "No White Ink (Translucent)"] },
+        { "id": "print_surface", "label": "Print Surface", "choices": ["First Surface (Apply Outside, Reads Right)", "Second Surface (Apply Inside Glass, Reads Outside)"] },
+        { "id": "back_surface", "label": "Back / Adhesive Surface", "choices": ["First Surface", "Second Surface"] },
+        { "id": "cut", "label": "Cut Style", "choices": ["Square Cut", "Custom Contour Cut"] }
       ],
-      "options": [
-        { "label": "Square Cut", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Custom Contour Cut", "addPerSqFt": 0.75, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., storefront door glass placement, frosted/clear reveal zones"
     },
     {
       "id": "reflective-vinyl",
       "category": "adhesive",
       "name": "Reflective Vinyl",
-      "short": "High-visibility engineer-grade film that pops in headlights at night.",
+      "short": "5 mil retroreflective film with permanent adhesive built for high-visibility night safety and fleet signage.",
       "image": "images/shop/floor-reflective.webp",
-      "type": "sqft",
-      "minSubtotal": 8.50,
-      "minSqFt": 1,
-      "baseFee": 10,
+      "specTag": "1'×1' – 125'×16'8\"",
+      "type": "custom_size",
+      "minW": 12,
+      "minH": 12,
+      "maxW": 1500,
+      "maxH": 200,
       "defaultW": 24,
       "defaultH": 36,
-      "maxW": 48,
-      "maxH": 600,
-      "presets": [[12,18],[18,24],[24,36]],
-      "materials": [
-        { "label": "Engineer-Grade Reflective Film", "rate": 8.50 }
+      "presets": [[12,18],[18,24],[24,36],[48,48]],
+      "fields": [
+        { "id": "material", "label": "Material", "choices": ["5 mil Retroreflective Permanent Vinyl"] },
+        { "id": "lamination", "label": "Lamination", "choices": ["Standard Gloss Lam", "Standard Matte Lam", "Cast Lam Gloss", "Cast Lam Matte", "Cast Lam Optically Clear", "Unlaminated"] }
       ],
-      "options": [
-        { "label": "Unlaminated", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "UV Lamination", "addPerSqFt": 1.75, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., flat panel vs. curved fleet vehicle surface, contour cut need"
     },
     {
       "id": "coroplast-sign",
       "category": "rigid",
-      "name": "Coroplast Sign (48\" × 96\" Sheet)",
-      "short": "4mm waterproof corrugated plastic billed per 48\" × 96\" sheet — nest multiple cuts (e.g. ten 12\" × 18\" signs) on 1 sheet.",
+      "name": "Coroplast Sign",
+      "short": "Waterproof fluted corrugated plastic for yard signs, real estate, construction sites, and events.",
       "image": "images/shop/rigid-boards.webp",
       "tag": "Best Seller",
-      "type": "fixed",
+      "specTag": "4\"×4\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "List cut sizes & quantities in notes to nest onto 48\"×96\" sheets (e.g., 10× 12\"×18\" fits on 1 sheet). Note 10mm requests in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" · 4 mm (Single Size or Nested Cuts)", "price": 42.50 }
-      ]
+      "minW": 4,
+      "minH": 4,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 18,
+      "defaultH": 24,
+      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet (e.g., multiple 12\" × 18\" signs) — list extra sizes/quantities in Notes so we quote the fewest sheets needed.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["4 mm Coroplast (Vertical Flutes)", "10 mm Heavy-Duty Coroplast"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
+        { "id": "finishing", "label": "Finishing", "choices": ["Square Cut", "Custom Contour Cut", "Grommets — Every 2–3 ft", "Grommets — Corners Only", "Flute Direction Horizontal (for stakes note)"] }
+      ],
+      "noteHint": "e.g., add step stakes, nest multiple artwork files on 1 sheet, flute direction"
     },
     {
       "id": "foamcore-board",
       "category": "rigid",
-      "name": "Foamcore Board (48\" × 96\" Sheet)",
-      "short": "Matte indoor presentation board billed per 48\" × 96\" sheet — nest multiple cuts on 1 sheet.",
+      "name": "Foamcore Board",
+      "short": "Lightweight matte white indoor presentation board for exhibits, retail promos, and easels.",
       "image": "images/shop/rigid-boards.webp",
-      "tag": "Full Sheet",
-      "type": "fixed",
+      "specTag": "2\"×2\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". List nested cut sizes in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" Standard White Foamcore", "price": 68.00 }
-      ]
+      "minW": 2,
+      "minH": 2,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 24,
+      "defaultH": 36,
+      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["3/16\" White Foamcore", "1/2\" White Foamcore"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
+        { "id": "finish", "label": "Finishing / Lamination", "choices": ["Standard Matte UV", "Gloss Finish", "Dry-Erase Lamination", "Zund Custom Contour Cut"] },
+        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Corners Only", "Custom Placement (specify in notes)"] }
+      ],
+      "noteHint": "e.g., easel stand add-on, multiple cuts/designs on 1 sheet"
     },
     {
       "id": "acm-aluminum",
       "category": "rigid",
-      "name": "ACM Aluminum Composite (48\" × 96\" Sheet)",
-      "short": "Architectural rigid panels for storefronts, billed per 48\" × 96\" sheet — nest cuts on 1 sheet.",
+      "name": "ACM Aluminum Composite",
+      "short": "Architectural Maxmetal aluminum-PE core panels engineered to stay flat outdoors for storefronts and directories.",
       "image": "images/shop/metal-acm.webp",
       "tag": "Commercial",
-      "type": "fixed",
+      "specTag": "2\"×2\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". List nested cut sizes in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" ACM Composite", "price": 160.00 }
-      ]
+      "minW": 2,
+      "minH": 2,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 24,
+      "defaultH": 36,
+      "presets": [[12,18],[24,36],[36,48],[48,96]],
+      "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["3 mm ACM Composite", "6 mm Heavy-Duty ACM Composite"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
+        { "id": "finish", "label": "Finishing", "choices": ["Standard Matte UV", "Gloss Lamination"] }
+      ],
+      "noteHint": "e.g., pre-drilled corner holes, custom routing, NYC storefront install"
     },
     {
       "id": "aluminum-sign",
       "category": "rigid",
-      "name": "Aluminum Sign (48\" × 96\" Sheet)",
-      "short": "Rust-proof heavy metal signage billed per 48\" × 96\" sheet — nest cuts on 1 sheet.",
+      "name": "Aluminum Sign",
+      "short": "Rust-proof white enameled metal signs built for parking, property management, and permanent exterior walls.",
       "image": "images/shop/metal-acm.webp",
-      "tag": "Full Sheet",
-      "type": "fixed",
+      "specTag": "6\"×6\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". List nested cut sizes in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" Standard Aluminum", "price": 190.00 }
-      ]
+      "minW": 6,
+      "minH": 6,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 18,
+      "defaultH": 24,
+      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Gauge / Thickness", "choices": ["0.040\" White Enameled Aluminum", "0.024\" Aluminum", "0.063\" Aluminum", "0.080\" Heavy Aluminum"] },
+        { "id": "finish", "label": "Finishing", "choices": ["Standard Matte UV", "Gloss Finish", "Dry-Erase Lamination", "Color Matching"] }
+      ],
+      "noteHint": "e.g., rounded corners, pre-drilled post holes, double-sided print request"
     },
     {
       "id": "pvc-board",
       "category": "rigid",
       "name": "PVC Foam Board",
-      "short": "Smooth, dent-resistant plastic sheets for menus, retail walls, and trade shows.",
+      "short": "Smooth, dent-resistant matte white plastic panels for menus, interior walls, wayfinding, and trade shows.",
       "image": "images/shop/rigid-boards.webp",
       "tag": "Popular",
-      "type": "sqft",
+      "specTag": "1\"×1\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "minSubtotal": 30.00,
-      "baseFee": 10,
-      "defaultW": 24,
-      "defaultH": 36,
+      "minW": 1,
+      "minH": 1,
       "maxW": 48,
       "maxH": 96,
-      "presets": [[18,24],[24,36],[36,48]],
-      "materials": [
-        { "label": "3 mm Matte White PVC", "rate": 5.00 },
-        { "label": "6 mm Rigid White PVC (est. upgrade)", "rate": 7.00 }
+      "defaultW": 24,
+      "defaultH": 36,
+      "presets": [[18,24],[24,36],[36,48],[48,96]],
+      "nestingNote": "Multiple cut sizes can be nested onto a 48\" × 96\" sheet — list extra sizes in Notes.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["3 mm (1/8\") Matte White PVC", "6 mm (1/4\") Rigid White PVC"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
+        { "id": "finish", "label": "Finishing / Routing", "choices": ["Standard Matte UV", "Gloss Lamination", "Dry-Erase Lamination", "Free Zund Custom Contour Cut"] },
+        { "id": "grommets", "label": "Grommets / Holes", "choices": ["None", "Grommets — Every 2–3 ft", "Grommets — Corners Only", "Drilled Holes (specify in notes)"] }
       ],
-      "options": [
-        { "label": "Single-Sided", "addPerSqFt": 0, "addFlat": 0 },
-        { "label": "Double-Sided", "multiplier": 1.45, "addFlat": 0 },
-        { "label": "Custom Contour Cut", "addPerSqFt": 1.00, "addFlat": 0 }
-      ]
+      "noteHint": "e.g., menu board mounting, standoff holes, contour cut shape"
     },
     {
       "id": "car-magnet",
       "category": "rigid",
       "name": "Custom Car Magnet (30 mil)",
-      "short": "Removable heavy-duty magnetic signs for work vans, sedans, and trucks.",
+      "short": "Removable heavy-duty 30 mil magnetic signage for vans, trucks, sedans, and fleet doors.",
       "image": "images/shop/vehicle-wrap.webp",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "Standard Single Car Magnet (Starting Size)", "price": 15 },
-        { "label": "12\" × 24\" Single Magnet (est.)", "price": 20 },
-        { "label": "18\" × 24\" Single Magnet (est.)", "price": 28 },
-        { "label": "Pair of Car Magnets (12\" × 24\" est.)", "price": 36 }
-      ]
+      "specTag": "4\"×4\" – 4'×100'",
+      "type": "custom_size",
+      "minW": 4,
+      "minH": 4,
+      "maxW": 48,
+      "maxH": 1200,
+      "defaultW": 12,
+      "defaultH": 24,
+      "presets": [[12,18],[12,24],[18,24],[24,36]],
+      "fields": [
+        { "id": "material", "label": "Stock", "choices": ["30 mil (0.030\") Heavy-Duty Magnet"] },
+        { "id": "corners", "label": "Corners", "choices": ["Standard Square Cut", "Rounded Corners"] },
+        { "id": "lamination", "label": "Protection", "choices": ["Standard UV Print", "Gloss Lamination"] }
+      ],
+      "noteHint": "e.g., pair of magnets (qty 2), driver/passenger side layout"
     },
     {
       "id": "ultraboard-sign",
       "category": "rigid",
-      "name": "UltraBoard Sign (48\" × 96\" Sheet)",
-      "short": "Warp-resistant styrene-faced foam panel billed per 48\" × 96\" sheet — nest cuts on 1 sheet.",
+      "name": "UltraBoard Sign",
+      "short": "Warp-resistant styrene-faced foam core built to stay crisp and flat for long-term interior displays.",
       "image": "images/shop/rigid-boards.webp",
-      "tag": "Full Sheet",
-      "type": "fixed",
+      "specTag": "6\"×6\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". List nested cut sizes in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" Standard UltraBoard", "price": 210.00 }
-      ]
+      "minW": 6,
+      "minH": 6,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 24,
+      "defaultH": 36,
+      "presets": [[12,18],[24,36],[36,48],[48,96]],
+      "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Color / Thickness", "choices": ["White — 3/16\"", "White — 1/2\"", "Black — 3/16\"", "Black — 1/2\""] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
+        { "id": "finish", "label": "Finishing", "choices": ["Standard Print", "Dry-Erase Lamination", "Custom Contour Cut"] }
+      ],
+      "noteHint": "e.g., edge-banded display or mounting hardware needed"
     },
     {
       "id": "clear-acrylic",
       "category": "rigid",
-      "name": "Clear Acrylic Sign (48\" × 96\" Sheet)",
-      "short": "Glass-like polished acrylic billed per 48\" × 96\" sheet — nest multiple plaques on 1 sheet.",
+      "name": "Clear Acrylic Sign",
+      "short": "Glass-like cast clear acrylic plaques with white-ink backing, standoff drilling, and custom routing.",
       "image": "images/shop/acrylic-poly.webp",
       "tag": "Premium",
-      "type": "fixed",
+      "specTag": "6\"×6\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". Mention Flood/Spot White & standoff holes in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" Clear Acrylic", "price": 475.00 }
-      ]
+      "minW": 6,
+      "minH": 6,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 24,
+      "defaultH": 36,
+      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "nestingNote": "Multiple plaques can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["1/8\" Cast Clear Acrylic", "3/16\" Cast Clear Acrylic", "1/4\" Cast Clear Acrylic", "3/8\" Cast Clear Acrylic"] },
+        { "id": "print_surface", "label": "Print Surface", "choices": ["Second Surface (Reverse Print Through Glass)", "First Surface (Printed on Front)"] },
+        { "id": "back_surface", "label": "White Ink / Backing", "choices": ["Spot White (Behind Artwork Only)", "Flood White (Full Opaque Backing)", "No White Ink (Translucent)"] },
+        { "id": "standoffs", "label": "Drilled Holes / Standoffs", "choices": ["No Holes", "Holes — Corners Only (4)", "Holes + Standoffs — Corners Only (4)", "Holes + Standoffs — Every 2–3 ft", "Custom Contour Cut / Layout (specify in notes)"] }
+      ],
+      "noteHint": "e.g., silver or chrome standoffs, flame-polished edges, NYC install"
     },
     {
       "id": "white-acrylic",
       "category": "rigid",
-      "name": "White Acrylic Sign (48\" × 96\" Sheet)",
-      "short": "Glossy white rigid acrylic plaques billed per 48\" × 96\" sheet — nest cuts on 1 sheet.",
+      "name": "White Acrylic Sign",
+      "short": "Sleek opaque white rigid acrylic panels for lobby logos, directories, and high-end retail plaques.",
       "image": "images/shop/acrylic-poly.webp",
-      "tag": "Full Sheet",
-      "type": "fixed",
+      "specTag": "6\"×6\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". List nested cut sizes & hole specs in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" White Acrylic", "price": 315.00 }
-      ]
+      "minW": 6,
+      "minH": 6,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 24,
+      "defaultH": 36,
+      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "nestingNote": "Multiple plaques can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["1/8\" White Acrylic", "3/16\" White Acrylic", "1/4\" White Acrylic"] },
+        { "id": "surface", "label": "Surface Look", "choices": ["Gloss White", "Matte White"] },
+        { "id": "standoffs", "label": "Drilled Holes / Standoffs", "choices": ["No Holes", "Pre-Drilled Corner Holes", "Pre-Drilled Holes + Standoffs"] }
+      ],
+      "noteHint": "e.g., contour cut logo shape, standoff finish preference"
     },
     {
       "id": "polystyrene-sign",
       "category": "rigid",
-      "name": "Polystyrene Sign Insert (48\" × 96\" Sheet)",
-      "short": "Thin, flexible plastic sheets for A-frames and hanging frames, billed per 48\" × 96\" sheet.",
+      "name": "Polystyrene Sign Insert",
+      "short": "Thin, lightweight flexible plastic sheets built for A-frames, hanging frames, and snap-in displays.",
       "image": "images/shop/rigid-boards.webp",
-      "tag": "Full Sheet",
-      "type": "fixed",
+      "specTag": "2\"×2\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". List nested cut sizes in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" Polystyrene", "price": 45.00 }
-      ]
+      "minW": 2,
+      "minH": 2,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 18,
+      "defaultH": 24,
+      "presets": [[12,18],[18,24],[24,36],[48,96]],
+      "nestingNote": "Multiple inserts can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["0.020\" White Polystyrene", "0.040\" White Polystyrene", "0.080\" White Polystyrene"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] },
+        { "id": "finish", "label": "Finishing", "choices": ["Standard Print", "Dry-Erase Lamination"] }
+      ],
+      "noteHint": "e.g., retail channel rail size, A-frame model"
     },
     {
       "id": "polycarbonate-sign",
       "category": "rigid",
-      "name": "Polycarbonate Sign (48\" × 96\" Sheet)",
-      "short": "Impact-resistant Lexan-style panels for outdoor cabinets & light boxes, billed per 48\" × 96\" sheet.",
+      "name": "Polycarbonate Sign",
+      "short": "Impact-resistant Lexan-style panels built for outdoor illuminated cabinets and high-durability signage.",
       "image": "images/shop/acrylic-poly.webp",
-      "tag": "Full Sheet",
-      "type": "fixed",
+      "specTag": "12\"×12\" – 48\"×96\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "noteHint": "Same price for 12\"×18\", 24\"×36\", or full 48\"×96\". List nested cut sizes in notes.",
-      "variants": [
-        { "label": "1 Sheet · 48\" × 96\" Polycarbonate", "price": 650.00 }
-      ]
+      "minW": 12,
+      "minH": 12,
+      "maxW": 48,
+      "maxH": 96,
+      "defaultW": 24,
+      "defaultH": 36,
+      "presets": [[24,36],[36,48],[48,72],[48,96]],
+      "nestingNote": "Multiple cut sizes can be nested onto a single 48\" × 96\" sheet — list extra sizes in Notes to optimize your quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": [".118\" Semi-Gloss Polycarbonate", ".177\" Heavy-Duty Polycarbonate"] },
+        { "id": "use", "label": "Application", "choices": ["Backlit Cabinet Sign Face", "Non-Lit Exterior Panel"] }
+      ],
+      "noteHint": "e.g., double-strike ink for LED lighting, frame retainer allowance"
     },
     {
       "id": "oversized-coroplast",
       "category": "oversized",
-      "name": "Oversized Coroplast (60\" × 120\")",
-      "short": "5' × 10' full oversized corrugated plastic sheet. Freight quoted separately.",
+      "name": "Oversized Coroplast",
+      "short": "Large-format fluted polypropylene sheets up to 60\" × 120\" for event walls, construction, and big displays.",
       "image": "images/shop/rigid-boards.webp",
-      "tag": "5' × 10' Sheet",
-      "type": "fixed",
+      "tag": "5' × 10'",
+      "specTag": "Up to 60\" × 120\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "variants": [
-        { "label": "60\" × 120\" (5' × 10') Coroplast Sheet", "price": 100 }
-      ]
+      "minW": 12,
+      "minH": 12,
+      "maxW": 60,
+      "maxH": 120,
+      "defaultW": 60,
+      "defaultH": 120,
+      "presets": [[48,96],[60,96],[60,120]],
+      "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
+      "fields": [
+        { "id": "material", "label": "Material", "choices": ["4 mm Fluted Coroplast"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] }
+      ],
+      "noteHint": "e.g., custom trimming, grommets, NYC delivery/install"
     },
     {
       "id": "oversized-foamcore",
       "category": "oversized",
-      "name": "Oversized Foamcore (60\" × 120\")",
-      "short": "5' × 10' oversized indoor display sheet for exhibitions. Freight quoted separately.",
+      "name": "Oversized Foamcore",
+      "short": "Oversized white indoor display boards up to 60\" × 120\" for exhibitions, backdrops, and trade shows.",
       "image": "images/shop/rigid-boards.webp",
-      "tag": "5' × 10' Sheet",
-      "type": "fixed",
+      "tag": "5' × 10'",
+      "specTag": "Up to 60\" × 120\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "variants": [
-        { "label": "60\" × 120\" (5' × 10') Foamcore Sheet", "price": 165 }
-      ]
+      "minW": 12,
+      "minH": 12,
+      "maxW": 60,
+      "maxH": 120,
+      "defaultW": 60,
+      "defaultH": 120,
+      "presets": [[48,96],[60,96],[60,120]],
+      "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["3/16\" White Foamcore", "1/2\" White Foamcore"] },
+        { "id": "finish", "label": "Finishing", "choices": ["Standard Matte UV", "Dry-Erase Lamination", "Zund Custom Contour Cut"] },
+        { "id": "grommets", "label": "Grommets", "choices": ["No Grommets", "Every 2–3 ft", "Custom Placement (specify in notes)"] }
+      ],
+      "noteHint": "e.g., booth panel layout, shipping elevator limits"
     },
     {
       "id": "oversized-acm",
       "category": "oversized",
-      "name": "Oversized ACM Aluminum (60\" × 120\")",
-      "short": "Full 5' × 10' architectural facade panels built for years outdoors. Custom quote.",
+      "name": "Oversized ACM Aluminum",
+      "short": "Architectural aluminum composite sheets available in 5' × 10' and 5' × 12' formats for storefront facades.",
       "image": "images/shop/metal-acm.webp",
-      "tag": "Quote",
-      "type": "quote"
+      "tag": "Up to 5' × 12'",
+      "specTag": "5'×10' / 5'×12'",
+      "type": "custom_size",
+      "shippingType": "freight",
+      "minW": 12,
+      "minH": 12,
+      "maxW": 60,
+      "maxH": 144,
+      "defaultW": 60,
+      "defaultH": 120,
+      "presets": [[48,96],[60,120],[60,144]],
+      "sizeNote": "5' × 10' and 5' × 12' architectural sheets confirmed in your quote with freight shipping.",
+      "fields": [
+        { "id": "material", "label": "Thickness & Sheet Format", "choices": ["3 mm ACM (5' × 10' sheet)", "6 mm ACM (5' × 10' sheet)", "3 mm ACM (5' × 12' sheet)", "6 mm ACM (5' × 12' sheet)"] },
+        { "id": "sides", "label": "Print Sides", "choices": ["Single-Sided", "Double-Sided"] }
+      ],
+      "noteHint": "e.g., multi-panel storefront seam splits, NYC install request"
     },
     {
       "id": "oversized-ultraboard",
       "category": "oversized",
-      "name": "Oversized UltraBoard Panel",
-      "short": "Large rigid interior display panel engineered to stay flat. Request custom quote to confirm size & pricing.",
+      "name": "Oversized UltraBoard",
+      "short": "Large rigid styrene-faced interior display panel engineered to stay dead-flat at full wall scale.",
       "image": "images/shop/rigid-boards.webp",
-      "tag": "Quote",
-      "type": "quote"
+      "tag": "Large Format",
+      "specTag": "Up to 60\" × 120\"",
+      "type": "custom_size",
+      "shippingType": "freight",
+      "minW": 6,
+      "minH": 6,
+      "maxW": 60,
+      "maxH": 120,
+      "defaultW": 48,
+      "defaultH": 96,
+      "presets": [[48,96],[60,120]],
+      "sizeNote": "We confirm exact 48\" × 96\" vs. 60\" × 120\" stock and freight shipping before you commit.",
+      "fields": [
+        { "id": "material", "label": "Color / Thickness", "choices": ["3/16\" White UltraBoard", "1/2\" White UltraBoard", "3/16\" Black UltraBoard"] },
+        { "id": "finish", "label": "Finishing", "choices": ["Standard Print", "Dry-Erase Lamination"] }
+      ],
+      "noteHint": "e.g., hanging hardware, edge finish, multi-panel mural join"
     },
     {
       "id": "oversized-white-acrylic",
       "category": "oversized",
-      "name": "Oversized White Acrylic (60\" × 120\")",
-      "short": "5' × 10' glossy white architectural sheet. Freight quoted separately.",
+      "name": "Oversized White Acrylic",
+      "short": "Sleek oversized opaque white architectural sheets up to 60\" × 120\" for feature walls and signage.",
       "image": "images/shop/acrylic-poly.webp",
-      "tag": "5' × 10' Sheet",
-      "type": "fixed",
+      "tag": "5' × 10'",
+      "specTag": "Up to 60\" × 120\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "variants": [
-        { "label": "60\" × 120\" (5' × 10') White Acrylic Sheet", "price": 950 }
-      ]
+      "minW": 6,
+      "minH": 6,
+      "maxW": 60,
+      "maxH": 120,
+      "defaultW": 60,
+      "defaultH": 120,
+      "presets": [[48,96],[60,120]],
+      "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["1/8\" White Acrylic", "3/16\" White Acrylic", "1/4\" White Acrylic"] },
+        { "id": "standoffs", "label": "Holes / Standoffs", "choices": ["No Holes", "Pre-Drilled Holes", "Pre-Drilled Holes + Standoffs"] }
+      ],
+      "noteHint": "e.g., gloss vs. matte surface, custom routing, freight dock info"
     },
     {
       "id": "oversized-clear-acrylic",
       "category": "oversized",
-      "name": "Oversized Clear Acrylic (60\" × 120\")",
-      "short": "5' × 10' museum-grade clear acrylic sheet. Freight quoted separately.",
+      "name": "Oversized Clear Acrylic",
+      "short": "Museum-grade oversized cast clear acrylic panels up to 60\" × 120\" with white-ink and standoff options.",
       "image": "images/shop/acrylic-poly.webp",
-      "tag": "5' × 10' Sheet",
-      "type": "fixed",
+      "tag": "5' × 10'",
+      "specTag": "Up to 60\" × 120\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "variants": [
-        { "label": "60\" × 120\" (5' × 10') Clear Acrylic Sheet", "price": 925 }
-      ]
+      "minW": 6,
+      "minH": 6,
+      "maxW": 60,
+      "maxH": 120,
+      "defaultW": 60,
+      "defaultH": 120,
+      "presets": [[48,96],[60,120]],
+      "sizeNote": "Final oversized sheet availability and freight shipping are confirmed in your custom quote.",
+      "fields": [
+        { "id": "material", "label": "Thickness", "choices": ["3/16\" Clear Acrylic", "1/8\" Clear Acrylic", "1/4\" Clear Acrylic"] },
+        { "id": "white_ink", "label": "White Ink", "choices": ["Spot White (Behind Artwork Only)", "Flood White (Full Backing)", "No White Ink"] },
+        { "id": "cut", "label": "Routing / Standoffs", "choices": ["Square Cut", "Custom Contour Cut", "Pre-Drilled Holes + Standoffs"] }
+      ],
+      "noteHint": "e.g., first vs. second surface print, standoff layout, NYC install"
     },
     {
       "id": "oversized-polycarbonate",
       "category": "oversized",
-      "name": "Oversized Polycarbonate (60\" × 120\")",
-      "short": "5' × 10' shatter-resistant face for giant backlit cabinets. Freight quoted separately.",
+      "name": "Oversized Polycarbonate",
+      "short": "Shatter-resistant large-format polycarbonate faces up to 6' × 14' for giant illuminated sign cabinets.",
       "image": "images/shop/acrylic-poly.webp",
-      "tag": "5' × 10' Sheet",
-      "type": "fixed",
+      "tag": "Up to 6' × 14'",
+      "specTag": "Up to 72\" × 168\"",
+      "type": "custom_size",
       "shippingType": "freight",
-      "baseFee": 10,
-      "variants": [
-        { "label": "60\" × 120\" (5' × 10') Polycarbonate Sheet", "price": 759 }
-      ]
+      "minW": 12,
+      "minH": 12,
+      "maxW": 72,
+      "maxH": 168,
+      "defaultW": 60,
+      "defaultH": 120,
+      "presets": [[48,96],[60,120],[72,144],[72,168]],
+      "sizeNote": "Oversized panels ship via quoted freight carrier — please confirm loading access in notes.",
+      "fields": [
+        { "id": "material", "label": "Grade (3/16\" Nominal)", "choices": ["White Sign-Grade Polycarbonate", "Clear Optical-Grade Polycarbonate"] },
+        { "id": "use", "label": "Application", "choices": ["Backlit Cabinet Sign Face", "Non-Lit Exterior Panel"] }
+      ],
+      "noteHint": "e.g., cabinet opening measurements, double-strike backlit print"
     },
     {
       "id": "easel-stand",
       "category": "misc",
       "name": "Portable Tripod Easel Stand",
-      "short": "Collapsible display easel for foamcore, PVC, and event signs.",
+      "short": "Collapsible gloss-black powder-coated steel display easel supporting rigid boards up to 5 lbs.",
       "image": "images/shop/display-hardware.webp",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "Single Portable Easel Stand ($38/ea)", "price": 38 }
-      ]
+      "specTag": "Up to 5 lb Sign",
+      "type": "variant",
+      "fields": [
+        { "id": "option", "label": "Stand Type", "choices": ["Freestanding Tubular Steel Tripod Easel (Black, Adjustable Holders)", "Adhesive Chipboard Easel Back (White or Kraft)"] }
+      ],
+      "noteHint": "e.g., board size being displayed, event date"
     },
     {
       "id": "step-stakes",
       "category": "misc",
       "name": "Yard Sign Wire Step Stakes",
-      "short": "Galvanized H-frame wire stakes priced per stake ($1/ea) for 4 mm coroplast signs.",
+      "short": "10\" × 30\" 9-gauge steel H-frame wire stakes designed for 4 mm fluted coroplast yard signs.",
       "image": "images/shop/display-hardware.webp",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "Single Wire Step Stake ($1.00/ea — set Quantity)", "price": 1 },
-        { "label": "10-Pack H-Frame Stakes ($1.00/ea)", "price": 10 },
-        { "label": "25-Pack H-Frame Stakes ($1.00/ea)", "price": 25 },
-        { "label": "50-Pack H-Frame Stakes ($1.00/ea)", "price": 50 }
-      ]
+      "specTag": "10\" × 30\" · 9-Gauge",
+      "type": "variant",
+      "fields": [
+        { "id": "grade", "label": "Stake Style", "choices": ["Standard 9-Gauge Zinc-Plated Steel Stake", "Heavy-Duty 9-Gauge Dual-Crossbar Galvanized Stake"] },
+        { "id": "pack", "label": "Packaging Note", "choices": ["Individual Stakes (set exact Qty below)", "Box of 50 Stakes (1 Qty = 1 box)"] }
+      ],
+      "noteHint": "e.g., pairing with coroplast signs in your quote list"
     },
     {
       "id": "easel-backs",
       "category": "misc",
       "name": "Self-Adhesive Easel Backs",
-      "short": "Peel-and-stick wing stands priced per piece ($2.50/ea starting size) for countertop displays.",
+      "short": "Peel-and-stick rigid paperboard wing stands for countertop cards, foamcore, coroplast, and PVC displays.",
       "image": "images/shop/display-hardware.webp",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "Single Easel Back ($2.50/ea — set Quantity)", "price": 2.50 },
-        { "label": "5-Pack Easel Backs ($2.50/ea)", "price": 12.50 },
-        { "label": "10-Pack Easel Backs ($2.50/ea)", "price": 25.00 }
-      ]
+      "specTag": "6\" – 68\" Sizes",
+      "type": "variant",
+      "fields": [
+        { "id": "size", "label": "Wing Height Range", "choices": ["Compact Counter Easel Back (6\" – 12\")", "Extended Floor & Counter Support (18\" – 68\")"] },
+        { "id": "finish", "label": "Board Finish", "choices": ["Smooth White Paperboard", "Kraft Chipboard"] }
+      ],
+      "noteHint": "e.g., exact sign height so we match the right wing height"
     },
     {
       "id": "standoffs",
       "category": "misc",
       "name": "Stainless Sign Standoffs",
-      "short": "Brushed steel barrel mounts ($2.25/ea) — 1 sign panel typically needs 4 standoffs.",
+      "short": "Metal barrel wall mounts for acrylic, aluminum, and PVC plaques (1 panel typically uses 4 standoffs).",
       "image": "images/shop/display-hardware.webp",
-      "type": "fixed",
-      "baseFee": 10,
-      "variants": [
-        { "label": "4-Pack Set — Fits 1 Panel ($2.25/ea)", "price": 9.00 },
-        { "label": "Single Standoff ($2.25/ea — set Quantity)", "price": 2.25 },
-        { "label": "8-Pack Set — Fits 2 Panels ($2.25/ea)", "price": 18.00 }
-      ]
+      "specTag": "1/2\" / 3/4\" / 1\"",
+      "type": "variant",
+      "fields": [
+        { "id": "diameter", "label": "Barrel Size / Projection", "choices": ["1/2\" Standoff", "3/4\" Standoff", "1\" Standoff"] },
+        { "id": "finish", "label": "Metal Finish", "choices": ["Silver (Polished / Brushed)", "Chrome (Reflective)"] },
+        { "id": "pack", "label": "Count", "choices": ["4-Pack Set (fits 1 panel)", "Individual Barrels (set exact Qty below)", "8-Pack Set (fits 2 panels)"] }
+      ],
+      "noteHint": "e.g., panel thickness & wall type (drywall vs. brick/concrete)"
     },
     {
       "id": "custom-specialty",
       "category": "misc",
       "name": "Custom Print / Specialty Job",
-      "short": "Unique shapes, kitting, multi-location drops, or anything not listed above.",
+      "short": "Unique shapes, dimensional letters, lightboxes, neon, multi-location rollouts, or anything not listed above.",
       "image": "images/shop/vinyl-banner.webp",
       "tag": "Custom",
-      "type": "quote"
+      "specTag": "Any Size / Volume",
+      "type": "custom_quote",
+      "fields": [
+        { "id": "category_hint", "label": "Project Type", "choices": ["Channel Letters / Illuminated Sign", "LED Neon Sign", "Custom Die-Cut / CNC Routing", "Multi-Location Rollout / Kitting", "Branding & Graphic Design + Print", "Other Custom Job"] }
+      ],
+      "noteHint": "Describe rough dimensions, material ideas, quantity, deadline, and whether you need NYC install"
     }
   ]
 }
