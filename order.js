@@ -1290,7 +1290,7 @@
     updateBadges();
     bindEvents();
     try {
-      const res = await fetch('data/shop-catalog.json?v=9');
+      const res = await fetch('data/shop-catalog.json?v=10');
       if (!res.ok) throw new Error('Catalog load failed');
       catalog = await res.json();
       const params = new URLSearchParams(window.location.search);
