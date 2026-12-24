@@ -25,6 +25,7 @@
   let activeProduct = null;
   let currentSummaryText = '';
   let currentQty = 1;
+  let currentEstimate = null;
   let popupActiveIdx = -1;
   let popupMatches = [];
   let quoteList = loadList();
@@ -51,7 +52,14 @@
     modalTitle: document.getElementById('cfgTitle'),
     modalDesc: document.getElementById('cfgDesc'),
     modalFields: document.getElementById('cfgFields'),
+    modalEstimateBox: document.getElementById('cfgEstimateBox'),
+    modalEstEyebrow: document.getElementById('cfgEstEyebrow'),
+    modalEstBadge: document.getElementById('cfgEstBadge'),
+    modalEstPrice: document.getElementById('cfgEstPrice'),
+    modalEstUsd: document.getElementById('cfgEstUsd'),
+    modalEstMeta: document.getElementById('cfgEstMeta'),
     modalSpecSummary: document.getElementById('cfgSpecSummary'),
+    modalEstUrgency: document.getElementById('cfgEstUrgency'),
     modalQuoteNowBtn: document.getElementById('cfgQuoteNowBtn'),
     modalAddKeepBtn: document.getElementById('cfgAddKeepBtn'),
     // Drawer
@@ -59,7 +67,9 @@
     drawerClose: document.getElementById('cartClose'),
     freightWarning: document.getElementById('freightWarning'),
     cartItems: document.getElementById('cartItems'),
+    cartSummaryLabel: document.getElementById('cartSummaryLabel'),
     cartSummary: document.getElementById('cartSummary'),
+    cartEstNote: document.getElementById('cartEstNote'),
     quoteForm: document.getElementById('orderQuoteForm'),
     submitBtn: document.getElementById('submitOrderBtn')
   };
@@ -437,6 +447,216 @@
     });
   }
 
+  function round2(n) {
+    return Math.round(n * 100) / 100;
+  }
+
+  function money(n) {
+    return '$' + Number(n).toLocaleString('en-US', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
+  function computeEstimate(p, state, clampedW, clampedH) {
+    const est = p.estimate;
+    const qty = Math.max(1, parseInt(state.qty, 10) || 1);
+
+    if (!est || est.mode === 'quote') {
+      return {
+        mode: 'quote',
+        amount: null,
+        unit: null,
+        baseFee: 0,
+        isApprox: false,
+        warn: false,
+        eyebrow: 'Custom Project',
+        badge: '2-Hour Quote',
+        label: 'Custom Quote',
+        meta: est?.note || 'Fast written quote within 2 hours (9am–5pm ET).',
+        urgency: 'Share your size & qty — no payment needed to request today.'
+      };
+    }
+
+    if (est.mode === 'sqft') {
+      const w = clampedW;
+      const h = clampedH;
+      const rawSqFt = (w * h) / 144;
+      const minSqFt = Number(est.minSqFt || 1);
+      const billableSqFt = Math.max(minSqFt, rawSqFt);
+      const selectedRateVal = est.rateField ? state.selections[est.rateField] : '';
+      const rate = (est.rateMap && Object.prototype.hasOwnProperty.call(est.rateMap, selectedRateVal))
+        ? Number(est.rateMap[selectedRateVal])
+        : Number(est.defaultRate || 0);
+      let unit = Math.max(billableSqFt * rate, Number(est.minSubtotal || 0));
+      const appliedMods = [];
+
+      (est.modifiers || []).forEach(mod => {
+        const val = state.selections[mod.field] || '';
+        const hit = mod.matchEquals
+          ? val === mod.matchEquals
+          : (mod.matchIncludes ? val.includes(mod.matchIncludes) : false);
+        if (!hit) return;
+        if (mod.multiplier) unit *= Number(mod.multiplier);
+        if (mod.addPerSqFt) unit += billableSqFt * Number(mod.addPerSqFt);
+        if (mod.label) appliedMods.push(mod.label);
+      });
+
+      unit = round2(unit);
+      const baseFee = Number(est.baseFee || 0);
+      const amount = round2(unit * qty + baseFee);
+      const metaParts = [`${round2(billableSqFt)} sq ft${rawSqFt < minSqFt ? ' min' : ''}`];
+      if (appliedMods.length) metaParts.push(appliedMods.join(', '));
+      if (qty > 1) {
+        metaParts.push(`${money(unit)}/ea × ${qty}${baseFee ? ` + ${money(baseFee)} handling` : ''}`);
+      } else if (baseFee) {
+        metaParts.push(`Incl. ${money(baseFee)} studio setup`);
+      }
+      if (est.note) metaParts.push(est.note);
+
+      return {
+        mode: 'sqft',
+        amount,
+        unit,
+        baseFee,
+        isApprox: false,
+        warn: false,
+        eyebrow: 'Estimated Price Today',
+        badge: 'Direct Studio Rate',
+        label: money(amount),
+        meta: metaParts.join(' · '),
+        urgency: 'No payment yet — submit today to lock in this estimate before materials adjust.'
+      };
+    }
+
+    if (est.mode === 'sheet') {
+      const w = clampedW;
+      const h = clampedH;
+      const maxW = Number(est.sheetMaxW || 48);
+      const maxH = Number(est.sheetMaxH || 96);
+      const fits = (w <= maxW && h <= maxH) || (w <= maxH && h <= maxW);
+      const unit = round2(Number(est.sheetPrice || 0));
+      const baseFee = Number(est.baseFee || 0);
+      const amount = round2(unit * qty + baseFee);
+      const sheetLabel = est.sheetLabel || `${maxW}" × ${maxH}" full sheet`;
+
+      if (fits) {
+        const prefix = qty > 1
+          ? `${money(unit)}/sheet × ${qty}${baseFee ? ` + ${money(baseFee)} handling` : ''}`
+          : `1 × ${sheetLabel} (${money(unit)}${baseFee ? ` + ${money(baseFee)} setup` : ''})`;
+        return {
+          mode: 'sheet',
+          amount,
+          unit,
+          baseFee,
+          isApprox: false,
+          warn: false,
+          eyebrow: 'Estimated Price Today',
+          badge: 'Full Sheet Rate',
+          label: money(amount),
+          meta: est.note ? `${prefix} · ${est.note}` : prefix,
+          urgency: 'No payment yet — submit today to lock in this sheet rate & confirm cut nesting.'
+        };
+      }
+
+      return {
+        mode: 'sheet',
+        amount,
+        unit,
+        baseFee,
+        isApprox: true,
+        warn: true,
+        eyebrow: 'Starting Estimate Today',
+        badge: 'Confirm Sheet Count',
+        label: `From ${money(amount)}`,
+        meta: `Exceeds ${sheetLabel} — check Oversized or confirm exact multi-sheet count on quote. Base shown per ${maxW}" × ${maxH}" sheet.`,
+        urgency: 'No payment yet — submit specs today for exact multi-sheet pricing & freight.'
+      };
+    }
+
+    if (est.mode === 'variant') {
+      const selVal = est.unitField ? state.selections[est.unitField] : '';
+      const hasPrice = est.priceMap && Object.prototype.hasOwnProperty.call(est.priceMap, selVal);
+      const anyCustomSize = est.unpricedFallback && Object.values(state.selections).some(v => /custom size/i.test(v || ''));
+
+      if (est.unpricedFallback && (!hasPrice || anyCustomSize)) {
+        return {
+          mode: 'quote',
+          amount: null,
+          unit: null,
+          baseFee: 0,
+          isApprox: false,
+          warn: false,
+          eyebrow: 'Custom Option',
+          badge: '2-Hour Quote',
+          label: 'Custom Quote',
+          meta: est.note || 'Custom configuration — we will confirm exact pricing within 2 hours.',
+          urgency: 'No payment yet — submit specs today and we will lock in your best rate.'
+        };
+      }
+
+      const unit = round2(hasPrice ? Number(est.priceMap[selVal]) : Number(est.defaultPrice || 0));
+      const baseFee = Number(est.baseFee || 0);
+      const amount = round2(unit * qty + baseFee);
+      const metaParts = [];
+      if (qty > 1) {
+        metaParts.push(`${money(unit)}/ea × ${qty}${baseFee ? ` + ${money(baseFee)} handling` : ''}`);
+      } else if (baseFee) {
+        metaParts.push(`Incl. ${money(baseFee)} studio setup`);
+      }
+      if (est.note) metaParts.push(est.note);
+
+      return {
+        mode: 'variant',
+        amount,
+        unit,
+        baseFee,
+        isApprox: false,
+        warn: false,
+        eyebrow: 'Estimated Price Today',
+        badge: 'Direct Studio Rate',
+        label: money(amount),
+        meta: metaParts.join(' · '),
+        urgency: 'No payment yet — submit today to lock in this estimate before materials adjust.'
+      };
+    }
+
+    if (est.mode === 'starting') {
+      const unit = round2(Number(est.packPrice || 0));
+      const amount = round2(unit * qty);
+      const meta = qty > 1
+        ? `${qty} × ${est.packLabel || 'starting pack'} (${money(unit)}/pack) · Final qty, stock & shipping confirmed on quote.`
+        : (est.note || 'Starting pack estimate — final qty, stock & shipping confirmed on quote.');
+      return {
+        mode: 'starting',
+        amount,
+        unit,
+        baseFee: 0,
+        isApprox: true,
+        warn: false,
+        eyebrow: 'Estimated Price Today',
+        badge: 'Starting Pack Est.',
+        label: `~${money(amount)}`,
+        meta,
+        urgency: 'No payment yet — submit today to lock in this rate and confirm bulk breaks.'
+      };
+    }
+
+    return {
+      mode: 'quote',
+      amount: null,
+      unit: null,
+      baseFee: 0,
+      isApprox: false,
+      warn: false,
+      eyebrow: 'Custom Project',
+      badge: '2-Hour Quote',
+      label: 'Custom Quote',
+      meta: 'Fast written quote within 2 hours (9am–5pm ET).',
+      urgency: 'No payment yet — submit today to lock in pricing.'
+    };
+  }
+
   function formatDimensions(w, h) {
     const wf = Math.round((w / 12) * 10) / 10;
     const hf = Math.round((h / 12) * 10) / 10;
@@ -469,17 +689,22 @@
     });
 
     let dimReadout = null;
+    let lastEstKey = '';
 
     const refreshSummary = () => {
       const parts = [];
+      let clampedW = p.defaultW || 24;
+      let clampedH = p.defaultH || 36;
+
       if (p.type === 'custom_size') {
         const minW = p.minW || 1;
         const minH = p.minH || 1;
-        const maxW = p.maxW || 1800;
-        const maxH = p.maxH || 7200;
-        const w = Math.max(minW, Math.min(maxW, Number(state.w) || p.defaultW || 24));
-        const h = Math.max(minH, Math.min(maxH, Number(state.h) || p.defaultH || 36));
-        const dimStr = formatDimensions(w, h);
+        const isSheet = p.estimate?.mode === 'sheet';
+        const maxW = isSheet ? 1800 : (p.maxW || 1800);
+        const maxH = isSheet ? 7200 : (p.maxH || 7200);
+        clampedW = Math.max(minW, Math.min(maxW, Number(state.w) || p.defaultW || 24));
+        clampedH = Math.max(minH, Math.min(maxH, Number(state.h) || p.defaultH || 36));
+        const dimStr = formatDimensions(clampedW, clampedH);
         parts.push(dimStr);
         if (dimReadout) dimReadout.textContent = `Selected Size: ${dimStr}`;
       } else if (p.type === 'custom_quote' && state.customSizeText.trim()) {
@@ -494,6 +719,45 @@
       currentQty = qty;
       currentSummaryText = parts.join(' · ');
       els.modalSpecSummary.textContent = `${qty} pc(s) — ${currentSummaryText || 'Standard configuration'}`;
+
+      const est = computeEstimate(p, state, clampedW, clampedH);
+      currentEstimate = est;
+      const isCustom = est.amount === null;
+
+      if (els.modalEstEyebrow) els.modalEstEyebrow.textContent = est.eyebrow;
+      if (els.modalEstBadge) {
+        els.modalEstBadge.textContent = est.badge;
+        els.modalEstBadge.classList.toggle('is-custom', isCustom);
+      }
+      if (els.modalEstPrice) {
+        els.modalEstPrice.textContent = est.label;
+        els.modalEstPrice.classList.toggle('is-custom', isCustom);
+      }
+      if (els.modalEstUsd) els.modalEstUsd.style.display = isCustom ? 'none' : 'inline';
+      if (els.modalEstMeta) {
+        els.modalEstMeta.textContent = est.meta;
+        els.modalEstMeta.classList.toggle('is-warn', Boolean(est.warn));
+      }
+      if (els.modalEstUrgency) els.modalEstUrgency.textContent = est.urgency;
+
+      if (els.modalQuoteNowBtn) {
+        els.modalQuoteNowBtn.textContent = isCustom ? 'Request Quote Today →' : 'Lock In This Price Today →';
+      }
+      if (els.modalAddKeepBtn) {
+        els.modalAddKeepBtn.textContent = isCustom ? '+ Add & Keep Browsing' : '+ Save Estimate & Keep Browsing';
+      }
+
+      const estKey = `${est.label}|${est.warn}`;
+      if (lastEstKey && estKey !== lastEstKey && els.modalEstimateBox) {
+        els.modalEstimateBox.classList.remove('is-bump');
+        void els.modalEstimateBox.offsetWidth;
+        els.modalEstimateBox.classList.add('is-bump');
+        clearTimeout(refreshSummary._bumpTimer);
+        refreshSummary._bumpTimer = setTimeout(() => {
+          els.modalEstimateBox?.classList.remove('is-bump');
+        }, 220);
+      }
+      lastEstKey = estKey;
     };
 
     if (p.type === 'custom_size') {
@@ -502,17 +766,20 @@
       const row = document.createElement('div');
       row.className = 'cfg-row';
 
+      const isSheetProduct = p.estimate?.mode === 'sheet';
       const wWrap = document.createElement('div');
       wWrap.className = 'cfg-group';
       const wLbl = document.createElement('label');
       wLbl.className = 'cfg-label';
       wLbl.htmlFor = 'cfgW';
-      wLbl.textContent = `Width (in · ${p.minW || 1}–${p.maxW || 1800})`;
+      wLbl.textContent = isSheetProduct
+        ? `Width (in · ${p.maxW || 48}" sheet)`
+        : `Width (in · ${p.minW || 1}–${p.maxW || 1800})`;
       const wIn = document.createElement('input');
       wIn.id = 'cfgW';
       wIn.type = 'number';
       wIn.min = String(p.minW || 1);
-      wIn.max = String(p.maxW || 1800);
+      wIn.max = String(isSheetProduct ? 1800 : (p.maxW || 1800));
       wIn.step = 'any';
       wIn.value = String(state.w);
       wIn.className = 'cfg-control';
@@ -524,12 +791,14 @@
       const hLbl = document.createElement('label');
       hLbl.className = 'cfg-label';
       hLbl.htmlFor = 'cfgH';
-      hLbl.textContent = `Height (in · ${p.minH || 1}–${p.maxH || 7200})`;
+      hLbl.textContent = isSheetProduct
+        ? `Height (in · ${p.maxH || 96}" sheet)`
+        : `Height (in · ${p.minH || 1}–${p.maxH || 7200})`;
       const hIn = document.createElement('input');
       hIn.id = 'cfgH';
       hIn.type = 'number';
       hIn.min = String(p.minH || 1);
-      hIn.max = String(p.maxH || 7200);
+      hIn.max = String(isSheetProduct ? 7200 : (p.maxH || 7200));
       hIn.step = 'any';
       hIn.value = String(state.h);
       hIn.className = 'cfg-control';
@@ -658,6 +927,7 @@
     els.modalBackdrop.classList.remove('open');
     document.body.style.overflow = '';
     activeProduct = null;
+    currentEstimate = null;
   }
 
   function addItemFromModal(openDrawerAfter) {
@@ -668,6 +938,15 @@
     const spec = currentSummaryText;
     const qty = Math.max(1, currentQty || 1);
     const note = (document.getElementById('cfgNote')?.value || '').trim();
+    const estSnap = currentEstimate || {
+      mode: 'quote',
+      amount: null,
+      unit: null,
+      baseFee: 0,
+      isApprox: false,
+      warn: false,
+      label: 'Custom Quote'
+    };
 
     quoteList.push({
       uid: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
@@ -676,7 +955,14 @@
       spec,
       note,
       qty,
-      shippingType
+      shippingType,
+      estMode: estSnap.mode,
+      estUnit: estSnap.unit,
+      estBaseFee: estSnap.baseFee,
+      estAmount: estSnap.amount,
+      estIsApprox: Boolean(estSnap.isApprox),
+      estWarn: Boolean(estSnap.warn),
+      estLabel: estSnap.label
     });
 
     saveList();
@@ -684,10 +970,12 @@
     renderList();
 
     if (openDrawerAfter) {
-      showToast(`Added ${productName} — finish below to request your quote`);
+      showToast(estSnap.amount !== null
+        ? `Locked ${estSnap.label} est. — submit below to confirm today`
+        : `Added ${productName} — finish below to request your quote`);
       openDrawer();
     } else {
-      showToast(`Added ${productName} (${quoteList.length} in Quote List)`);
+      showToast(`Saved ${productName} (${quoteList.length} in Quote List)`);
     }
   }
 
@@ -703,6 +991,11 @@
     const item = quoteList.find(i => i.uid === uid);
     if (!item) return;
     item.qty = Math.max(1, Math.min(5000, item.qty + delta));
+    if (typeof item.estUnit === 'number' && Number.isFinite(item.estUnit)) {
+      item.estAmount = round2(item.estUnit * item.qty + Number(item.estBaseFee || 0));
+      const prefix = item.estWarn ? 'From ' : (item.estMode === 'starting' ? '~' : '');
+      item.estLabel = `${prefix}${money(item.estAmount)}`;
+    }
     saveList();
     renderList();
   }
@@ -713,13 +1006,57 @@
     renderList();
   }
 
+  function summarizeListEstimate() {
+    let pricedTotal = 0;
+    let pricedCount = 0;
+    let customCount = 0;
+    let hasApprox = false;
+    quoteList.forEach(item => {
+      if (typeof item.estAmount === 'number' && Number.isFinite(item.estAmount)) {
+        pricedTotal += item.estAmount;
+        pricedCount++;
+        if (item.estIsApprox || item.estWarn) hasApprox = true;
+      } else {
+        customCount++;
+      }
+    });
+    return {
+      pricedTotal: round2(pricedTotal),
+      pricedCount,
+      customCount,
+      hasApprox
+    };
+  }
+
   function renderList() {
     const hasFreight = quoteList.some(i => i.shippingType === 'freight');
-    const totalUnits = quoteList.reduce((sum, i) => sum + (parseInt(i.qty, 10) || 1), 0);
+    const summary = summarizeListEstimate();
 
-    els.cartSummary.textContent = quoteList.length
-      ? `${quoteList.length} item${quoteList.length === 1 ? '' : 's'} · ${totalUnits} unit${totalUnits === 1 ? '' : 's'}`
-      : '0 items';
+    if (!quoteList.length) {
+      if (els.cartSummaryLabel) els.cartSummaryLabel.textContent = 'QUOTE LIST';
+      els.cartSummary.textContent = '0 items';
+      if (els.cartEstNote) els.cartEstNote.style.display = 'none';
+      els.submitBtn.textContent = 'Lock In Estimate Today →';
+    } else if (summary.pricedCount && summary.customCount) {
+      if (els.cartSummaryLabel) {
+        els.cartSummaryLabel.textContent = `EST. TOTAL (${summary.pricedCount} PRICED + ${summary.customCount} QUOTE)`;
+      }
+      els.cartSummary.textContent = `${money(summary.pricedTotal)}+`;
+      if (els.cartEstNote) els.cartEstNote.style.display = 'block';
+      els.submitBtn.textContent = 'Lock In Estimate Today →';
+    } else if (summary.pricedCount) {
+      if (els.cartSummaryLabel) {
+        els.cartSummaryLabel.textContent = `EST. TOTAL (${quoteList.length} ITEM${quoteList.length === 1 ? '' : 'S'})`;
+      }
+      els.cartSummary.textContent = `${summary.hasApprox ? '~' : ''}${money(summary.pricedTotal)}`;
+      if (els.cartEstNote) els.cartEstNote.style.display = 'block';
+      els.submitBtn.textContent = 'Lock In Estimate Today →';
+    } else {
+      if (els.cartSummaryLabel) els.cartSummaryLabel.textContent = 'QUOTE LIST';
+      els.cartSummary.textContent = `${quoteList.length} item${quoteList.length === 1 ? '' : 's'} · Custom Quote`;
+      if (els.cartEstNote) els.cartEstNote.style.display = 'none';
+      els.submitBtn.textContent = 'Send Quote Request →';
+    }
 
     if (els.freightWarning) {
       els.freightWarning.style.display = hasFreight ? 'block' : 'none';
@@ -731,7 +1068,7 @@
       const empty = document.createElement('p');
       empty.style.fontSize = '0.88rem';
       empty.style.color = '#86868b';
-      empty.textContent = 'Your quote list is empty. Click any product to pick exact sizes, materials, and finishing.';
+      empty.textContent = 'Your quote list is empty. Click any product to see your live estimate and pick exact sizes, materials, and finishing.';
       els.cartItems.appendChild(empty);
       els.quoteForm.style.display = 'none';
       els.submitBtn.disabled = true;
@@ -750,10 +1087,18 @@
       const name = document.createElement('span');
       name.className = 'cart-item-name';
       name.textContent = item.name;
+
+      const tags = document.createElement('div');
+      tags.className = 'cart-item-tags';
+      const hasEst = typeof item.estAmount === 'number' && Number.isFinite(item.estAmount);
+      const priceTag = document.createElement('span');
+      priceTag.className = 'cart-item-price' + (hasEst ? '' : ' is-custom');
+      priceTag.textContent = hasEst ? (item.estLabel || money(item.estAmount)) : 'Custom quote';
       const qtyTag = document.createElement('span');
       qtyTag.className = 'cart-item-qty-tag';
       qtyTag.textContent = `Qty × ${item.qty}`;
-      top.append(name, qtyTag);
+      tags.append(priceTag, qtyTag);
+      top.append(name, tags);
 
       const spec = document.createElement('div');
       spec.className = 'cart-item-spec';
@@ -793,11 +1138,13 @@
   function openDrawer() {
     renderList();
     els.drawerBackdrop.classList.add('open');
+    els.toast?.classList.add('in-drawer');
     document.body.style.overflow = 'hidden';
   }
 
   function closeDrawer() {
     els.drawerBackdrop.classList.remove('open');
+    els.toast?.classList.remove('in-drawer');
     document.body.style.overflow = '';
   }
 
@@ -806,9 +1153,17 @@
     if (!quoteList.length) return;
 
     const hasFreight = quoteList.some(i => i.shippingType === 'freight');
-    const lines = quoteList.map((item, idx) =>
-      `${idx + 1}. ${item.name} — Qty: ${item.qty}\n   Specs: ${item.spec || 'Standard'}${item.note ? `\n   Item Notes: ${item.note}` : ''}`
-    ).join('\n\n');
+    const summary = summarizeListEstimate();
+    const lines = quoteList.map((item, idx) => {
+      const estText = (typeof item.estAmount === 'number' && Number.isFinite(item.estAmount))
+        ? (item.estLabel || money(item.estAmount))
+        : 'Custom Quote';
+      return `${idx + 1}. ${item.name} — Qty: ${item.qty}\n   Est. Price Shown Today: ${estText}\n   Specs: ${item.spec || 'Standard'}${item.note ? `\n   Item Notes: ${item.note}` : ''}`;
+    }).join('\n\n');
+
+    const estLine = summary.pricedCount
+      ? `Estimated Subtotal (excl. shipping/freight & tax): ${summary.hasApprox ? '~' : ''}${money(summary.pricedTotal)}${summary.customCount ? ` + ${summary.customCount} custom quote item(s)` : ''}`
+      : 'Estimated Subtotal: Custom Quote (pending review)';
 
     const name = document.getElementById('ordName').value.trim();
     const email = document.getElementById('ordEmail').value.trim();
@@ -819,7 +1174,8 @@
     const extraNotes = document.getElementById('ordNotes').value.trim();
 
     const message = [
-      `CATALOG QUOTE REQUEST (${quoteList.length} item${quoteList.length === 1 ? '' : 's'})`,
+      `PRICE-LOCK QUOTE REQUEST (${quoteList.length} item${quoteList.length === 1 ? '' : 's'})`,
+      estLine,
       hasFreight ? 'Shipping Note: Includes rigid/oversized sheet(s) — quote freight carrier.' : 'Shipping Note: Standard parcel delivery.',
       `NYC Installation Requested: ${nycInstall ? 'YES (quote separately)' : 'No'}`,
       `Artwork Status: ${artwork}`,
@@ -934,7 +1290,7 @@
     updateBadges();
     bindEvents();
     try {
-      const res = await fetch('data/shop-catalog.json?v=8');
+      const res = await fetch('data/shop-catalog.json?v=9');
       if (!res.ok) throw new Error('Catalog load failed');
       catalog = await res.json();
       const params = new URLSearchParams(window.location.search);

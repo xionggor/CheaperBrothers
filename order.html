@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Bebas+Neue&family=Petrona:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site-header.css?v=4" />
-  <link rel="stylesheet" href="order.css?v=11" />
+  <link rel="stylesheet" href="order.css?v=13" />
   <script defer src="site-header.js?v=2"></script>
-  <script defer src="order.js?v=8"></script>
+  <script defer src="order.js?v=10"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18410327595"></script>
   <script>
@@ -173,13 +173,22 @@
         <h2 class="modal-title" id="cfgTitle"></h2>
         <p class="modal-desc" id="cfgDesc"></p>
         <div id="cfgFields" class="cfg-fields-wrap"></div>
-        <div class="cfg-spec-box">
-          <span class="cfg-spec-eyebrow">Ready for Custom Quote</span>
+        <div class="cfg-estimate-box" id="cfgEstimateBox" aria-live="polite">
+          <div class="cfg-est-top">
+            <span class="cfg-spec-eyebrow" id="cfgEstEyebrow">Estimated Price Today</span>
+            <span class="cfg-est-badge" id="cfgEstBadge">Direct Studio Rate</span>
+          </div>
+          <div class="cfg-est-price-row">
+            <span class="cfg-est-price" id="cfgEstPrice">—</span>
+            <span class="cfg-est-usd" id="cfgEstUsd">USD</span>
+          </div>
+          <span class="cfg-est-meta" id="cfgEstMeta"></span>
           <span class="cfg-spec-summary" id="cfgSpecSummary"></span>
+          <span class="cfg-est-urgency" id="cfgEstUrgency">No payment yet — submit today to lock in this estimate before materials adjust.</span>
         </div>
         <div class="cfg-actions">
-          <button type="button" class="cfg-add-btn" id="cfgQuoteNowBtn">Request Quote for This Item →</button>
-          <button type="button" class="cfg-secondary-btn" id="cfgAddKeepBtn">+ Add &amp; Keep Browsing</button>
+          <button type="button" class="cfg-add-btn" id="cfgQuoteNowBtn">Lock In This Price Today →</button>
+          <button type="button" class="cfg-secondary-btn" id="cfgAddKeepBtn">+ Save Estimate &amp; Keep Browsing</button>
         </div>
       </div>
     </div>
@@ -241,10 +250,11 @@
       </div>
       <div class="drawer-footer">
         <div class="subtotal-row">
-          <span>QUOTE LIST</span>
+          <span id="cartSummaryLabel">QUOTE LIST</span>
           <strong id="cartSummary">0 items</strong>
         </div>
-        <button type="submit" form="orderQuoteForm" id="submitOrderBtn" class="cfg-add-btn" disabled>Send Quote Request →</button>
+        <div class="subtotal-note" id="cartEstNote" style="display:none;">Excl. shipping/freight &amp; tax · Final price confirmed on proof.</div>
+        <button type="submit" form="orderQuoteForm" id="submitOrderBtn" class="cfg-add-btn" disabled>Lock In Estimate Today →</button>
       </div>
     </aside>
   </div>

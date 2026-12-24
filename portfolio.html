@@ -27,8 +27,8 @@
       --font-body: 'Archivo', sans-serif;
       --font-mono: 'Archivo', sans-serif;
       
-      --max-w: 1280px;
-      --gutter: clamp(24px, 5vw, 48px);
+      --max-w: 94vw;
+      --gutter: clamp(20px, 4vw, 64px);
     }
 
     *, *::before, *::after {
@@ -295,6 +295,9 @@
 
     @media (min-width: 768px) { .image-grid { column-count: 2; } }
     @media (min-width: 1024px) { .image-grid { column-count: 3; } }
+    @media (min-width: 1680px) { .image-grid { column-count: 4; } }
+    @media (min-width: 2200px) { .image-grid { column-count: 5; } }
+    @media (max-width: 900px) { :root { --max-w: 100%; --gutter: 20px; } }
 
     .grid-item {
       break-inside: avoid;
