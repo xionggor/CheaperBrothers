@@ -273,7 +273,7 @@
 
         const meta = document.createElement('span');
         meta.className = 'search-popup-meta';
-        meta.textContent = `${getCategoryLabel(p.category)} · ${p.specTag || 'Custom Specs'}`;
+        meta.textContent = `${getCategoryLabel(p.category)} · ${p.fromPrice || 'Custom quote'}`;
         info.append(name, meta);
 
         const cta = document.createElement('span');
@@ -422,10 +422,10 @@
       appendHighlighted(title, p.name, q);
 
       const sub = document.createElement('p');
-      sub.className = 'shop-card-sub';
+      sub.className = 'shop-card-sub' + (p.fromPrice ? '' : ' is-quote');
       const specText = document.createElement('span');
       specText.className = 'spec-text';
-      specText.textContent = p.specTag || 'Custom quote';
+      specText.textContent = p.fromPrice || 'Custom quote';
       const hoverCta = document.createElement('span');
       hoverCta.className = 'hover-cta';
       hoverCta.textContent = p.type === 'custom_quote' ? 'Describe job →' : 'Select specs →';
@@ -448,9 +448,13 @@
     activeProduct = p;
     els.modalImg.src = p.image;
     els.modalImg.alt = p.name;
-    els.modalCat.textContent = getCategoryLabel(p.category) + (p.shippingType === 'freight' ? ' · Freight Quoted Separately' : '');
+    els.modalCat.textContent = [
+      getCategoryLabel(p.category),
+      p.fromPrice || 'Custom quote',
+      p.shippingType === 'freight' ? 'Freight Quoted Separately' : ''
+    ].filter(Boolean).join(' · ');
     els.modalTitle.textContent = p.name;
-    els.modalDesc.textContent = p.short;
+    els.modalDesc.textContent = p.fromNote ? `${p.short} ${p.fromNote}` : p.short;
     els.modalFields.innerHTML = '';
 
     const state = {
@@ -930,7 +934,7 @@
     updateBadges();
     bindEvents();
     try {
-      const res = await fetch('data/shop-catalog.json?v=6');
+      const res = await fetch('data/shop-catalog.json?v=8');
       if (!res.ok) throw new Error('Catalog load failed');
       catalog = await res.json();
       const params = new URLSearchParams(window.location.search);

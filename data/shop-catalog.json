@@ -143,7 +143,9 @@
         "event",
         "grand opening",
         "sale"
-      ]
+      ],
+      "fromPrice": "From $11 USD",
+      "fromNote": "Starts at $11 USD (1 sq ft min, 8\" × 8\"+). Final price confirmed by size, stock & finishing."
     },
     {
       "id": "mesh-banner",
@@ -231,7 +233,9 @@
         "perforated",
         "construction",
         "outdoor"
-      ]
+      ],
+      "fromPrice": "From $13 USD",
+      "fromNote": "Starts at $13 USD (1 sq ft min). Final quote confirmed by size & finishing."
     },
     {
       "id": "retractable-banner",
@@ -272,7 +276,9 @@
         "pop up",
         "expo",
         "stand"
-      ]
+      ],
+      "fromPrice": "From $75 USD",
+      "fromNote": "Starts at $75 USD (replacement graphic) or $110 USD (complete 33\" × 81\" stand + bag)."
     },
     {
       "id": "vinyl-poster",
@@ -338,7 +344,9 @@
         "promo",
         "dry erase",
         "menu poster"
-      ]
+      ],
+      "fromPrice": "From $12 USD",
+      "fromNote": "Starts at $12 USD (1 sq ft min). Final quote confirmed by size & lamination."
     },
     {
       "id": "backlit-film",
@@ -401,7 +409,9 @@
         "snap frame",
         "translucent",
         "led"
-      ]
+      ],
+      "fromPrice": "From $14 USD",
+      "fromNote": "Starts at $14 USD (1 sq ft min). Final quote confirmed by size & film."
     },
     {
       "id": "step-and-repeat",
@@ -451,7 +461,9 @@
         "red carpet",
         "event",
         "stand"
-      ]
+      ],
+      "fromPrice": "From $210 USD",
+      "fromNote": "Starts at $210 USD — backdrop + telescopic aluminum stand included."
     },
     {
       "id": "backlit-banner",
@@ -529,7 +541,9 @@
         "illuminated",
         "sign cabinet",
         "exterior"
-      ]
+      ],
+      "fromPrice": "From $15 USD",
+      "fromNote": "Starts at $15 USD (1 sq ft min). Final quote confirmed by size & finishing."
     },
     {
       "id": "x-frame-banner",
@@ -573,7 +587,9 @@
         "stand",
         "tripod banner",
         "trade show"
-      ]
+      ],
+      "fromPrice": "From $110 USD",
+      "fromNote": "Starts at $110 USD — full X-frame stand, matte print & carry bag included."
     },
     {
       "id": "fabric-banner",
@@ -647,7 +663,9 @@
         "trade show",
         "booth",
         "backdrop"
-      ]
+      ],
+      "fromPrice": "From $14 USD",
+      "fromNote": "Starts at $14 USD (1 sq ft min). Final quote confirmed by size & finishing."
     },
     {
       "id": "canvas-banner",
@@ -708,7 +726,9 @@
         "gallery",
         "rolled canvas",
         "wall art"
-      ]
+      ],
+      "fromPrice": "From $15 USD",
+      "fromNote": "Starts at $15 USD (1 sq ft min). Shipped rolled & unstretched."
     },
     {
       "id": "vehicle-wrap",
@@ -777,7 +797,9 @@
         "3m",
         "avery",
         "cast vinyl"
-      ]
+      ],
+      "fromPrice": "From $14 USD",
+      "fromNote": "Starts at $14 USD (1 sq ft min, print only). NYC-only install quoted separately."
     },
     {
       "id": "one-way-window",
@@ -839,7 +861,9 @@
         "glass",
         "mesh window",
         "privacy"
-      ]
+      ],
+      "fromPrice": "From $14 USD",
+      "fromNote": "Starts at $14 USD (1 sq ft min). Final quote confirmed by size & laminate."
     },
     {
       "id": "premium-adhesive-vinyl",
@@ -915,7 +939,9 @@
         "storefront",
         "3m",
         "briteline"
-      ]
+      ],
+      "fromPrice": "From $13 USD",
+      "fromNote": "Starts at $13 USD (1 sq ft min). Final quote confirmed by vinyl brand & cut."
     },
     {
       "id": "static-cling",
@@ -976,7 +1002,9 @@
         "no glue",
         "glass",
         "seasonal"
-      ]
+      ],
+      "fromPrice": "From $13 USD",
+      "fromNote": "Starts at $13 USD (1 sq ft min). Final quote confirmed by size & cut."
     },
     {
       "id": "backlit-vinyl",
@@ -1035,7 +1063,9 @@
         "sticky",
         "adhesive backlit",
         "led box"
-      ]
+      ],
+      "fromPrice": "From $15 USD",
+      "fromNote": "Starts at $15 USD (1 sq ft min). Final quote confirmed by size & laminate."
     },
     {
       "id": "low-tac-vinyl",
@@ -1106,7 +1136,9 @@
         "repositionable",
         "pop up",
         "temporary"
-      ]
+      ],
+      "fromPrice": "From $14 USD",
+      "fromNote": "Starts at $14 USD (1 sq ft min). Final quote confirmed by film & laminate."
     },
     {
       "id": "floor-graphics",
@@ -1171,7 +1203,9 @@
         "concrete",
         "carpet",
         "wayfinding"
-      ]
+      ],
+      "fromPrice": "From $13 USD",
+      "fromNote": "Starts at $13 USD (1 sq ft min) — anti-slip overlaminate included standard."
     },
     {
       "id": "clear-vinyl",
@@ -1252,7 +1286,9 @@
         "flood white",
         "mirror",
         "window"
-      ]
+      ],
+      "fromPrice": "From $17 USD",
+      "fromNote": "Starts at $17 USD (1 sq ft min) — Flood or Spot White ink included standard."
     },
     {
       "id": "reflective-vinyl",
@@ -1315,7 +1351,9 @@
         "fleet",
         "high visibility",
         "retroreflective"
-      ]
+      ],
+      "fromPrice": "From $19 USD",
+      "fromNote": "Starts at $19 USD (1 sq ft min). Final quote confirmed by size & laminate."
     },
     {
       "id": "coroplast-sign",
@@ -1392,7 +1430,9 @@
         "plastic sign",
         "h-frame",
         "stakes"
-      ]
+      ],
+      "fromPrice": "From $53 USD",
+      "fromNote": "Starts at $53 USD per 48\" × 96\" sheet — nest multiple cuts on 1 sheet to save. Freight quoted separately."
     },
     {
       "id": "foamcore-board",
@@ -1475,7 +1515,9 @@
         "event sign",
         "easel",
         "indoor"
-      ]
+      ],
+      "fromPrice": "From $78 USD",
+      "fromNote": "Starts at $78 USD per 48\" × 96\" sheet — nest multiple cuts on 1 sheet. Freight quoted separately."
     },
     {
       "id": "acm-aluminum",
@@ -1547,7 +1589,9 @@
         "storefront sign",
         "metal sign",
         "exterior"
-      ]
+      ],
+      "fromPrice": "From $170 USD",
+      "fromNote": "Starts at $170 USD per 48\" × 96\" sheet — nest multiple cuts on 1 sheet. Freight quoted separately."
     },
     {
       "id": "aluminum-sign",
@@ -1614,7 +1658,9 @@
         "rust proof",
         "property sign",
         "exterior"
-      ]
+      ],
+      "fromPrice": "From $200 USD",
+      "fromNote": "Starts at $200 USD per 48\" × 96\" sheet — nest multiple cuts on 1 sheet. Freight quoted separately."
     },
     {
       "id": "pvc-board",
@@ -1698,7 +1744,9 @@
         "foam board",
         "retail wall",
         "wayfinding"
-      ]
+      ],
+      "fromPrice": "From $40 USD",
+      "fromNote": "Starts at $40 USD. Final quote confirmed by size, thickness & routing. Freight quoted separately."
     },
     {
       "id": "car-magnet",
@@ -1765,7 +1813,9 @@
         "truck magnet",
         "van door",
         "removable"
-      ]
+      ],
+      "fromPrice": "From $25 USD",
+      "fromNote": "Starts at $25 USD. Final quote confirmed by magnet size & quantity."
     },
     {
       "id": "ultraboard-sign",
@@ -1837,7 +1887,9 @@
         "warp resistant",
         "heavy foam",
         "display board"
-      ]
+      ],
+      "fromPrice": "From $220 USD",
+      "fromNote": "Starts at $220 USD per 48\" × 96\" sheet — nest multiple cuts on 1 sheet. Freight quoted separately."
     },
     {
       "id": "clear-acrylic",
@@ -1923,7 +1975,9 @@
         "plaque",
         "standoff",
         "glass look"
-      ]
+      ],
+      "fromPrice": "From $485 USD",
+      "fromNote": "Starts at $485 USD per 48\" × 96\" sheet — nest multiple plaques on 1 sheet. Freight quoted separately."
     },
     {
       "id": "white-acrylic",
@@ -1995,7 +2049,9 @@
         "lobby sign",
         "plaque",
         "directory"
-      ]
+      ],
+      "fromPrice": "From $325 USD",
+      "fromNote": "Starts at $325 USD per 48\" × 96\" sheet — nest multiple plaques on 1 sheet. Freight quoted separately."
     },
     {
       "id": "polystyrene-sign",
@@ -2066,7 +2122,9 @@
         "thin plastic",
         "hanging insert",
         "sidewalk"
-      ]
+      ],
+      "fromPrice": "From $55 USD",
+      "fromNote": "Starts at $55 USD per 48\" × 96\" sheet — nest multiple inserts on 1 sheet. Freight quoted separately."
     },
     {
       "id": "polycarbonate-sign",
@@ -2127,7 +2185,9 @@
         "cabinet face",
         "shatter resistant",
         "backlit sign"
-      ]
+      ],
+      "fromPrice": "From $660 USD",
+      "fromNote": "Starts at $660 USD per 48\" × 96\" sheet — nest multiple cuts on 1 sheet. Freight quoted separately."
     },
     {
       "id": "oversized-coroplast",
@@ -2185,7 +2245,9 @@
         "5x10",
         "60x120",
         "large board"
-      ]
+      ],
+      "fromPrice": "From $110 USD",
+      "fromNote": "Starts at $110 USD per 60\" × 120\" sheet. Carrier freight quoted separately."
     },
     {
       "id": "oversized-foamcore",
@@ -2254,7 +2316,9 @@
         "5x10",
         "60x120",
         "exhibition"
-      ]
+      ],
+      "fromPrice": "From $175 USD",
+      "fromNote": "Starts at $175 USD per 60\" × 120\" sheet. Carrier freight quoted separately."
     },
     {
       "id": "oversized-acm",
@@ -2316,7 +2380,8 @@
         "5x12",
         "facade",
         "metal"
-      ]
+      ],
+      "fromNote": "Pricing depends on 5' × 10' vs. 5' × 12' sheet & freight — send specs for a custom quote."
     },
     {
       "id": "oversized-ultraboard",
@@ -2370,7 +2435,8 @@
         "ultraboard",
         "large panel",
         "wall display"
-      ]
+      ],
+      "fromNote": "Send your dimensions & finish so we can confirm stock size and freight pricing."
     },
     {
       "id": "oversized-white-acrylic",
@@ -2427,7 +2493,9 @@
         "5x10",
         "60x120",
         "feature wall"
-      ]
+      ],
+      "fromPrice": "From $960 USD",
+      "fromNote": "Starts at $960 USD per 60\" × 120\" sheet. Carrier freight quoted separately."
     },
     {
       "id": "oversized-clear-acrylic",
@@ -2493,7 +2561,9 @@
         "5x10",
         "60x120",
         "plexiglass"
-      ]
+      ],
+      "fromPrice": "From $935 USD",
+      "fromNote": "Starts at $935 USD per 60\" × 120\" sheet. Carrier freight quoted separately."
     },
     {
       "id": "oversized-polycarbonate",
@@ -2555,7 +2625,9 @@
         "lexan",
         "6x14",
         "sign cabinet"
-      ]
+      ],
+      "fromPrice": "From $769 USD",
+      "fromNote": "Starts at $769 USD per 60\" × 120\" sheet. Carrier freight quoted separately."
     },
     {
       "id": "easel-stand",
@@ -2582,7 +2654,9 @@
         "display stand",
         "metal easel",
         "black easel"
-      ]
+      ],
+      "fromPrice": "From $48 USD",
+      "fromNote": "Starts at $48 USD. Bulk quantity discounts confirmed in your quote."
     },
     {
       "id": "step-stakes",
@@ -2618,7 +2692,9 @@
         "h-frame",
         "yard sign holder",
         "wire stake"
-      ]
+      ],
+      "fromPrice": "From $11 USD",
+      "fromNote": "Starts at $11 USD (includes order handling; unit pricing drops on bulk quantities)."
     },
     {
       "id": "easel-backs",
@@ -2652,7 +2728,9 @@
         "wing stand",
         "countertop stand",
         "chipboard"
-      ]
+      ],
+      "fromPrice": "From $13 USD",
+      "fromNote": "Starts at $13 USD (includes order handling; unit pricing drops on bulk quantities)."
     },
     {
       "id": "standoffs",
@@ -2699,7 +2777,9 @@
         "chrome",
         "silver",
         "acrylic hardware"
-      ]
+      ],
+      "fromPrice": "From $13 USD",
+      "fromNote": "Starts at $13 USD (1 sign panel typically uses 4 standoffs)."
     },
     {
       "id": "custom-specialty",
@@ -2737,7 +2817,8 @@
         "die cut",
         "kitting",
         "rollout"
-      ]
+      ],
+      "fromNote": "Describe your project below and we will reply with a custom quote within 2 hours (9am–5pm ET)."
     },
     {
       "id": "business-cards",
@@ -2814,7 +2895,9 @@
           ]
         }
       ],
-      "noteHint": "e.g., multiple staff names/versions, vertical orientation, foil or embossed finish"
+      "noteHint": "e.g., multiple staff names/versions, vertical orientation, foil or embossed finish",
+      "fromPrice": "From $56 USD",
+      "fromNote": "Reference estimate: $56 USD for 250 cards (2\" × 3.5\", incl. std. est. ship & tax). Larger runs lower unit cost."
     },
     {
       "id": "flyers",
@@ -2880,7 +2963,9 @@
           ]
         }
       ],
-      "noteHint": "e.g., event date, UV gloss coating, multiple artwork designs"
+      "noteHint": "e.g., event date, UV gloss coating, multiple artwork designs",
+      "fromPrice": "From $191 USD",
+      "fromNote": "Reference estimate: $191 USD for 500 flyers (8.5\" × 11\", incl. std. est. ship & tax). Smaller/larger runs quoted on request."
     },
     {
       "id": "postcards",
@@ -2946,7 +3031,9 @@
           ]
         }
       ],
-      "noteHint": "e.g., mailing panel layout, EDDM bundling, spot gloss front"
+      "noteHint": "e.g., mailing panel layout, EDDM bundling, spot gloss front",
+      "fromPrice": "From $146 USD",
+      "fromNote": "Reference estimate: $146 USD for 1,000 postcards (4\" × 6\", incl. std. est. ship & tax). Other counts quoted on request."
     },
     {
       "id": "trifold-brochures",
@@ -3012,7 +3099,9 @@
           ]
         }
       ],
-      "noteHint": "e.g., double-sided print assumed; mention custom fold panels or design help"
+      "noteHint": "e.g., double-sided print assumed; mention custom fold panels or design help",
+      "fromPrice": "From $229 USD",
+      "fromNote": "Reference estimate: $229 USD for 250 brochures (8.5\" × 11\", incl. std. est. ship & tax)."
     },
     {
       "id": "booklets-catalogs",
@@ -3089,7 +3178,8 @@
           ]
         }
       ],
-      "noteHint": "e.g., layout/pagination help, exact page count, deadline"
+      "noteHint": "e.g., layout/pagination help, exact page count, deadline",
+      "fromNote": "Final pricing depends on page count, binding, stock & quantity — send specs for a custom quote."
     },
     {
       "id": "menus-table-tents",
@@ -3156,7 +3246,8 @@
           ]
         }
       ],
-      "noteHint": "e.g., need menu layout/redesign, bilingual typesetting, multiple menus"
+      "noteHint": "e.g., need menu layout/redesign, bilingual typesetting, multiple menus",
+      "fromNote": "Final pricing depends on format, lamination & quantity — send specs for a custom quote."
     },
     {
       "id": "die-cut-stickers",
@@ -3240,7 +3331,9 @@
           ]
         }
       ],
-      "noteHint": "e.g., white border thickness, clear white-ink backing, outdoor use"
+      "noteHint": "e.g., white border thickness, clear white-ink backing, outdoor use",
+      "fromPrice": "From $75 USD",
+      "fromNote": "Reference estimate: $75 USD for 100 stickers (2\" × 2\", incl. std. est. ship & tax). Bulk runs drop unit cost sharply."
     },
     {
       "id": "roll-labels",
@@ -3324,7 +3417,8 @@
           ]
         }
       ],
-      "noteHint": "e.g., roll unwind direction (#1–#4 for machine applicator), refrigerated/oil exposure"
+      "noteHint": "e.g., roll unwind direction (#1–#4 for machine applicator), refrigerated/oil exposure",
+      "fromNote": "Final pricing depends on label dimensions, material & roll count — send specs for a custom quote."
     },
     {
       "id": "mailer-boxes",
@@ -3393,7 +3487,9 @@
           ]
         }
       ],
-      "noteHint": "e.g., exact L×W×H dimensions, product weight inside, ship-to ZIP for freight quote"
+      "noteHint": "e.g., exact L×W×H dimensions, product weight inside, ship-to ZIP for freight quote",
+      "fromPrice": "From $644 USD",
+      "fromNote": "Reference estimate: $644 USD + shipping for 100 boxes (10\" × 8\" × 4\"). Shipping quoted by ZIP."
     },
     {
       "id": "folding-cartons",
@@ -3452,7 +3548,8 @@
           ]
         }
       ],
-      "noteHint": "e.g., exact L×W×H size, food-contact requirement, logo/artwork status"
+      "noteHint": "e.g., exact L×W×H size, food-contact requirement, logo/artwork status",
+      "fromNote": "Final pricing depends on box style, L × W × H dimensions & quantity — send specs for a custom quote."
     },
     {
       "id": "custom-tshirts",
@@ -3526,7 +3623,9 @@
           ]
         }
       ],
-      "noteHint": "e.g., shirt color(s), exact count per size (e.g. 2S / 5M / 5L / 3XL), event deadline"
+      "noteHint": "e.g., shirt color(s), exact count per size (e.g. 2S / 5M / 5L / 3XL), event deadline",
+      "fromPrice": "From $39 USD",
+      "fromNote": "Reference estimate: $39 USD for 1 single-sided shirt (incl. std. est. ship & tax). Bulk orders drop unit price significantly."
     },
     {
       "id": "hoodies-totes-promo",
@@ -3589,7 +3688,8 @@
           ]
         }
       ],
-      "noteHint": "e.g., garment color(s), exact quantities & sizes, stitch count or event date"
+      "noteHint": "e.g., garment color(s), exact quantities & sizes, stitch count or event date",
+      "fromNote": "Final pricing depends on garment item, print/embroidery & quantity — send specs for a custom quote."
     }
   ]
 }
