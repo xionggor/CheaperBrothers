@@ -176,70 +176,92 @@
       line-height: 1.55;
       max-width: 44ch;
     }
-    .hero-story-toggle { font-size: 0.84rem; color: rgba(255, 255, 255, 0.72); margin-top: 0.35rem; display: block; }
-    .hero-links-row { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: -6px; }
-    .hero-links-row a { font-size: 0.84rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; width: fit-content; transition: opacity 0.2s; }
-    .hero-links-row a:hover { opacity: 0.8; }
-    .hero-link-primary { color: #f4c754; font-weight: 500; text-decoration-color: rgba(244, 199, 84, 0.72); }
-    .hero-link-secondary { color: rgba(255, 255, 255, 0.88); text-decoration-color: rgba(255, 255, 255, 0.42); }
-    
-    .hero-specs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 14px;
-    }
-    .hero-specs .mono { font-size: 0.62rem; color: rgba(255, 255, 255, 0.62); margin-bottom: 0.2rem; }
-    .hero-specs .value { font-size: clamp(0.84rem, 0.25vw + 0.76rem, 0.98rem); font-weight: 500; line-height: 1.25; }
-
-    /* Visual Trust Strip (Clean Unboxed Hairline Trio) */
-    .hero-trust-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding-top: 14px;
-      margin-top: 2px;
-      align-items: start;
-    }
-    .trust-strip-item {
+    .hero-story-toggle { font-size: 0.86rem; color: rgba(255, 255, 255, 0.72); margin-top: 0.35rem; display: block; }
+    .hero-actions-group {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin-top: 4px;
     }
-    .trust-strip-item svg { width: 18px; height: 18px; stroke: #f4c754; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-    .trust-strip-item span {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.055em;
-      color: #ffffff;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
     .hero-cta {
-      align-self: flex-start;
-      padding: 0.92rem 2rem;
-      min-height: 48px;
+      height: 50px;
+      padding: 0 clamp(1.25rem, 1.5vw, 1.85rem);
       background: #f4c754;
       color: #1d1d1f;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: clamp(0.76rem, 0.18vw + 0.65rem, 0.84rem);
+      line-height: 1;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border: none;
+      letter-spacing: 0.065em;
+      border: 1px solid transparent;
       border-radius: 5px;
       transition: background 0.2s, transform 0.15s;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      white-space: nowrap;
     }
     .hero-cta:hover { background: #f5cf6d; transform: translateY(-1px); }
     .hero-cta:active { transform: scale(0.99); }
+    .hero-cta-secondary {
+      height: 50px;
+      padding: 0 clamp(1.05rem, 1.25vw, 1.45rem);
+      background: transparent;
+      color: #ffffff;
+      font-weight: 500;
+      font-size: clamp(0.79rem, 0.15vw + 0.68rem, 0.86rem);
+      line-height: 1;
+      letter-spacing: 0.015em;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 5px;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .hero-cta-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.68);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .hero-sublink {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      margin-top: -6px;
+      transition: color 0.2s, gap 0.2s;
+    }
+    .hero-sublink:hover { color: #ffffff; gap: 9px; }
+
+    /* Calm Typography-Only Studio Facts (inspired by George & Willy restraint) */
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 14px;
+      margin-top: clamp(14px, 2vw, 24px);
+    }
+    .hero-fact-title {
+      font-family: var(--font-body);
+      font-size: clamp(0.82rem, 0.28vw + 0.62rem, 0.98rem);
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-fact-sub {
+      font-family: var(--font-body);
+      font-size: clamp(0.72rem, 0.14vw + 0.66rem, 0.82rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.66);
+      line-height: 1.35;
+      margin-top: 3px;
+    }
 
     /* Desktop & Tablet Bento Photo Mosaic (zero dead blue gap at any viewport width) */
     @media (min-width: 769px) {
@@ -345,48 +367,42 @@
         border-radius: 6px;
         box-shadow: 0 10px 24px rgba(10, 18, 36, 0.28);
       }
-      .hero-cta {
+      .hero-actions-group {
         order: 4;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-top: 0;
+        width: 100%;
+      }
+      .hero-cta {
         width: 100%;
         min-height: 50px;
         padding: 14px 20px;
         border-radius: 6px;
         font-size: 0.84rem;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
       }
-      .hero-links-row {
-        order: 5;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 0 20px;
-        margin-top: -6px;
+      .hero-cta-secondary {
         width: 100%;
+        min-height: 46px;
+        padding: 12px 18px;
+        border-radius: 6px;
+        font-size: 0.84rem;
       }
-      .hero-links-row a {
-        min-height: 40px;
-        display: inline-flex;
-        align-items: center;
+      .hero-sublink {
+        order: 5;
+        min-height: 38px;
+        margin-top: -4px;
         font-size: 0.82rem;
       }
-      .hero-trust-strip {
+      .hero-facts {
         order: 6;
         width: 100%;
-        gap: 8px;
-        padding: 14px 0 2px;
-        margin-top: 0;
+        gap: 10px 12px;
+        margin-top: 6px;
       }
-      .trust-strip-item svg { width: 17px; height: 17px; }
-      .trust-strip-item span { font-size: 0.6rem; letter-spacing: 0.05em; }
-      .hero-specs {
-        order: 7;
-        width: 100%;
-        gap: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-        padding-top: 12px;
-      }
-      .hero-specs .mono { font-size: 0.58rem; }
-      .hero-specs .value { font-size: 0.82rem; line-height: 1.25; }
+      .hero-fact-title { font-size: 0.84rem; }
+      .hero-fact-sub { font-size: 0.72rem; }
     }
 
     /* ===== MARQUEE ===== */
@@ -890,32 +906,25 @@
             From logo to storefront — designed, printed, and shipped nationwide from Brooklyn, with pro installation in NYC only.
             <span class="hero-story-toggle">One creative partner. Direct studio pricing. Zero retail markup.</span>
           </div>
-          <a href="#contact" class="hero-cta">Get Your Free Quote →</a>
-          <div class="hero-links-row">
-            <a href="order.html" class="hero-link-primary">Browse 54 Print Products →</a>
-            <a href="branding.html" class="hero-link-secondary">Branding &amp; Graphic Design →</a>
+          <div class="hero-actions-group">
+            <a href="#contact" class="hero-cta">Get Your Free Quote →</a>
+            <a href="order.html" class="hero-cta-secondary">Browse 54 Products</a>
           </div>
-          
-          <!-- Surfaced Trust & Speed Selling Points (Visualized) -->
-          <div class="hero-trust-strip">
-            <div class="trust-strip-item">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              <span>2-HOUR<br>QUOTES</span>
-            </div>
-            <div class="trust-strip-item">
-              <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              <span>SAME-DAY NYC<br>INSTALL</span>
-            </div>
-            <div class="trust-strip-item">
-              <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-              <span>PRICE MATCH<br>GUARANTEE</span>
-            </div>
-          </div>
+          <a href="branding.html" class="hero-sublink">Explore Branding &amp; Graphic Design <span aria-hidden="true">→</span></a>
 
-          <div class="hero-specs">
-            <div class="spec-item"><div class="mono">In Business</div><div class="value">Since 2019</div></div>
-            <div class="spec-item"><div class="mono">Delivery</div><div class="value">Nationwide U.S.</div></div>
-            <div class="spec-item"><div class="mono">Installation</div><div class="value">NYC Only</div></div>
+          <div class="hero-facts">
+            <div>
+              <div class="hero-fact-title">2-Hour Quotes</div>
+              <div class="hero-fact-sub">Est. 2019 · Brooklyn</div>
+            </div>
+            <div>
+              <div class="hero-fact-title">Nationwide U.S.</div>
+              <div class="hero-fact-sub">NYC-only install</div>
+            </div>
+            <div>
+              <div class="hero-fact-title">Price Match</div>
+              <div class="hero-fact-sub">Direct studio rates</div>
+            </div>
           </div>
         </div>
         <div class="hero-image-side">
