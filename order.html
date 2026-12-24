@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Order &amp; Quote Catalog — Cheaper Brothers Inc.</title>
-  <meta name="description" content="Search and configure exact sizes, materials, and finishing across 54 custom print, signage, sticker, packaging, and apparel products, then send your specs directly to our Brooklyn studio for a fast quote." />
+  <title>Order &amp; Quote — Cheaper Brothers Inc.</title>
+  <meta name="description" content="Browse 54 custom print, signage, sticker, packaging, and apparel products. Select your specs and request a fast, transparent quote from our Brooklyn studio." />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="canonical" href="https://cheaperbrothers.com/order.html" />
-  <meta property="og:title" content="Order &amp; Quote Catalog — Cheaper Brothers Inc." />
-  <meta property="og:description" content="Search 54 custom print, signage, sticker, packaging &amp; apparel products — single pieces to bulk runs — and get a custom quote within 2 hours (9am–5pm ET)." />
+  <meta property="og:title" content="Order &amp; Quote — Cheaper Brothers Inc." />
+  <meta property="og:description" content="54 custom print &amp; signage products — single pieces to bulk runs. Select your specs for a quote within 2 hours (9am–5pm ET)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cheaperbrothers.com/order.html" />
   <meta property="og:image" content="https://cheaperbrothers.com/images/shop/vinyl-banner.webp" />
@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site-header.css" />
-  <link rel="stylesheet" href="order.css?v=4" />
+  <link rel="stylesheet" href="order.css?v=7" />
   <script defer src="site-header.js"></script>
-  <script defer src="order.js?v=6"></script>
+  <script defer src="order.js?v=7"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18410327595"></script>
   <script>
@@ -72,31 +72,18 @@
   </header>
 
   <main>
-    <!-- Hero + Visual Keyword Search -->
-    <section class="shop-hero">
-      <div class="container">
-        <div class="shop-hero-inner">
-          <div>
-            <span class="mono shop-eyebrow">Direct Studio Print Catalog</span>
-            <h1>SELECT YOUR SPECS.<br><span>GET A FAST QUOTE.</span></h1>
-            <p class="shop-hero-sub">Search or browse 54 commercial print, signage, sticker, packaging &amp; apparel products — single pieces to bulk runs. Send us your specs in one click and we'll reply with a clear quote and free digital proof.</p>
-            <div class="shop-hero-meta">
-              <span class="shop-hero-pill">2-HOUR QUOTES (9AM–5PM ET)</span>
-              <span class="shop-hero-pill">FREE DIGITAL PROOF INCLUDED</span>
-              <span class="shop-hero-pill">NATIONWIDE U.S. · NYC-ONLY INSTALL</span>
-            </div>
-          </div>
-          <button type="button" class="hero-cart-btn" data-open-cart>
-            <span>Quote List</span>
-            <span class="cart-count-badge" data-cart-count>0</span>
-          </button>
+    <!-- Minimal Collection Header (Products Immediately Above the Fold) -->
+    <section class="catalog-head">
+      <div class="container catalog-head-inner">
+        <div class="catalog-head-copy">
+          <h1>Print &amp; Signage</h1>
+          <p>Select specs for a quote within 2 hours (9am–5pm ET). Free digital proof included.</p>
         </div>
 
-        <!-- Prominent Keyword Search with Live Popup -->
-        <div class="hero-search-panel" id="heroSearchWrap">
-          <div class="hero-search-anchor">
-            <div class="hero-search-box" role="search">
-              <svg class="hero-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <div class="catalog-head-controls">
+          <div class="hero-search-anchor" id="heroSearchWrap">
+            <div class="minimal-search-box" role="search">
+              <svg class="hero-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
@@ -104,7 +91,7 @@
                 type="search"
                 id="heroSearch"
                 class="hero-search-input"
-                placeholder="Search 54 products — e.g. business cards, sticker, banner, acrylic, t-shirt, box..."
+                placeholder="Search products (banner, decal, card, box...)"
                 autocomplete="off"
                 aria-label="Search products by keyword"
                 aria-autocomplete="list"
@@ -112,74 +99,54 @@
                 aria-expanded="false"
               />
               <button type="button" id="heroSearchClear" class="hero-search-clear" aria-label="Clear search" hidden>×</button>
-              <button type="button" id="heroSearchBtn" class="hero-search-submit">Find</button>
             </div>
-
             <div id="searchPopup" class="search-popup" role="listbox" aria-label="Matching products" hidden></div>
           </div>
 
-          <div class="quick-keywords" aria-label="Popular search keywords">
-            <span class="quick-label">Popular:</span>
-            <button type="button" class="quick-chip" data-keyword="Vinyl Banner">Vinyl Banner</button>
-            <button type="button" class="quick-chip" data-keyword="Decal">Decals</button>
-            <button type="button" class="quick-chip" data-keyword="Stickers">Stickers</button>
-            <button type="button" class="quick-chip" data-keyword="Retractable">Retractable</button>
-            <button type="button" class="quick-chip" data-keyword="Coroplast">Coroplast</button>
-            <button type="button" class="quick-chip" data-keyword="Acrylic">Acrylic</button>
-            <button type="button" class="quick-chip" data-keyword="Business Cards">Business Cards</button>
-            <button type="button" class="quick-chip" data-keyword="T-Shirt">T-Shirts</button>
-            <button type="button" class="quick-chip" data-keyword="Mailer Box">Mailer Boxes</button>
-            <button type="button" class="quick-chip" data-keyword="Flyers">Flyers</button>
-            <button type="button" class="quick-chip" data-keyword="Menus">Menus</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sticky Filter & Search Toolbar -->
-    <div class="shop-toolbar">
-      <div class="container toolbar-inner">
-        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Product categories"></div>
-        <div class="toolbar-right">
-          <input type="search" id="shopSearch" class="shop-search" placeholder="Filter 54 products..." aria-label="Filter products by keyword" />
-          <button type="button" class="toolbar-cart-btn" data-open-cart>
+          <button type="button" class="quote-list-trigger" id="quoteListBtn" data-open-cart>
             <span>Quote List (<span data-cart-count>0</span>)</span>
           </button>
         </div>
       </div>
+    </section>
+
+    <!-- Quiet Underline Category Navigation -->
+    <div class="cat-nav-bar">
+      <div class="container cat-nav-inner">
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Product categories"></div>
+        <div class="cat-meta">
+          <span class="cat-count" id="resultsCount">54 items</span>
+          <button type="button" id="clearSearchInline" class="clear-search-link" hidden>Clear</button>
+        </div>
+      </div>
     </div>
 
-    <!-- Product Catalog -->
+    <!-- Clean Borderless Gallery Product Grid -->
     <section class="shop-section" id="catalogSection">
       <div class="container">
-        <div class="shop-results-bar">
-          <div class="results-left">
-            <span class="shop-results-count" id="resultsCount">LOADING CATALOG...</span>
-            <button type="button" id="clearSearchInline" class="clear-search-link" hidden>Clear search</button>
-          </div>
-          <span class="shop-results-count">SINGLE PIECES TO BULK RUNS</span>
-        </div>
         <div class="product-catalog-grid" id="catalogGrid"></div>
       </div>
     </section>
 
-    <!-- How Quoting Works -->
+    <!-- Quiet How-It-Works Editorial Band (Below Grid) -->
     <section class="order-steps-band">
-      <div class="container order-steps-grid">
-        <div class="order-step">
-          <span class="order-step-num">01 — SELECT YOUR SPECS</span>
-          <h3>Size, Stock &amp; Finish</h3>
-          <p>Search any item, enter exact dimensions, material, lamination, hems, boxes, or garment sizes — from one single piece to bulk production runs.</p>
-        </div>
-        <div class="order-step">
-          <span class="order-step-num">02 — REACH OUT FOR A QUOTE</span>
-          <h3>One Item or Full List</h3>
-          <p>Click Request Quote to send one item right away, or stack multiple products into your Quote List. We reply within 2 hours (9am–5pm ET) with honest pricing and bulk/nesting savings.</p>
-        </div>
-        <div class="order-step">
-          <span class="order-step-num">03 — PROOF, PAY &amp; PRODUCE</span>
-          <h3>Ship Nationwide or NYC Install</h3>
-          <p>Approve your quote and free digital proof, pay via secure link (Card / Stripe / Zelle), and we print fast — shipping nationwide with optional NYC-only installation.</p>
+      <div class="container">
+        <div class="order-steps-grid">
+          <div class="order-step">
+            <span class="order-step-num">01</span>
+            <h3>Select Your Specs</h3>
+            <p>Click any product to choose exact dimensions, stock, lamination, hems, grommets, or quantities — single pieces to bulk runs.</p>
+          </div>
+          <div class="order-step">
+            <span class="order-step-num">02</span>
+            <h3>Send for a Fast Quote</h3>
+            <p>Send one item immediately or combine multiple into your Quote List. We reply within 2 hours (9am–5pm ET) with honest pricing.</p>
+          </div>
+          <div class="order-step">
+            <span class="order-step-num">03</span>
+            <h3>Proof, Print &amp; Deliver</h3>
+            <p>Review your free digital proof, approve via secure payment link, and ship nationwide U.S. (NYC-only installation available).</p>
+          </div>
         </div>
       </div>
     </section>
@@ -187,17 +154,17 @@
 
   <footer class="footer container">
     <span>© 2026 Cheaper Brothers Inc.</span>
-    <span>Direct Print &amp; Signage Studio · Brooklyn, NY</span>
+    <span>Brooklyn, NY · Nationwide U.S. Shipping · NYC-Only Install</span>
   </footer>
 
-  <!-- Spec Configurator Modal -->
+  <!-- Spec Configurator Modal (Progressive Disclosure) -->
   <div class="modal-backdrop" id="configBackdrop" role="dialog" aria-modal="true" aria-labelledby="cfgTitle">
     <div class="config-modal">
       <button type="button" class="modal-close" id="configClose" aria-label="Close product configurator">×</button>
       <div class="modal-media">
         <img id="cfgImg" src="images/shop/vinyl-banner.webp" alt="" />
         <div class="modal-media-note">
-          <strong>Bring us your specs — we handle the math.</strong> Need sheet nesting, artwork setup, or help picking the right stock? Just add a quick note and we'll confirm everything in your quote. Email files anytime to <a href="mailto:info@cheaperbrothers.com" style="text-decoration: underline;">info@cheaperbrothers.com</a>.
+          <strong>Bring us your specs — we handle the math.</strong> Need sheet nesting, artwork setup, or stock advice? Add a quick note below. Email files anytime to <a href="mailto:info@cheaperbrothers.com" style="text-decoration: underline;">info@cheaperbrothers.com</a>.
         </div>
       </div>
       <div class="modal-body">

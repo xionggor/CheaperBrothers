@@ -1,9 +1,23 @@
-/* Cheaper Brothers — Spec-Gathering Quote Request Catalog Engine */
+/* Cheaper Brothers — Minimal Gallery Order & Quote Engine */
 (() => {
   'use strict';
 
   const QUOTE_ENDPOINT = 'https://cheaper-quotes.cheaperbrothersnyc.workers.dev';
   const QUOTE_LIST_KEY = 'cb_quote_list_v1';
+
+  // Concise tab labels so all 10 tabs sit cleanly on one desktop row with zero clipping
+  const SHORT_TAB_LABELS = {
+    all: 'All',
+    banners: 'Banners',
+    adhesive: 'Vinyl',
+    rigid: 'Rigid Signs',
+    oversized: 'Oversized',
+    marketing: 'Marketing',
+    stickers: 'Stickers',
+    packaging: 'Packaging',
+    apparel: 'Apparel',
+    misc: 'Hardware'
+  };
 
   let catalog = null;
   let activeCategory = 'all';
@@ -20,14 +34,12 @@
     heroSearchWrap: document.getElementById('heroSearchWrap'),
     heroSearch: document.getElementById('heroSearch'),
     heroSearchClear: document.getElementById('heroSearchClear'),
-    heroSearchBtn: document.getElementById('heroSearchBtn'),
     searchPopup: document.getElementById('searchPopup'),
-    quickChips: document.querySelectorAll('.quick-chip'),
-    searchInput: document.getElementById('shopSearch'),
     clearSearchInline: document.getElementById('clearSearchInline'),
     catalogSection: document.getElementById('catalogSection'),
     resultsCount: document.getElementById('resultsCount'),
     grid: document.getElementById('catalogGrid'),
+    quoteListBtn: document.getElementById('quoteListBtn'),
     cartBadges: document.querySelectorAll('[data-cart-count]'),
     openCartBtns: document.querySelectorAll('[data-open-cart]'),
     toast: document.getElementById('shopToast'),
@@ -111,7 +123,6 @@
     const qCompact = compact(rawQuery);
     const idx = productSearchText(p);
 
-    // Every whitespace token must match either normalized text or compacted text (handles "tshirt", "trifold", "rollup", etc.)
     const allTokensHit = tokens.every(tok => {
       const tc = compact(tok);
       return idx.allNorm.includes(tok) || (tc && idx.allCompact.includes(tc));
@@ -174,7 +185,6 @@
   function setQuery(next, options = {}) {
     searchQuery = next;
     if (els.heroSearch && els.heroSearch.value !== next) els.heroSearch.value = next;
-    if (els.searchInput && els.searchInput.value !== next) els.searchInput.value = next;
     if (els.heroSearchClear) els.heroSearchClear.hidden = !next.trim();
     if (els.clearSearchInline) els.clearSearchInline.hidden = !next.trim();
     renderTabs();
@@ -215,17 +225,17 @@
     header.className = 'search-popup-header';
     const countSpan = document.createElement('span');
     countSpan.textContent = popupMatches.length
-      ? `${popupMatches.length} matching product${popupMatches.length === 1 ? '' : 's'} for "${q}"`
-      : `No exact matches for "${q}"`;
+      ? `${popupMatches.length} match${popupMatches.length === 1 ? '' : 'es'} for "${q}"`
+      : `No matches for "${q}"`;
     const escHint = document.createElement('span');
-    escHint.textContent = 'ESC to close';
+    escHint.textContent = 'ESC';
     header.append(countSpan, escHint);
     els.searchPopup.appendChild(header);
 
     if (!popupMatches.length) {
       const empty = document.createElement('div');
       empty.className = 'search-popup-empty';
-      empty.textContent = 'We can still make it! Try a broader keyword (like "sign", "vinyl", "card", "box", "shirt") or send us a custom request.';
+      empty.textContent = 'Try a broader keyword (banner, vinyl, card, sticker, box, shirt) or send a custom request.';
       els.searchPopup.appendChild(empty);
 
       const customBtn = document.createElement('button');
@@ -268,7 +278,7 @@
 
         const cta = document.createElement('span');
         cta.className = 'search-popup-cta';
-        cta.textContent = 'Select Specs →';
+        cta.textContent = 'Specs →';
 
         row.append(thumb, info, cta);
         row.addEventListener('mouseenter', () => {
@@ -287,7 +297,7 @@
       const footer = document.createElement('button');
       footer.type = 'button';
       footer.className = 'search-popup-footer';
-      footer.textContent = `Show all ${popupMatches.length} matching product${popupMatches.length === 1 ? '' : 's'} in grid ↓`;
+      footer.textContent = `View all ${popupMatches.length} in grid ↓`;
       footer.addEventListener('click', () => {
         hideSearchPopup();
         els.catalogSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -304,19 +314,16 @@
     const isSearching = Boolean(searchQuery.trim());
     els.catTabs.innerHTML = '';
     catalog.categories.forEach(cat => {
-      const count = cat.id === 'all'
-        ? catalog.products.length
-        : catalog.products.filter(p => p.category === cat.id).length;
       const btn = document.createElement('button');
       btn.type = 'button';
       const isActive = isSearching ? cat.id === 'all' : cat.id === activeCategory;
       btn.className = 'cat-tab' + (isActive ? ' active' : '');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', String(isActive));
-      btn.textContent = `${cat.label} (${count})`;
+      btn.textContent = SHORT_TAB_LABELS[cat.id] || cat.label;
+      btn.title = cat.label;
       btn.addEventListener('click', () => {
         activeCategory = cat.id;
-        // Switching to a category clears active keyword search so the user sees the category cleanly
         if (searchQuery.trim()) {
           setQuery('', { showPopup: false });
           hideSearchPopup();
@@ -331,33 +338,29 @@
 
   function filteredProducts() {
     const q = searchQuery.trim();
-    if (q) {
-      // Cross-category keyword search so users never miss a product because another tab was selected
-      return getSearchMatches(q);
-    }
+    if (q) return getSearchMatches(q);
     return catalog.products.filter(p => activeCategory === 'all' || p.category === activeCategory);
   }
 
   function renderGrid() {
     const q = searchQuery.trim();
     const items = filteredProducts();
-    els.resultsCount.textContent = q
-      ? `SHOWING ${items.length} MATCH${items.length === 1 ? '' : 'ES'} FOR "${q.toUpperCase()}" ACROSS ${catalog.products.length} PRODUCTS`
-      : `SHOWING ${items.length} OF ${catalog.products.length} PRODUCTS`;
+    els.resultsCount.textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
     els.grid.innerHTML = '';
 
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'empty-state';
       const msg = document.createElement('p');
-      msg.textContent = `No products matched "${q}". Try a shorter keyword or send us a custom print request.`;
+      msg.textContent = `No products matched "${q}".`;
       const actions = document.createElement('div');
       actions.className = 'empty-actions';
 
       const clearBtn = document.createElement('button');
       clearBtn.type = 'button';
-      clearBtn.className = 'shop-card-btn';
-      clearBtn.textContent = 'Show All 54 Products';
+      clearBtn.className = 'cfg-add-btn';
+      clearBtn.style.width = 'auto';
+      clearBtn.textContent = `View All ${catalog.products.length} Items`;
       clearBtn.addEventListener('click', () => {
         activeCategory = 'all';
         setQuery('', { showPopup: false });
@@ -368,7 +371,7 @@
       customBtn.type = 'button';
       customBtn.className = 'cfg-secondary-btn';
       customBtn.style.width = 'auto';
-      customBtn.textContent = `Request Custom Quote for "${q}" →`;
+      customBtn.textContent = `Request Custom Quote →`;
       customBtn.addEventListener('click', () => {
         const customItem = catalog.products.find(p => p.id === 'custom-specialty');
         if (customItem) openConfigurator(customItem, `Looking for: ${q}`);
@@ -383,6 +386,16 @@
     items.forEach(p => {
       const card = document.createElement('article');
       card.className = 'shop-card';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `${p.name} — select specs`);
+      card.addEventListener('click', () => openConfigurator(p));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openConfigurator(p);
+        }
+      });
 
       const media = document.createElement('div');
       media.className = 'shop-card-media';
@@ -392,47 +405,34 @@
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
-      media.addEventListener('click', () => openConfigurator(p));
 
-      if (p.tag) {
+      // Keep gallery ultra-calm: show ONLY Best Seller badge (strictly decals & banners)
+      if (p.tag === 'Best Seller') {
         const tag = document.createElement('span');
         tag.className = 'shop-card-tag';
-        tag.textContent = p.tag;
+        tag.textContent = 'Best Seller';
         media.appendChild(tag);
       }
 
-      const body = document.createElement('div');
-      body.className = 'shop-card-body';
-
-      const cat = document.createElement('span');
-      cat.className = 'shop-card-cat';
-      cat.textContent = getCategoryLabel(p.category) + (p.shippingType === 'freight' ? ' · Freight Quoted' : '');
+      const info = document.createElement('div');
+      info.className = 'shop-card-info';
 
       const title = document.createElement('h3');
       title.className = 'shop-card-title';
       appendHighlighted(title, p.name, q);
-      title.addEventListener('click', () => openConfigurator(p));
 
-      const desc = document.createElement('p');
-      desc.className = 'shop-card-desc';
-      desc.textContent = p.short;
+      const sub = document.createElement('p');
+      sub.className = 'shop-card-sub';
+      const specText = document.createElement('span');
+      specText.className = 'spec-text';
+      specText.textContent = p.specTag || 'Custom quote';
+      const hoverCta = document.createElement('span');
+      hoverCta.className = 'hover-cta';
+      hoverCta.textContent = p.type === 'custom_quote' ? 'Describe job →' : 'Select specs →';
+      sub.append(specText, hoverCta);
 
-      const footer = document.createElement('div');
-      footer.className = 'shop-card-footer';
-
-      const spec = document.createElement('span');
-      spec.className = 'shop-card-spec';
-      spec.textContent = p.specTag || 'Custom Specs';
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'shop-card-btn';
-      btn.textContent = p.type === 'custom_quote' ? 'Describe Job →' : 'Select Specs →';
-      btn.addEventListener('click', () => openConfigurator(p));
-
-      footer.append(spec, btn);
-      body.append(cat, title, desc, footer);
-      card.append(media, body);
+      info.append(title, sub);
+      card.append(media, info);
       els.grid.appendChild(card);
     });
   }
@@ -574,7 +574,6 @@
       els.modalFields.appendChild(dimGroup);
     }
 
-    // Dynamic spec fields
     (p.fields || []).forEach((f, idx) => {
       const fGroup = document.createElement('div');
       fGroup.className = 'cfg-group';
@@ -600,7 +599,6 @@
       els.modalFields.appendChild(fGroup);
     });
 
-    // Quantity
     const qtyGroup = document.createElement('div');
     qtyGroup.className = 'cfg-group';
     const qtyLbl = document.createElement('label');
@@ -621,7 +619,6 @@
     qtyGroup.append(qtyLbl, qtyIn);
     els.modalFields.appendChild(qtyGroup);
 
-    // Notes
     const noteGroup = document.createElement('div');
     noteGroup.className = 'cfg-group';
     const noteLbl = document.createElement('label');
@@ -637,7 +634,6 @@
     noteGroup.append(noteLbl, noteIn);
     els.modalFields.appendChild(noteGroup);
 
-    // Informational callouts (size note, nesting note, freight note)
     const callouts = [p.sizeNote, p.nestingNote].filter(Boolean);
     if (p.shippingType === 'freight') {
       callouts.push('Rigid/oversized sheets ship via quoted freight carrier — delivery cost is included clearly in your estimate.');
@@ -694,6 +690,9 @@
   function updateBadges() {
     const count = quoteList.length;
     els.cartBadges.forEach(b => { b.textContent = String(count); });
+    if (els.quoteListBtn) {
+      els.quoteListBtn.classList.toggle('has-items', count > 0);
+    }
   }
 
   function updateItemQty(uid, delta) {
@@ -728,7 +727,7 @@
       const empty = document.createElement('p');
       empty.style.fontSize = '0.88rem';
       empty.style.color = '#86868b';
-      empty.textContent = 'Your quote list is empty. Select any product to pick exact sizes, materials, and finishing, then send your specs to us in one click.';
+      empty.textContent = 'Your quote list is empty. Click any product to pick exact sizes, materials, and finishing.';
       els.cartItems.appendChild(empty);
       els.quoteForm.style.display = 'none';
       els.submitBtn.disabled = true;
@@ -859,7 +858,6 @@
   }
 
   function bindEvents() {
-    // Prominent hero search bar + live popup
     els.heroSearch?.addEventListener('input', (e) => {
       setQuery(e.target.value, { showPopup: true });
     });
@@ -894,29 +892,11 @@
       hideSearchPopup();
       els.heroSearch?.focus();
     });
-    els.heroSearchBtn?.addEventListener('click', () => {
-      hideSearchPopup();
-      els.catalogSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    els.quickChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        const kw = chip.dataset.keyword || chip.textContent.trim();
-        setQuery(kw, { showPopup: true });
-        els.heroSearch?.focus();
-      });
-    });
-
-    // Sync sticky toolbar filter input
-    els.searchInput?.addEventListener('input', (e) => {
-      setQuery(e.target.value, { showPopup: false });
-      hideSearchPopup();
-    });
     els.clearSearchInline?.addEventListener('click', () => {
       setQuery('', { showPopup: false });
       hideSearchPopup();
     });
 
-    // Close popup when clicking outside hero search wrapper
     document.addEventListener('click', (e) => {
       if (els.heroSearchWrap && !els.heroSearchWrap.contains(e.target)) {
         hideSearchPopup();
@@ -964,7 +944,7 @@
         renderGrid();
       }
     } catch {
-      els.resultsCount.textContent = 'UNABLE TO LOAD CATALOG';
+      els.resultsCount.textContent = 'Unavailable';
       els.grid.innerHTML = '<div class="empty-state">Unable to load products right now. Please refresh or call (917) 860-6506.</div>';
     }
   }
