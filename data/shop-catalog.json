@@ -1323,7 +1323,7 @@
       "name": "Coroplast Sign",
       "short": "Waterproof fluted corrugated plastic for yard signs, real estate, construction sites, and events.",
       "image": "images/shop/rigid-boards.webp",
-      "tag": "Best Seller",
+      "tag": "Yard Sign",
       "specTag": "4\"×4\" – 48\"×96\"",
       "type": "custom_size",
       "shippingType": "freight",
@@ -2745,7 +2745,6 @@
       "name": "Business Cards",
       "short": "Thick, sharp full-color cards in standard 2\" × 3.5\", square, or custom sizes — single pieces to bulk runs.",
       "image": "images/shop/business-cards.webp",
-      "tag": "Best Seller",
       "specTag": "2\"×3.5\" · Custom",
       "type": "variant",
       "keywords": [
@@ -2823,7 +2822,6 @@
       "name": "Flyers",
       "short": "Vibrant promotional handouts, club flyers, and event sheets printed on gloss, matte, or uncoated stock.",
       "image": "images/shop/flyers.webp",
-      "tag": "Popular",
       "specTag": "8.5\"×11\" · Custom",
       "type": "variant",
       "keywords": [
@@ -2956,7 +2954,6 @@
       "name": "Tri-Fold & Folded Brochures",
       "short": "Professionally scored and folded brochures ideal for restaurants, clinics, real estate, and service menus.",
       "image": "images/shop/trifold-brochures.webp",
-      "tag": "Best Seller",
       "specTag": "Tri / Half / Z-Fold",
       "type": "variant",
       "keywords": [
