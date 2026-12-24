@@ -1,6 +1,6 @@
 /* Cheaper Brothers — Minimal Gallery Print & Signage Catalog
    Preserves exact brand palette (#3b5284, #f4c754, #f5f5f7, #1d1d1f)
-   and typography (Bebas Neue, DM Sans, JetBrains Mono) with calm editorial layout. */
+   and typography (Petrona, Archivo, Bebas Neue (wordmark)) with calm editorial layout. */
 
 :root {
   --bg: #ffffff;
@@ -16,9 +16,9 @@
   --brand-yellow-hover: #e5b843;
   --accent-blue: #0071e3;
   --accent-red: #a81010;
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Petrona', Georgia, serif;
+  --font-body: 'Archivo', sans-serif;
+  --font-mono: 'Archivo', sans-serif;
   --max-w: 1400px;
   --gutter: clamp(20px, 3.5vw, 52px);
 }
