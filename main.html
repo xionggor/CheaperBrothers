@@ -140,66 +140,163 @@
 
     /* ===== HERO SECTION ===== */
     .hero {
-      position: relative; padding: var(--space-4xl) 0 var(--space-2xl);
-      background-color: #3b5284; color: #ffffff; overflow: hidden;
+      position: relative;
+      padding: clamp(24px, 3.2vw, 44px) 0 clamp(18px, 2.2vw, 28px);
+      background-color: #3b5284;
+      color: #ffffff;
+      overflow: hidden;
     }
+    .hero-content { max-width: 1440px; }
     .hero-top-row {
-      display: flex; flex-direction: row; gap: var(--space-3xl); align-items: flex-start;
-      margin-bottom: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.32fr);
+      gap: clamp(28px, 3.6vw, 56px);
+      align-items: stretch;
+      margin-bottom: clamp(18px, 2.4vw, 30px);
     }
-    .hero-text-side { flex: 1.1; display: flex; flex-direction: column; gap: var(--space-lg); padding-top: var(--space-sm); }
-    .hero-image-side { flex: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hero-text-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(14px, 1.5vw, 20px);
+      min-width: 0;
+    }
 
     .hero-commercial-title {
-      font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem);
-      line-height: 1.05; letter-spacing: 0.02em; color: #ffffff;
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 3.85vw, 3.7rem);
+      line-height: 0.96;
+      letter-spacing: 0.015em;
+      color: #ffffff;
+      text-wrap: balance;
     }
-    .hero-desc { font-size: clamp(0.9rem, 1vw, 1.05rem); color: rgba(255, 255, 255, 0.9); line-height: 1.6; }
-    .hero-story-toggle { font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); margin-top: 0.3rem; display: block; }
-    .hero-links-row { display: flex; flex-direction: column; gap: 6px; margin-top: 0.55rem; }
-    .hero-links-row a { font-size: 0.85rem; text-decoration: underline; text-underline-offset: 3px; width: fit-content; transition: opacity 0.2s; }
+    .hero-desc {
+      font-size: clamp(0.92rem, 0.32vw + 0.82rem, 1.04rem);
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.55;
+      max-width: 44ch;
+    }
+    .hero-story-toggle { font-size: 0.84rem; color: rgba(255, 255, 255, 0.72); margin-top: 0.35rem; display: block; }
+    .hero-links-row { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: -6px; }
+    .hero-links-row a { font-size: 0.84rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; width: fit-content; transition: opacity 0.2s; }
     .hero-links-row a:hover { opacity: 0.8; }
-    .hero-link-primary { color: #f4c754; font-weight: 500; }
-    .hero-link-secondary { color: rgba(255, 255, 255, 0.88); }
+    .hero-link-primary { color: #f4c754; font-weight: 500; text-decoration-color: rgba(244, 199, 84, 0.72); }
+    .hero-link-secondary { color: rgba(255, 255, 255, 0.88); text-decoration-color: rgba(255, 255, 255, 0.42); }
     
-    .hero-specs { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
-    .hero-specs .mono { font-size: 0.65rem; color: rgba(255, 255, 255, 0.62); margin-bottom: 0.2rem; }
-    .hero-specs .value { font-size: 1rem; font-weight: 500; }
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 14px;
+    }
+    .hero-specs .mono { font-size: 0.62rem; color: rgba(255, 255, 255, 0.62); margin-bottom: 0.2rem; }
+    .hero-specs .value { font-size: clamp(0.84rem, 0.25vw + 0.76rem, 0.98rem); font-weight: 500; line-height: 1.25; }
 
-    /* Visual Trust Strip */
+    /* Visual Trust Strip (Clean Unboxed Hairline Trio) */
     .hero-trust-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      background: rgba(0, 0, 0, 0.14); border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 14px; border-radius: 4px; align-items: start;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 14px;
+      margin-top: 2px;
+      align-items: start;
     }
     .trust-strip-item {
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 6px;
     }
-    .trust-strip-item svg { width: 20px; height: 20px; stroke: #f4c754; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .trust-strip-item svg { width: 18px; height: 18px; stroke: #f4c754; stroke-width: 1.9; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     .trust-strip-item span {
-      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.06em;
-      color: #ffffff; font-weight: 600; line-height: 1.3;
-    }
-
-    .hero-image-side picture { display: block; width: 100%; }
-    .hero-image-side img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.055em;
+      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.3;
     }
 
     .hero-cta {
-      align-self: flex-start; padding: 1rem 2.2rem; background: #f4c754; color: #1d1d1f;
-      font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;
-      border: none; border-radius: 4px; transition: background 0.2s, transform 0.15s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      display: inline-flex; align-items: center; justify-content: center;
+      align-self: flex-start;
+      padding: 0.92rem 2rem;
+      min-height: 48px;
+      background: #f4c754;
+      color: #1d1d1f;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: none;
+      border-radius: 5px;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .hero-cta:hover { background: #f5cf6d; transform: translateY(-1px); }
     .hero-cta:active { transform: scale(0.99); }
+
+    /* Desktop & Tablet Bento Photo Mosaic (zero dead blue gap at any viewport width) */
+    @media (min-width: 769px) {
+      .hero-image-side {
+        display: grid;
+        grid-template-columns: 1.24fr 0.96fr;
+        grid-template-rows: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: clamp(10px, 1.1vw, 14px);
+        height: 100%;
+        min-height: clamp(390px, 35vw, 500px);
+        min-width: 0;
+      }
+      .hero-image-side picture {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 6px;
+        background: rgba(16, 26, 48, 0.35);
+        box-shadow: 0 14px 32px rgba(10, 18, 36, 0.22);
+      }
+      .hero-image-side picture:nth-child(1) { grid-column: 1; grid-row: 1; }
+      .hero-image-side picture:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+      .hero-image-side picture:nth-child(3) { grid-column: 1; grid-row: 2; }
+      .hero-image-side img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .hero-image-side picture:nth-child(1) img { object-position: 50% 50%; }
+      .hero-image-side picture:nth-child(2) img { object-position: 78% 30%; }
+      .hero-image-side picture:nth-child(3) img { object-position: 50% 2%; }
+      .hero-image-side picture:hover img { transform: scale(1.035); }
+    }
+
+    /* Narrow Laptop / Tablet Portrait (769px–960px): stack cleanly with full-width bento */
+    @media (min-width: 769px) and (max-width: 960px) {
+      .hero-top-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-desc { max-width: 60ch; }
+      .hero-image-side {
+        height: clamp(320px, 46vw, 420px);
+        min-height: 0;
+      }
+    }
 
     /* Mobile Hero: Single-Screen Editorial Composition With Swipeable Photos Above Fold */
     @media (max-width: 768px) {
       .hero { padding: 24px 0 20px; }
       .hero-top-row {
+        display: flex;
         flex-direction: column;
         gap: 16px;
         margin-bottom: 18px;
@@ -218,6 +315,7 @@
         line-height: 1.48;
         color: rgba(255, 255, 255, 0.88);
         margin-top: -6px;
+        max-width: none;
       }
       .hero-story-toggle { display: none; }
       .hero-image-side {
@@ -241,7 +339,9 @@
         scroll-snap-align: start;
       }
       .hero-image-side img {
+        width: 100%;
         aspect-ratio: 4 / 3;
+        object-fit: cover;
         border-radius: 6px;
         box-shadow: 0 10px 24px rgba(10, 18, 36, 0.28);
       }
@@ -268,38 +368,19 @@
         display: inline-flex;
         align-items: center;
         font-size: 0.82rem;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        text-decoration-thickness: 1px;
-        text-decoration-color: rgba(255, 255, 255, 0.45);
-      }
-      .hero-links-row .hero-link-primary {
-        text-decoration-color: rgba(244, 199, 84, 0.72);
       }
       .hero-trust-strip {
         order: 6;
         width: 100%;
-        grid-template-columns: repeat(3, 1fr);
         gap: 8px;
-        background: transparent;
-        border: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 0;
         padding: 14px 0 2px;
-      }
-      .trust-strip-item {
-        flex-direction: column;
-        align-items: flex-start;
-        text-align: left;
-        gap: 6px;
+        margin-top: 0;
       }
       .trust-strip-item svg { width: 17px; height: 17px; }
       .trust-strip-item span { font-size: 0.6rem; letter-spacing: 0.05em; }
       .hero-specs {
         order: 7;
         width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
         gap: 10px;
         border-top: 1px solid rgba(255, 255, 255, 0.14);
         padding-top: 12px;
@@ -309,17 +390,30 @@
     }
 
     /* ===== MARQUEE ===== */
-    .marquee-container { width: 100%; overflow: hidden; margin-top: var(--space-xl); position: relative; }
+    .marquee-container {
+      width: 100%;
+      overflow: hidden;
+      margin-top: clamp(14px, 2vw, 24px);
+      padding-top: clamp(12px, 1.4vw, 18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
     .marquee-track { display: flex; width: max-content; animation: scrollMarquee 35s linear infinite; }
     .marquee-track:hover { animation-play-state: paused; }
     .hero-headline {
-      font-family: var(--font-display); font-size: clamp(3rem, 7.5vw, 12rem);
-      letter-spacing: 0.01em; line-height: 0.85; text-transform: uppercase; color: #ffffff;
-      white-space: nowrap; margin: 0; padding-right: 1.5em;
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 4.6rem);
+      letter-spacing: 0.015em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+      margin: 0;
+      padding-right: 1.2em;
     }
     @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     @media (max-width: 768px) {
-      .marquee-container { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+      .marquee-container { margin-top: 14px; padding-top: 14px; }
       .hero-headline { font-size: clamp(2rem, 9.5vw, 2.7rem); padding-right: 0.9em; }
     }
 
@@ -796,6 +890,7 @@
             From logo to storefront — designed, printed, and shipped nationwide from Brooklyn, with pro installation in NYC only.
             <span class="hero-story-toggle">One creative partner. Direct studio pricing. Zero retail markup.</span>
           </div>
+          <a href="#contact" class="hero-cta">Get Your Free Quote →</a>
           <div class="hero-links-row">
             <a href="order.html" class="hero-link-primary">Browse 54 Print Products →</a>
             <a href="branding.html" class="hero-link-secondary">Branding &amp; Graphic Design →</a>
@@ -822,7 +917,6 @@
             <div class="spec-item"><div class="mono">Delivery</div><div class="value">Nationwide U.S.</div></div>
             <div class="spec-item"><div class="mono">Installation</div><div class="value">NYC Only</div></div>
           </div>
-          <a href="#contact" class="hero-cta">Get Your Free Quote →</a>
         </div>
         <div class="hero-image-side">
           <picture>
