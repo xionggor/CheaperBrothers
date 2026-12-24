@@ -15,7 +15,7 @@
   <link rel="preload" as="image" href="images/branding/storefront-launch-concept.webp" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -28,7 +28,7 @@
       --text-primary: #1d1d1f;
       --text-secondary: #515154;
       --text-muted: #7a7a80;
-      --font-display: 'Bebas Neue', sans-serif;
+      --font-display: 'Instrument Serif', Georgia, serif;
       --font-body: 'DM Sans', sans-serif;
       --max-w: 94vw;
       --gutter: clamp(20px, 4vw, 64px);
@@ -48,7 +48,7 @@
     img { max-width: 100%; display: block; }
 
     .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
-    .band { padding: clamp(4.25rem, 8vw, 7.5rem) 0; }
+    .band { padding: clamp(4.5rem, 8.5vw, 8rem) 0; }
     .band-paper { background: var(--paper); }
     .band-surface { background: var(--surface); }
 
@@ -56,19 +56,18 @@
 
     .eyebrow {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.01em;
       color: var(--text-muted);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+      font-size: clamp(2.5rem, 4.4vw, 4rem);
       font-weight: 400;
-      line-height: 0.96;
-      letter-spacing: 0.015em;
+      line-height: 1.04;
+      letter-spacing: -0.018em;
       color: var(--text-primary);
     }
 
@@ -76,59 +75,57 @@
     .launch-hero {
       background: var(--brand-blue);
       color: #ffffff;
-      padding: clamp(2.5rem, 4.8vw, 4.5rem) 0 clamp(2.75rem, 5vw, 4.75rem);
+      padding: clamp(2.75rem, 5vw, 5rem) 0 clamp(3rem, 5.2vw, 5rem);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
-      gap: clamp(2.5rem, 5vw, 5.5rem);
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.12fr);
+      gap: clamp(2.5rem, 5.5vw, 6rem);
       align-items: center;
     }
     .hero-eyebrow {
       display: block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.66);
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.68);
       margin-bottom: 1.1rem;
     }
     .launch-title {
       font-family: var(--font-display);
-      font-size: clamp(3rem, 6.2vw, 6.2rem);
+      font-size: clamp(3rem, 5.6vw, 5.4rem);
       font-weight: 400;
-      line-height: 0.92;
-      letter-spacing: 0.015em;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
       color: #ffffff;
       text-wrap: balance;
     }
     .hero-desc {
-      margin-top: clamp(1.1rem, 2vw, 1.65rem);
-      font-size: clamp(0.98rem, 0.35vw + 0.85rem, 1.16rem);
-      line-height: 1.62;
-      color: rgba(255, 255, 255, 0.84);
-      max-width: 34rem;
+      margin-top: clamp(1.25rem, 2vw, 1.75rem);
+      font-size: clamp(0.98rem, 0.35vw + 0.85rem, 1.14rem);
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 32rem;
     }
     .hero-actions {
-      margin-top: clamp(1.5rem, 2.6vw, 2.2rem);
+      margin-top: clamp(1.6rem, 2.8vw, 2.35rem);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px 24px;
+      gap: 14px 26px;
     }
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 52px;
-      padding: 0 28px;
+      height: 50px;
+      padding: 0 26px;
       background: var(--brand-yellow);
       color: var(--text-primary);
-      font-weight: 700;
-      font-size: 0.86rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      letter-spacing: 0.005em;
+      border-radius: 6px;
       border: none;
       white-space: nowrap;
       transition: background 0.2s ease, transform 0.15s ease;
@@ -136,9 +133,9 @@
     .btn-primary:hover { background: var(--brand-yellow-hover); transform: translateY(-1px); }
     .btn-primary:active { transform: scale(0.99); }
     .hero-alt-link {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.82);
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -147,10 +144,10 @@
     }
     .hero-alt-link:hover { color: #ffffff; gap: 9px; }
     .hero-footnote {
-      margin-top: clamp(1.5rem, 2.8vw, 2.4rem);
+      margin-top: clamp(1.6rem, 3vw, 2.5rem);
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.58);
-      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.54);
+      letter-spacing: 0.005em;
     }
 
     /* Frameless Feature Concept Visual */
@@ -161,12 +158,12 @@
       aspect-ratio: 4 / 3;
       object-fit: cover;
       border-radius: 6px;
-      box-shadow: 0 24px 56px rgba(8, 14, 30, 0.28);
+      box-shadow: 0 24px 56px rgba(8, 14, 30, 0.26);
     }
     .hero-figure figcaption {
       margin-top: 0.85rem;
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.56);
+      color: rgba(255, 255, 255, 0.52);
     }
 
     /* ===== Quiet Editorial Intro ===== */
@@ -178,10 +175,10 @@
     }
     .intro-lead {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+      font-size: clamp(2.35rem, 4vw, 3.65rem);
       font-weight: 400;
-      line-height: 0.96;
-      letter-spacing: 0.015em;
+      line-height: 1.05;
+      letter-spacing: -0.018em;
       color: var(--text-primary);
     }
     .intro-copy { max-width: 40rem; }
@@ -260,10 +257,10 @@
     }
     .workflow-row h3 {
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+      font-size: clamp(2rem, 2.8vw, 2.65rem);
       font-weight: 400;
-      line-height: 1;
-      letter-spacing: 0.015em;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
       color: var(--text-primary);
     }
     .workflow-row p {
@@ -386,9 +383,10 @@
     }
     .launch-cta-band h2 {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5vw, 4.4rem);
+      font-size: clamp(2.6rem, 4.8vw, 4.2rem);
       font-weight: 400;
-      line-height: 0.94;
+      line-height: 1.04;
+      letter-spacing: -0.018em;
       color: #ffffff;
       margin-bottom: 0.85rem;
     }
@@ -489,11 +487,11 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <span class="hero-eyebrow">Branding &amp; Graphic Design</span>
-            <h1 class="launch-title">From your first idea to opening day.</h1>
+            <span class="hero-eyebrow">Branding &amp; graphic design</span>
+            <h1 class="launch-title">From your first idea<br>to <em>opening day.</em></h1>
             <p class="hero-desc">One Brooklyn studio taking you from logo and menus to custom print, storefront signage, nationwide U.S. shipping, and NYC-only installation.</p>
             <div class="hero-actions">
-              <a class="btn-primary" href="contact.html?service=launch">Plan My Launch →</a>
+              <a class="btn-primary" href="contact.html?service=launch">Plan my launch →</a>
               <a class="hero-alt-link" href="contact.html?service=branding">Design only? Start here <span aria-hidden="true">→</span></a>
             </div>
             <p class="hero-footnote">Nationwide U.S. shipping · NYC-only install · 2-hr quotes</p>
@@ -683,7 +681,7 @@
           <h2>Big ideas. Small budgets.<br>We got you.</h2>
           <p>Tell us what you're launching — we'll map out the essentials and get your quote moving fast.</p>
         </div>
-        <a class="btn-primary" href="contact.html?service=launch">Start Your Project →</a>
+        <a class="btn-primary" href="contact.html?service=launch">Start your project →</a>
       </div>
     </section>
   </main>
