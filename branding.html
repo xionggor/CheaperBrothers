@@ -11,487 +11,423 @@
   <meta property="og:description" content="One creative partner — from your first idea to opening day." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cheaperbrothers.com/branding.html" />
-  <meta property="og:image" content="https://cheaperbrothers.com/images/title/title1.jpg" />
+  <meta property="og:image" content="https://cheaperbrothers.com/images/branding/storefront-launch-concept.webp" />
+  <link rel="preload" as="image" href="images/branding/storefront-launch-concept.webp" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
+      --paper: #faf9f6;
       --surface: #f5f5f7;
-      --surface-hover: #e8e8ed;
-      --border: #d2d2d7;
-      --border-light: #e5e5ea;
+      --border: #e5e5e2;
+      --brand-blue: #3b5284;
+      --brand-yellow: #f4c754;
+      --brand-yellow-hover: #f5cf6d;
       --text-primary: #1d1d1f;
       --text-secondary: #515154;
-      --text-muted: #86868b;
-      --accent-blue: #0071e3;
-      --accent-red: #e60000;
-      --accent-mint: #00c78b;
+      --text-muted: #7a7a80;
       --font-display: 'Bebas Neue', sans-serif;
       --font-body: 'DM Sans', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2rem;
-      --space-2xl: 3rem;
-      --space-3xl: 4rem;
-      --space-4xl: 6rem;
-      --space-5xl: 8rem;
       --max-w: 94vw;
       --gutter: clamp(20px, 4vw, 64px);
     }
 
-    @media (max-width: 900px) {
-      :root {
-        --max-w: 100%;
-        --gutter: 20px;
-        --space-3xl: 3rem;
-        --space-4xl: 4rem;
-      }
-    }
-
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      font-size: clamp(15px, 0.5vw + 12px, 18px);
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: clamp(15px, 0.35vw + 12px, 17px); scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
       font-family: var(--font-body);
       background: var(--bg);
       color: var(--text-primary);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: clip;
-      padding-bottom: 0; 
+      -webkit-tap-highlight-color: transparent;
     }
-
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
-    .mono {
-      font-family: var(--font-mono);
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
+    .band { padding: clamp(4.25rem, 8vw, 7.5rem) 0; }
+    .band-paper { background: var(--paper); }
+    .band-surface { background: var(--surface); }
+
+    section[id], article[id] { scroll-margin-top: calc(var(--cb-header-h, 70px) + 24px); }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.78rem;
       font-weight: 500;
-      text-transform: uppercase;
       letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: 0.015em;
+      color: var(--text-primary);
     }
 
-    .label {
-      font-size: clamp(0.65rem, 0.5vw + 0.5rem, 0.75rem);
+    /* ===== Calm Editorial Hero (Single Yellow Accent = Primary Button Only) ===== */
+    .launch-hero {
+      background: var(--brand-blue);
+      color: #ffffff;
+      padding: clamp(2.5rem, 4.8vw, 4.5rem) 0 clamp(2.75rem, 5vw, 4.75rem);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+      gap: clamp(2.5rem, 5vw, 5.5rem);
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.66);
+      margin-bottom: 1.1rem;
+    }
+    .launch-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 6.2vw, 6.2rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: 0.015em;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+    .hero-desc {
+      margin-top: clamp(1.1rem, 2vw, 1.65rem);
+      font-size: clamp(0.98rem, 0.35vw + 0.85rem, 1.16rem);
+      line-height: 1.62;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 34rem;
+    }
+    .hero-actions {
+      margin-top: clamp(1.5rem, 2.6vw, 2.2rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 24px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 52px;
+      padding: 0 28px;
+      background: var(--brand-yellow);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 5px;
+      border: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover { background: var(--brand-yellow-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.99); }
+    .hero-alt-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.84);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+    .hero-alt-link:hover { color: #ffffff; gap: 9px; }
+    .hero-footnote {
+      margin-top: clamp(1.5rem, 2.8vw, 2.4rem);
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.58);
+      letter-spacing: 0.01em;
+    }
+
+    /* Frameless Feature Concept Visual */
+    .hero-figure { margin: 0; }
+    .hero-figure img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 24px 56px rgba(8, 14, 30, 0.28);
+    }
+    .hero-figure figcaption {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    /* ===== Quiet Editorial Intro ===== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(2rem, 6vw, 6.5rem);
+      align-items: start;
+    }
+    .intro-lead {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: 0.015em;
+      color: var(--text-primary);
+    }
+    .intro-copy { max-width: 40rem; }
+    .intro-copy p {
+      font-size: clamp(0.98rem, 0.3vw + 0.88rem, 1.08rem);
+      line-height: 1.78;
+      color: var(--text-secondary);
+    }
+    .intro-copy p + p { margin-top: 1.35rem; }
+    .intro-copy strong { color: var(--text-primary); font-weight: 600; }
+
+    /* ===== Borderless Concept Gallery (Show, Don't Tell) ===== */
+    .gallery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem 3rem;
+      flex-wrap: wrap;
+      margin-bottom: clamp(2.25rem, 4vw, 3.75rem);
+    }
+    .gallery-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      max-width: 28rem;
+      line-height: 1.55;
+    }
+    .portfolio-slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 2.5vw, 2.5rem);
+    }
+    .portfolio-slot { margin: 0; }
+    .slot-image {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #ece9e2;
+    }
+    .slot-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .portfolio-slot:hover .slot-image img { transform: scale(1.03); }
+    .portfolio-slot figcaption { padding-top: 1.05rem; }
+    .portfolio-slot figcaption strong {
+      display: block;
+      font-size: 1.02rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+    .portfolio-slot figcaption span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ===== Clean Unnumbered Process List (Pure Whitespace + Subtle Hairlines) ===== */
+    .workflow-head { margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+    .workflow-sub {
+      margin-top: 0.8rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 38rem;
+    }
+    .workflow-list { border-top: 1px solid var(--border); }
+    .workflow-row {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.18fr) minmax(0, 0.95fr);
+      gap: clamp(1.25rem, 3.5vw, 4rem);
+      padding: clamp(1.85rem, 3.2vw, 2.75rem) 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+    .workflow-row h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: 0.015em;
+      color: var(--text-primary);
+    }
+    .workflow-row p {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 34rem;
+    }
+    .workflow-items {
+      list-style: none;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .workflow-items li + li { margin-top: 0.4rem; }
+    .workflow-items li { color: var(--text-secondary); }
+    .project-note {
+      margin-top: clamp(1.75rem, 3vw, 2.5rem);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 44rem;
+    }
+
+    /* ===== Open Borderless Capabilities Grid ===== */
+    .product-intro {
+      margin-top: 0.75rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 34rem;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: clamp(2.25rem, 4.5vw, 5rem);
+      row-gap: clamp(2.5rem, 4vw, 3.75rem);
+      margin-top: clamp(2.5rem, 4.5vw, 4rem);
+    }
+    .product-group h3 {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+    .product-group p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+      max-width: 24rem;
+    }
+    .product-group ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .product-links {
+      margin-top: clamp(2.75rem, 4vw, 3.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .product-links a {
+      color: var(--brand-blue);
+      border-bottom: 1px solid rgba(59, 82, 132, 0.35);
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .product-links a:hover { border-bottom-color: var(--brand-blue); opacity: 0.8; }
+
+    /* ===== Calm Centered FAQ ===== */
+    .faq-wrap { max-width: 50rem; }
+    .faq-list { margin-top: clamp(2rem, 3.5vw, 2.75rem); border-top: 1px solid var(--border); }
+    .faq-list details { border-bottom: 1px solid var(--border); padding: 1.35rem 0; }
+    .faq-list summary {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 32px;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after {
+      content: '+';
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1;
+      transition: transform 0.24s ease;
+      flex-shrink: 0;
+    }
+    .faq-list details[open] summary::after { transform: rotate(45deg); color: var(--brand-blue); }
+    .faq-list details p {
+      margin-top: 0.8rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 44rem;
+    }
+
+    /* ===== Quiet Closing Navy Band ===== */
+    .launch-cta-band {
+      background: var(--brand-blue);
+      color: #ffffff;
+      padding: clamp(4.25rem, 7vw, 6.25rem) 0;
+    }
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem 4rem;
+      flex-wrap: wrap;
+    }
+    .launch-cta-band h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.4rem);
+      font-weight: 400;
+      line-height: 0.94;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+    }
+    .launch-cta-band p {
+      max-width: 34rem;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem var(--gutter);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px 20px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
-    .section { padding: var(--space-5xl) 0; }
-    
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: var(--space-md);
-      margin-bottom: var(--space-3xl);
-      border-bottom: 1px solid var(--border);
-    }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 4px; border-radius: 3px; }
+    .launch-hero a:focus-visible, .launch-cta-band a:focus-visible { outline-color: var(--brand-yellow); }
 
-    .section-header h2 {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-      letter-spacing: 0.02em;
-      line-height: 0.9;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border: 1px solid #d2d2d7;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #86868b;
-    }
-
-    .badge.primary { border-color: var(--accent-red); color: var(--accent-red); background: rgba(230, 0, 0, 0.05); }
-
-    /* ===== Top Contact Bar ===== */
-    .top-bar {
-      background: #a81010; color: #ffffff; padding: 10px 0;
-      font-size: clamp(0.75rem, 0.8vw + 0.5rem, 0.85rem); letter-spacing: 0.04em;
-    }
-    .top-bar-inner {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 0 var(--gutter); max-width: var(--max-w); margin: 0 auto;
-    }
-    .top-bar-right { display: flex; gap: var(--space-lg); align-items: center; }
-    .top-bar-right a { color: #ffffff; transition: opacity 0.2s; }
-    .top-bar-right a:hover { opacity: 0.8; }
-    @media (max-width: 768px) { .top-bar-inner { flex-direction: column; gap: 8px; text-align: center; } }
-
-    /* ===== Header ===== */
-    .header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      max-width: var(--max-w); margin: 0 auto; padding: 1rem var(--gutter);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .header-logo { font-family: var(--font-display); font-size: clamp(1.2rem, 1.5vw + 0.8rem, 1.6rem); line-height: 1; }
-    .header-logo small { font-family: var(--font-body); font-weight: 400; font-size: 0.7rem; color: var(--text-muted); margin-left: 4px; }
-    .header-nav { display: flex; gap: var(--space-xl); align-items: center; }
-    .header-nav a { font-weight: 500; font-size: 0.95rem; color: var(--text-secondary); transition: color 0.2s ease; }
-    .header-nav a:hover { color: var(--text-primary); }
-    .nav-cta-btn {
-      padding: 8px 16px; background: #f4c754 !important; color: #1d1d1f !important;
-      font-weight: 700; border-radius: 4px; text-transform: uppercase; font-size: 0.8rem !important;
-      letter-spacing: 0.06em; transition: background 0.2s ease;
-    }
-    .nav-cta-btn:hover { background: #e5b843 !important; }
-    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
-    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-primary); }
-
-    /* ===== HERO SECTION ===== */
-    .hero {
-      position: relative; padding: var(--space-4xl) 0 var(--space-2xl);
-      background-color: #3b5284; color: #ffffff; overflow: hidden;
-    }
-    .hero-top-row {
-      display: flex; flex-direction: row; gap: var(--space-3xl); align-items: flex-start;
-      margin-bottom: var(--space-xl);
-    }
-    .hero-text-side { flex: 1.1; display: flex; flex-direction: column; gap: var(--space-lg); padding-top: var(--space-sm); }
-    .hero-image-side { flex: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-    /* Mobile Hero Reordering */
-    @media (max-width: 768px) {
-      .hero-top-row { flex-direction: column; gap: var(--space-2xl); }
-      .hero-text-side { order: 1; width: 100%; }
-      .hero-image-side { order: 2; width: 100%; }
-    }
-
-    .hero-commercial-title {
-      font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem);
-      line-height: 1.05; letter-spacing: 0.02em; color: #ffffff;
-    }
-    .hero-desc { font-size: clamp(0.9rem, 1vw, 1.05rem); color: rgba(255, 255, 255, 0.9); line-height: 1.6; }
-    .hero-story-toggle { font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); margin-top: 0.2rem; display: block; }
-    
-    .hero-specs { display: flex; flex-wrap: wrap; gap: var(--space-lg); }
-    .hero-specs .mono { font-size: 0.65rem; color: rgba(255, 255, 255, 0.6); margin-bottom: 0.2rem; }
-    .hero-specs .value { font-size: 1rem; font-weight: 500; }
-
-    /* Visual Trust Strip */
-    .hero-trust-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      background: rgba(0, 0, 0, 0.15); border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 14px; border-radius: 4px; align-items: start;
-    }
-    .trust-strip-item {
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
-    }
-    .trust-strip-item svg { width: 22px; height: 22px; stroke: #f4c754; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .trust-strip-item span {
-      font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.06em;
-      color: #ffffff; font-weight: 600; line-height: 1.3;
-    }
-    @media (max-width: 600px) {
-      .hero-trust-strip { grid-template-columns: 1fr; gap: 16px; padding: 16px; }
-      .trust-strip-item { flex-direction: row; text-align: left; }
-    }
-
-    .hero-image-side img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 4px;
-    }
-
-    .hero-cta {
-      align-self: flex-start; padding: 1rem 2.2rem; background: #f4c754; color: #1d1d1f;
-      font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;
-      border: none; border-radius: 4px; transition: background 0.2s, transform 0.1s;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .hero-cta:hover { background: #f5cf6d; transform: translateY(-1px); }
-
-    /* ===== MARQUEE ===== */
-    .marquee-container { width: 100%; overflow: hidden; margin-top: var(--space-xl); position: relative; }
-    .marquee-track { display: flex; width: max-content; animation: scrollMarquee 35s linear infinite; }
-    .marquee-track:hover { animation-play-state: paused; }
-    .hero-headline {
-      font-family: var(--font-display); font-size: clamp(3rem, 7.5vw, 12rem);
-      letter-spacing: 0.01em; line-height: 0.85; text-transform: uppercase; color: #ffffff;
-      white-space: nowrap; margin: 0; padding-right: 1.5em;
-    }
-    @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-    /* ===== Best Seller / Portfolio Grid Section ===== */
-    .best-seller-section {
-      background: var(--surface); padding: var(--space-5xl) 0;
-      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    }
-    .portfolio-category { margin-bottom: var(--space-4xl); }
-    .portfolio-category:last-child { margin-bottom: 0; }
-    .portfolio-category-header {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      margin-bottom: var(--space-lg); border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-sm);
-    }
-    .portfolio-category-header h3 { font-size: clamp(1.2rem, 1.5vw + 0.5rem, 1.5rem); font-weight: 700; }
-    .portfolio-category-header .price-tag { font-family: var(--font-mono); color: var(--accent-blue); font-size: 0.85rem; font-weight: 600; }
-    
-    .portfolio-image-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: var(--space-xl);
-    }
-    .portfolio-image-grid picture { display: block; width: 100%; aspect-ratio: 1/1; overflow: hidden; border-radius: 4px; border: 1px solid var(--border); background: #fff; }
-    .portfolio-image-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
-    .portfolio-image-grid picture:hover img { transform: scale(1.03); }
-    
-    .view-all-works-btn {
-      display: block; width: 100%; padding: 14px; text-align: center; background: none;
-      border: 1px solid var(--text-primary); border-radius: 4px; font-family: var(--font-mono);
-      font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s, color 0.2s;
-    }
-    .view-all-works-btn:hover { background: var(--text-primary); color: #fff; }
-
-    @media (max-width: 900px) { .portfolio-image-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 600px) { .portfolio-image-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-
-    /* ===== Services ===== */
-    .services-section { padding: var(--space-5xl) 0; }
-    .services-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
-      background: var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    }
-    .service-card {
-      display: flex; flex-direction: column; background: var(--bg);
-      padding: var(--space-2xl) var(--space-xl) var(--space-xl);
-      position: relative; cursor: pointer; transition: background 0.2s; height: 100%;
-    }
-    .service-card:hover { background: var(--surface-hover); }
-    .service-card.featured {
-      grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3xl);
-      align-items: center; background: linear-gradient(135deg, #ffffff 0%, #f9f9fb 100%);
-    }
-    .featured-content h3 {
-      font-family: var(--font-display); font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
-      line-height: 1; margin-bottom: var(--space-md); color: var(--text-primary);
-    }
-    .featured-content p { font-size: clamp(1rem, 1vw + 0.5rem, 1.15rem); color: var(--text-secondary); line-height: 1.7; margin-bottom: var(--space-lg); }
-    .service-card .svc-num { font-family: var(--font-mono); font-size: clamp(0.55rem, 0.5vw + 0.4rem, 0.65rem); color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: var(--space-sm); }
-    .service-card h3 { font-weight: 700; font-size: clamp(1.05rem, 1.2vw + 0.6rem, 1.4rem); margin-bottom: var(--space-sm); line-height: 1.3; }
-    .service-card p { font-size: clamp(0.9rem, 0.8vw + 0.6rem, 1rem); color: var(--text-secondary); line-height: 1.7; flex-grow: 1; }
-    .service-card .badge-row { display: flex; gap: var(--space-xs); flex-wrap: wrap; margin-top: var(--space-lg); margin-bottom: var(--space-md); }
-    .service-quote-link { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--accent-blue); margin-top: var(--space-md); display: inline-block; }
-    .svc-image { width: 100%; height: 12rem; background-position: center; background-size: cover; background-repeat: no-repeat; border-radius: 4px; border: 1px solid var(--border); margin-top: auto; }
-
-    /* ===== About Section ===== */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4xl); align-items: center; }
-    .about-text p { font-size: clamp(0.95rem, 1vw + 0.5rem, 1.1rem); color: var(--text-secondary); line-height: 1.8; margin-bottom: var(--space-lg); }
-    .about-image picture, .about-image img { border-radius: 4px; min-height: 16rem; object-fit: cover; width: 100%; }
-    .about-specs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
-      background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-top: var(--space-2xl);
-    }
-    .spec-row { background: var(--surface); padding: var(--space-lg) var(--space-xl); display: flex; flex-direction: column; gap: var(--space-xs); }
-    .spec-row .label { font-size: 0.65rem; letter-spacing: 0.12em; color: var(--text-muted); font-family: var(--font-mono); text-transform: uppercase; }
-    .spec-row .mono { font-size: 0.85rem; color: var(--text-primary); letter-spacing: 0.04em; }
-
-    /* ===== Customer Reviews Section ===== */
-    .reviews-section { border-top: 1px solid var(--border); }
-    .reviews-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-lg); margin-bottom: var(--space-2xl);
-    }
-    .review-card {
-      background: var(--surface); padding: var(--space-xl); border-radius: 4px;
-      border: 1px solid var(--border-light); display: flex; flex-direction: column; gap: var(--space-sm);
-    }
-    .review-stars { color: #f4c754; font-size: 1.2rem; letter-spacing: 2px; line-height: 1; }
-    .review-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; flex-grow: 1; font-style: italic; }
-    .review-author { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--text-primary); margin-top: var(--space-sm); }
-    .review-service { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .review-cta-btn {
-      display: inline-block; padding: 14px 32px; background: transparent; border: 2px solid var(--text-primary);
-      color: var(--text-primary); font-family: var(--font-mono); font-weight: 600; font-size: 0.85rem;
-      text-transform: uppercase; letter-spacing: 0.08em; border-radius: 4px; transition: background 0.2s, color 0.2s;
-    }
-    .review-cta-btn:hover { background: var(--text-primary); color: var(--bg); }
-
-    /* ===== Contact Section (Two-Step Form) ===== */
-    .contact-section { border-top: 1px solid var(--border); padding-bottom: 120px; } /* Extra padding for mobile sticky CTA */
-    .contact-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 4rem; }
-    
-    .form-step { transition: opacity 0.3s ease; }
-    .step-indicator { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: var(--space-sm); }
-    .form-step-title { font-size: 1.5rem; margin-bottom: var(--space-lg); }
-
-    /* Step 1 Cards */
-    .service-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: var(--space-xl); }
-    .service-card-label {
-      display: block; border: 1px solid var(--border-light); border-radius: 4px; padding: 16px; cursor: pointer;
-      background: var(--bg); transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; position: relative;
-    }
-    .service-card-label input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
-    .service-card-label .card-content { font-size: 0.95rem; font-weight: 500; color: var(--text-primary); }
-    .service-card-label:hover { border-color: var(--text-secondary); background: var(--surface); }
-    .service-card-label:focus-within { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12); }
-    .service-card-label.selected {
-      border-color: var(--accent-blue); background: rgba(0, 113, 227, 0.04);
-    }
-    .service-card-label.selected::after {
-      content: '✓'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
-      color: var(--accent-blue); font-weight: bold; font-family: var(--font-body);
-    }
-
-    /* Step 2 Inputs */
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 6px; letter-spacing: 0.06em; }
-    .form-control {
-      width: 100%; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border-light);
-      border-radius: 4px; font-family: var(--font-body); font-size: 0.95rem; color: var(--text-primary); transition: all 0.2s;
-    }
-    .form-control::placeholder { color: var(--text-muted); }
-    .form-control:focus { outline: none; border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12); background: var(--bg); }
-    textarea.form-control { resize: vertical; min-height: 120px; }
-
-    .submit-btn {
-      display: inline-block; padding: 16px 36px; background: #f4c754; color: #1d1d1f; font-family: var(--font-body);
-      font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;
-      border: none; border-radius: 4px; cursor: pointer; transition: background 0.2s, transform 0.1s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%;
-    }
-    .submit-btn:hover:not(:disabled) { background: #f5cf6d; transform: translateY(-1px); }
-    .submit-btn:disabled { background: #e5e5ea; color: #86868b; cursor: not-allowed; box-shadow: none; }
-    
-    .back-btn { background: none; border: none; color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; cursor: pointer; margin-bottom: var(--space-md); display: inline-block; }
-    .back-btn:hover { color: var(--text-primary); text-decoration: underline; }
-
-    .contact-info-area .info-block { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-light); }
-    .contact-info-area .info-block:last-child { border-bottom: none; }
-    .info-block .label { margin-bottom: 8px; display: block; }
-    .info-block p, .info-block a { font-size: 1rem; color: var(--text-primary); line-height: 1.6; }
-    .info-block a:hover { text-decoration: underline; }
-
-    /* ===== Footer ===== */
-    .footer { border-top: 1px solid var(--border); padding: var(--space-xl) 0; display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); }
-
-    /* ===== Mobile Sticky CTA ===== */
-    .mobile-sticky-cta {
-      display: none; position: fixed; bottom: env(safe-area-inset-bottom, 20px); left: 50%; transform: translateX(-50%);
-      width: calc(100% - 40px); background: #1d1d1f; color: #ffffff; text-align: center; padding: 16px;
-      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase;
-      border-radius: 4px; z-index: 99; box-shadow: 0 8px 24px rgba(0,0,0,0.25); transition: transform 0.3s ease;
-    }
-    
-    @media (max-width: 900px) {
-      .services-grid { grid-template-columns: repeat(2, 1fr); }
-      .service-card.featured { grid-template-columns: 1fr; gap: var(--space-lg); }
-      .about-grid { grid-template-columns: 1fr; display: flex; flex-direction: column; gap: var(--space-2xl); }
-      .about-grid > .about-text { order: 2; }
-      .about-grid > .about-image { order: 1; }
-      .about-specs { grid-template-columns: repeat(2, 1fr); }
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .intro-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .workflow-row { grid-template-columns: 1fr; gap: 0.85rem; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 768px) {
-      .mobile-sticky-cta { display: block; }
+      .launch-hero { padding: 2rem 0 2.5rem; }
+      .portfolio-slots { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+      .btn-primary { width: 100%; height: 50px; }
+      .hero-alt-link { justify-content: flex-start; }
+      .cta-inner { align-items: flex-start; }
     }
-    @media (max-width: 600px) {
-      .header-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: var(--space-lg); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
-      .header-nav.open { display: flex; }
-      .hamburger { display: flex; }
-      .services-grid { grid-template-columns: 1fr; }
-      .about-specs { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .service-cards-grid { grid-template-columns: 1fr; }
-      .reviews-grid { grid-template-columns: 1fr; }
-    }
-    /* Dedicated branding page — built on the existing color and type system. */
-    .branding-page .launch-hero { padding: var(--space-4xl) 0; }
-    .branding-page .launch-hero .hero-top-row { align-items: center; margin: 0; }
-    .branding-page .launch-hero .hero-text-side { flex: 1.25; }
-    .branding-page .launch-title { font-family: var(--font-display); font-size: clamp(3.4rem, 6.6vw, 6.5rem); color: #fff; line-height: 0.91; letter-spacing: 0.015em; }
-    .branding-page .launch-title em { color: #f4c754; font-style: normal; }
-    .branding-page .launch-hero .hero-desc { max-width: 39rem; font-size: clamp(1rem, 1.3vw, 1.15rem); }
-    .branding-page .hero-eyebrow { color: #f4c754; font-size: 0.75rem; }
-    .branding-page .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
-    .branding-page .hero-alt-link { color: #fff; font-size: 0.85rem; text-decoration: underline; text-underline-offset: 4px; }
-    .branding-page .launch-panel { flex: 1; min-width: 0; border: 1px solid rgba(255,255,255,.26); border-radius: 4px; background: rgba(0,0,0,.09); padding: var(--space-xl); }
-    .branding-page .launch-panel-title { color: #f4c754; font-size: .75rem; margin-bottom: var(--space-md); }
-    .branding-page .launch-panel ol { list-style: none; }
-    .branding-page .launch-panel li + li { border-top: 1px solid rgba(255,255,255,.22); }
-    .branding-page .launch-panel a { display: grid; grid-template-columns: 2.75rem 1fr auto; align-items: center; gap: var(--space-sm); padding: 0.8rem 0; color: #fff; }
-    .branding-page .launch-panel a:hover { color: #f4c754; }
-    .branding-page .launch-panel .step-index { color: #f4c754; font-size: 0.75rem; }
-    .branding-page .launch-panel .step-name { font-family: var(--font-display); font-size: clamp(1.3rem, 2vw, 2rem); line-height: 1.02; }
-    .branding-page .launch-panel .step-caption { display: block; color: rgba(255,255,255,.78); font-size: 0.73rem; padding-top: 0.3rem; }
-    .branding-page .intro-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-4xl); align-items: start; }
-    .branding-page .intro-lead { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 4rem); line-height: 1; }
-    .branding-page .intro-copy p { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; }
-    .branding-page .intro-copy p + p { margin-top: var(--space-lg); }
-    .branding-page .workflow { background: var(--surface); }
-    .branding-page .workflow-list { border-top: 1px solid var(--border); }
-    .branding-page .workflow-row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-xl); padding: var(--space-2xl) 0; border-bottom: 1px solid var(--border); scroll-margin-top: 105px; }
-    .branding-page .workflow-row .workflow-num { color: var(--accent-blue); font-family: var(--font-mono); font-size: 1rem; }
-    .branding-page .workflow-row h3 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.4vw, 2.65rem); line-height: 1; }
-    .branding-page .workflow-row p { margin-top: var(--space-sm); color: var(--text-secondary); }
-    .branding-page .workflow-row ul { color: var(--text-secondary); padding-left: 1.1rem; margin: 0; }
-    .branding-page .workflow-row ul li + li { margin-top: .35rem; }
-    .branding-page .workflow-row .label { display: block; margin-bottom: var(--space-sm); }
-    .branding-page .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: var(--space-xl); }
-    .branding-page .product-group { display: flex; flex-direction: column; background: var(--bg); padding: var(--space-xl); gap: var(--space-sm); min-width: 0; }
-    .branding-page .product-group h3 { font-family: var(--font-display); font-size: 1.9rem; line-height: 1.05; }
-    .branding-page .product-group p { color: var(--text-secondary); font-size: .95rem; }
-    .branding-page .product-group ul { padding-left: 1.1rem; color: var(--text-primary); font-size: .9rem; margin-top: auto; }
-    .branding-page .product-group li + li { margin-top: .25rem; }
-    .branding-page .project-note { margin-top: var(--space-lg); font-size: .9rem; color: var(--text-secondary); max-width: 58rem; }
-    .branding-page .launch-cta-band { background: #3b5284; color: #fff; }
-    .branding-page .launch-cta-band .container { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--space-xl); }
-    .branding-page .launch-cta-band h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: .95; margin-bottom: var(--space-md); }
-    .branding-page .launch-cta-band p { max-width: 43rem; color: rgba(255,255,255,.88); }
-    .branding-page .portfolio-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
-    .branding-page .portfolio-slot { margin: 0; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .branding-page .slot-image { aspect-ratio: 4 / 3; background: var(--surface); overflow: hidden; }
-    .branding-page .slot-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .branding-page .portfolio-slot figcaption { padding: var(--space-md); background: var(--bg); }
-    .branding-page .portfolio-slot figcaption strong { display: block; }
-    .branding-page .portfolio-slot figcaption span { font-size: .86rem; color: var(--text-secondary); }
-    .branding-page .questions details { border-bottom: 1px solid var(--border); padding: var(--space-lg) 0; }
-    .branding-page .questions summary { font-weight: 700; cursor: pointer; }
-    .branding-page .questions details p { margin-top: var(--space-sm); color: var(--text-secondary); max-width: 52rem; }
-    .branding-page a:focus-visible, .branding-page button:focus-visible, .branding-page summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
-    .branding-page .hero a:focus-visible, .branding-page .launch-cta-band a:focus-visible { outline-color: #f4c754; }
-    @media (max-width: 1050px) {
-      .branding-page .header-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: var(--space-lg); box-shadow: 0 10px 20px rgba(0,0,0,.05); }
-      .branding-page .header-nav.open { display: flex; }
-      .branding-page .hamburger { display: flex; }
-    }
-    @media (max-width: 900px) {
-      .branding-page .intro-grid { grid-template-columns: 1fr; gap: var(--space-lg); }
-      .branding-page .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .branding-page .launch-cta-band .container { grid-template-columns: 1fr; }
-      .branding-page .launch-cta-band .hero-cta { justify-self: start; }
-    }
-    @media (max-width: 768px) {
-      .branding-page .launch-panel { width: 100%; }
-      .branding-page .workflow-row { grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xl) 0; }
-      .branding-page .workflow-output { grid-column: 2; }
-      .branding-page .portfolio-slots { grid-template-columns: 1fr; }
-      .branding-page .section-header { align-items: flex-start; flex-direction: column; gap: var(--space-sm); }
-      .branding-page .footer { gap: var(--space-sm); flex-direction: column; }
-    }
-    @media (max-width: 540px) {
-      .branding-page .product-grid { grid-template-columns: 1fr; }
-      .branding-page .hero-actions { align-items: flex-start; flex-direction: column; }
-      .branding-page .launch-panel { padding: var(--space-md); }
-      .branding-page .launch-panel a { grid-template-columns: 2rem 1fr auto; }
+    @media (max-width: 520px) {
+      .product-grid { grid-template-columns: 1fr; row-gap: 2rem; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -506,7 +442,7 @@
   <link rel="stylesheet" href="site-header.css?v=3">
   <script defer src="site-header.js?v=2"></script>
 </head>
-<body class="branding-page">
+<body>
   <!-- Top Bar -->
   <div class="cb-top-bar">
     <div class="cb-bar-inner">
@@ -546,143 +482,215 @@
       </button>
     </div>
   </header>
-<main>
-  <section class="hero launch-hero">
-    <div class="container hero-content">
-      <div class="hero-top-row">
-        <div class="hero-text-side">
-          <span class="mono hero-eyebrow">Branding &amp; Graphic Design</span>
-          <h1 class="launch-title">FROM YOUR FIRST IDEA<br>TO <em>OPENING DAY.</em></h1>
-          <p class="hero-desc">Launching a business, opening a new spot, or ready for a rebrand? One Brooklyn studio takes you from logo and menus to custom print, signage, nationwide U.S. shipping, and NYC-only installation — no juggling three vendors.</p>
-          <div class="hero-actions">
-            <a class="hero-cta" href="contact.html?service=launch">Plan My Business Launch →</a>
-            <a class="hero-alt-link" href="contact.html?service=branding">I need branding or design only</a>
+
+  <main>
+    <!-- Calm Editorial Hero: Pure White Type + One Yellow Button + Full-Scale Concept Photo -->
+    <section class="launch-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="hero-eyebrow">Branding &amp; Graphic Design</span>
+            <h1 class="launch-title">From your first idea to opening day.</h1>
+            <p class="hero-desc">One Brooklyn studio taking you from logo and menus to custom print, storefront signage, nationwide U.S. shipping, and NYC-only installation.</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="contact.html?service=launch">Plan My Launch →</a>
+              <a class="hero-alt-link" href="contact.html?service=branding">Design only? Start here <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="hero-footnote">Nationwide U.S. shipping · NYC-only install · 2-hr quotes</p>
           </div>
-          <div class="hero-specs">
-            <div class="spec-item"><div class="mono">Delivery</div><div class="value">Nationwide (U.S.)</div></div>
-            <div class="spec-item"><div class="mono">Installation</div><div class="value">NYC only</div></div>
+
+          <figure class="hero-figure">
+            <img src="images/branding/storefront-launch-concept.webp" alt="AI-generated concept storefront showing coordinated navy and yellow brand identity, window graphics and sidewalk sign" width="960" height="720" fetchpriority="high" />
+            <figcaption>AI-generated concept mockup — coordinated identity, print &amp; storefront signage.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Studio Intro -->
+    <section class="band" id="company">
+      <div class="container">
+        <div class="intro-grid">
+          <div>
+            <span class="eyebrow">Brooklyn, New York</span>
+            <h2 class="intro-lead">One creative partner.<br>Zero vendor runaround.</h2>
+          </div>
+          <div class="intro-copy">
+            <p><strong>End to end, under one roof.</strong> Founded in 2019 by Daniel Wu out of a Canal Street print shop and rebuilt as an online-first Brooklyn studio in 2024, we handle branding, print-ready design, fabrication, nationwide U.S. shipping, and NYC-only installation. No splitting files across separate designers, print vendors, and installers.</p>
+            <p><strong>Single pieces to bulk production.</strong> Order one custom decal, a short test batch, or coordinated prints, merch, and signage across multiple locations — scaled to the exact quantity you need.</p>
+            <p><strong>Direct studio pricing.</strong> Skipping retail storefront rent and sourcing large-format stock directly through <strong>bufanflex.com</strong> removes broker markups. Quotes arrive within 2 hours (9am–5pm ET), U.S. shipping is free over $400, and we match verifiable written print quotes dollar for dollar.</p>
           </div>
         </div>
-        <div class="launch-panel">
-          <p class="mono launch-panel-title">Five steps from idea to storefront</p>
-          <ol aria-label="Five stages of a complete business launch">
-        <li><a href="#branding"><span class="mono step-index">01</span><span><span class="step-name">Branding</span><span class="step-caption">Stand out from block one.</span></span><span aria-hidden="true">→</span></a></li>
-        <li><a href="#design"><span class="mono step-index">02</span><span><span class="step-name">Graphic design</span><span class="step-caption">Make your identity work everywhere.</span></span><span aria-hidden="true">→</span></a></li>
-        <li><a href="#printing"><span class="mono step-index">03</span><span><span class="step-name">Printing &amp; production</span><span class="step-caption">Turn approved files into real products.</span></span><span aria-hidden="true">→</span></a></li>
-        <li><a href="#delivery"><span class="mono step-index">04</span><span><span class="step-name">Delivery</span><span class="step-caption">Packed right and shipped nationwide.</span></span><span aria-hidden="true">→</span></a></li>
-        <li><a href="#installation"><span class="mono step-index">05</span><span><span class="step-name">NYC installation</span><span class="step-caption">Installed cleanly at your NYC space.</span></span><span aria-hidden="true">→</span></a></li>
-          </ol>
+      </div>
+    </section>
+
+    <!-- Borderless Concept Showcase -->
+    <section class="band band-paper" id="creative-portfolio">
+      <div class="container">
+        <div class="gallery-head">
+          <div>
+            <span class="eyebrow">Visual Direction</span>
+            <h2 class="section-title">What a cohesive brand looks like.</h2>
+          </div>
+          <p class="gallery-note">AI-generated, fictional concept mockups illustrating directions we can design and produce for you — not past client installations.</p>
+        </div>
+
+        <div class="portfolio-slots">
+          <figure class="portfolio-slot">
+            <div class="slot-image"><img src="images/branding/brand-identity-concept.webp" alt="Fictional brand identity concept showing coordinated business cards, stationery, a logo, typography and color swatches" width="960" height="720" loading="lazy" decoding="async" /></div>
+            <figcaption><strong>Brand Identity</strong><span>Logos, color palettes, typography &amp; starter guidelines.</span></figcaption>
+          </figure>
+          <figure class="portfolio-slot">
+            <div class="slot-image"><img src="images/branding/graphic-design-concept.webp" alt="Fictional restaurant graphic design concept with coordinated printed menus, takeaway packaging and promotional cards" width="960" height="720" loading="lazy" decoding="async" /></div>
+            <figcaption><strong>Menus &amp; Packaging</strong><span>Print-ready menus, takeaway bags, cards &amp; promos.</span></figcaption>
+          </figure>
+          <figure class="portfolio-slot">
+            <div class="slot-image"><img src="images/branding/storefront-launch-concept.webp" alt="Fictional storefront launch concept with coordinated blue and yellow exterior signage, window graphics and sidewalk sign" width="960" height="720" loading="lazy" decoding="async" /></div>
+            <figcaption><strong>Storefront Launch</strong><span>One consistent look across glass, signs &amp; sidewalk.</span></figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="company">
-    <div class="container">
-      <div class="section-header"><h2>Meet Cheaper Brothers</h2><span class="mono label">Brooklyn, New York</span></div>
-      <div class="intro-grid">
-        <div class="intro-lead">ONE CREATIVE PARTNER.<br>ZERO VENDOR RUNAROUND.</div>
-        <div class="intro-copy">
-          <p><strong>Truly end to end — one team from idea to install.</strong> Founded in 2019 by Daniel Wu out of a Canal Street print shop and rebuilt as an online-first Brooklyn studio in 2024, we handle branding, print-ready design, fabrication, nationwide U.S. shipping, and NYC-only installation under one roof. No splitting files across separate designers, print vendors, and installers.</p>
-          <p><strong>Any volume — one piece or bulk production.</strong> Need a single decal, a short test batch, or high-volume prints, merch, and signage rolled out across multiple locations? We scale to the exact quantity you need.</p>
-          <p><strong>Built to cost less than a traditional shop.</strong> Skipping retail storefront rent and sourcing large-format stock directly through <strong>bufanflex.com</strong> eliminates broker markups. Written quotes arrive within 2 hours (9am–5pm ET), U.S. shipping is free over $400, and we match verifiable written print quotes dollar for dollar.</p>
+    <!-- Minimal Unnumbered Process -->
+    <section class="band" id="workflow">
+      <div class="container">
+        <div class="workflow-head">
+          <span class="eyebrow">How It Works</span>
+          <h2 class="section-title">Idea to opening day.</h2>
+          <p class="workflow-sub">Book a single deliverable or the entire launch — you never pay for steps you don't need.</p>
+        </div>
+
+        <div class="workflow-list">
+          <article class="workflow-row" id="branding">
+            <h3>Branding</h3>
+            <p>We turn your vision, audience, and goals into an unmistakable visual direction built to hold up across every screen, print piece, and storefront.</p>
+            <ul class="workflow-items">
+              <li>Brand discovery &amp; visual direction</li>
+              <li>Logo &amp; identity system</li>
+              <li>Color palette, type &amp; starter guidelines</li>
+            </ul>
+          </article>
+          <article class="workflow-row" id="design">
+            <h3>Graphic design</h3>
+            <p>Real-world artwork built to turn heads and sell — whether you're opening doors, running a promo, or refreshing daily essentials.</p>
+            <ul class="workflow-items">
+              <li>Cards, menus, flyers &amp; promos</li>
+              <li>Storefront signage &amp; realistic mockups</li>
+              <li>Print-ready production files</li>
+            </ul>
+          </article>
+          <article class="workflow-row" id="printing">
+            <h3>Print &amp; production</h3>
+            <p>Once approved, we produce every piece on your quote. Use our artwork or send your own print-ready files.</p>
+            <ul class="workflow-items">
+              <li>Marketing print &amp; rigid display boards</li>
+              <li>Vinyl decals, banners &amp; window graphics</li>
+              <li>Signage, apparel &amp; branded merch</li>
+            </ul>
+          </article>
+          <article class="workflow-row" id="delivery">
+            <h3>Delivery</h3>
+            <p>Carefully packed and delivered on schedule — shipped nationwide across the U.S. with timelines confirmed upfront.</p>
+            <ul class="workflow-items">
+              <li>Nationwide U.S. shipping</li>
+              <li>Local NYC delivery when scoped</li>
+              <li>Clear lead times before production</li>
+            </ul>
+          </article>
+          <article class="workflow-row" id="installation">
+            <h3>NYC installation</h3>
+            <p>For eligible products inside New York City, our crew confirms site conditions and handles clean, bubble-free mounting.</p>
+            <ul class="workflow-items">
+              <li>Window graphics, wall decals &amp; signage</li>
+              <li>Scheduling &amp; surface prep</li>
+              <li>Exclusively in New York City</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="project-note">Scope, quantities, timelines, shipping, and installation are locked in clearly before anything goes to print.</p>
+      </div>
+    </section>
+
+    <!-- Open Borderless Capabilities Grid -->
+    <section class="band band-surface" id="products">
+      <div class="container">
+        <span class="eyebrow">Capabilities</span>
+        <h2 class="section-title">What we can create.</h2>
+        <p class="product-intro">Pick one standout piece or build a matching set that looks established from day one.</p>
+
+        <div class="product-grid">
+          <article class="product-group">
+            <h3>Brand identity</h3>
+            <p>The foundation behind every touchpoint your customers see.</p>
+            <ul><li>Logo &amp; variations</li><li>Color palette &amp; typography</li><li>Identity guidelines</li></ul>
+          </article>
+          <article class="product-group">
+            <h3>Business &amp; stationery</h3>
+            <p>Sharp everyday pieces that make every handoff feel intentional.</p>
+            <ul><li>Business cards</li><li>Letterhead &amp; stationery</li><li>Marketing collateral</li></ul>
+          </article>
+          <article class="product-group">
+            <h3>Restaurant &amp; retail</h3>
+            <p>Menus, decals, and displays designed to pull foot traffic in.</p>
+            <ul><li>Menus &amp; promo flyers</li><li>Window decals &amp; storefront graphics</li><li>Posters &amp; display boards</li></ul>
+          </article>
+          <article class="product-group">
+            <h3>Signage &amp; large format</h3>
+            <p>Physical pieces built to command attention day and night.</p>
+            <ul><li>Banners &amp; vinyl graphics</li><li>Light boxes, neon &amp; dimensional signs</li><li>PVC &amp; foam-core boards</li></ul>
+          </article>
+          <article class="product-group">
+            <h3>Branded merchandise</h3>
+            <p>Turn staff uniforms, events, and giveaways into clean brand reach.</p>
+            <ul><li>T-shirts &amp; apparel</li><li>Tote bags &amp; promos</li><li>Custom printed graphics</li></ul>
+          </article>
+          <article class="product-group">
+            <h3>Complete launch</h3>
+            <p>One coordinated build when you're opening doors or refreshing.</p>
+            <ul><li>Identity &amp; print design</li><li>Agreed printing &amp; fabrication</li><li>Delivery &amp; NYC installation</li></ul>
+          </article>
+        </div>
+
+        <div class="product-links">
+          <a href="portfolio.html">See real client installations →</a>
+          <a href="order.html">Browse 54 print products →</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section workflow" id="workflow">
-    <div class="container">
-      <div class="section-header"><h2>Our Five-Step Workflow</h2><span class="mono label">Concept to completion</span></div>
-      <div class="workflow-list">
-      <article class="workflow-row" id="branding">
-        <span class="workflow-num mono">01</span>
-        <div><h3>Branding</h3><p>We turn your vision, audience, and goals into a sharp visual direction built to stay unmistakable across every screen, print piece, and storefront.</p></div>
-        <div class="workflow-output"><span class="mono label">What's included</span><ul><li>Brand discovery and visual direction</li><li>Logo and identity design</li><li>Color palette, typography, and starter visual guidelines</li></ul></div>
-      </article>
-      <article class="workflow-row" id="design">
-        <span class="workflow-num mono">02</span>
-        <div><h3>Graphic design</h3><p>Real-world artwork built to catch eyes and sell — whether you're opening a storefront, promoting a drop, or leveling up daily operations.</p></div>
-        <div class="workflow-output"><span class="mono label">What's included</span><ul><li>Business cards, menus, flyers, posters, and promos</li><li>Storefront signage, window graphics, and realistic mockups</li><li>Print-ready production files sized to spec</li></ul></div>
-      </article>
-      <article class="workflow-row" id="printing">
-        <span class="workflow-num mono">03</span>
-        <div><h3>Printing &amp; production</h3><p>Once artwork is approved, we print and fabricate every piece on your quote. Use our designs or send your own print-ready files.</p></div>
-        <div class="workflow-output"><span class="mono label">What's included</span><ul><li>Printed marketing collateral and rigid display boards</li><li>Vinyl decals, banners, and storefront graphics</li><li>Custom signage, apparel, and branded merch</li></ul></div>
-      </article>
-      <article class="workflow-row" id="delivery">
-        <span class="workflow-num mono">04</span>
-        <div><h3>Delivery</h3><p>Carefully packed and delivered on schedule — shipped nationwide across the U.S. with timelines confirmed upfront in your quote.</p></div>
-        <div class="workflow-output"><span class="mono label">What's included</span><ul><li>Nationwide U.S. shipping and delivery</li><li>Local NYC delivery when scoped in your quote</li><li>Clear lead times by product, size, and destination</li></ul></div>
-      </article>
-      <article class="workflow-row" id="installation">
-        <span class="workflow-num mono">05</span>
-        <div><h3>NYC installation</h3><p>For eligible products inside New York City, our crew confirms site conditions and handles clean, bubble-free mounting and application.</p></div>
-        <div class="workflow-output"><span class="mono label">What's included</span><ul><li>Window graphics, wall decals, and eligible signage</li><li>Scheduling and surface prep before install day</li><li>Available exclusively in New York City</li></ul></div>
-      </article>
+    <!-- Calm Centered FAQ -->
+    <section class="band" id="faq">
+      <div class="container faq-wrap">
+        <span class="eyebrow">Questions</span>
+        <h2 class="section-title">Before we start.</h2>
+
+        <div class="faq-list">
+          <details><summary>Do I need a logo or artwork already?</summary><p>Nope. Start with just a rough idea and we'll build the direction with you — or send existing files and we'll prep them cleanly for print.</p></details>
+          <details><summary>Can I order design services without printing?</summary><p>Yes. Pick <strong>Branding &amp; Graphic Design</strong> in the quote form and share your deliverables. Scope, file formats, and pricing are locked in before we start.</p></details>
+          <details><summary>Can you handle everything for a new business launch?</summary><p>Yes — choose <strong>Full-Service Project</strong> and send your goals, location, target opening date, and product list. We'll coordinate design, print, signage, delivery, and NYC install in one plan.</p></details>
+          <details><summary>Where do you deliver and install?</summary><p>We ship nationwide across the United States. On-site installation is available in New York City only, for eligible products and confirmed sites. Outside NYC? We still design, print, and ship right to your door.</p></details>
+          <details><summary>How much does a project cost?</summary><p>Pricing depends on design scope, materials, size, quantity, shipping, and any installation work. Send a quick brief and we'll return a clear quote — typically within 2 hours (9am–5pm ET).</p></details>
+        </div>
       </div>
-      <p class="project-note">Never pay for steps you don't need. Book a single deliverable or the full five-step launch — final scope, quantities, timelines, shipping, and installation are locked in clearly before production begins.</p>
-    </div>
-  </section>
-  
-  <section class="section" id="products">
-    <div class="container">
-      <div class="section-header"><h2>What We Can Create</h2><span class="mono label">Design &amp; physical products</span></div>
-      <p class="project-note">Pick one standout piece or build a matching set that makes your business look established from day one.</p>
-      <div class="product-grid">
-        <article class="product-group"><h3>Brand identity</h3><p>The unmistakable foundation behind every touchpoint your customers see.</p><ul><li>Logo and logo variations</li><li>Color palette and typography</li><li>Visual identity guidelines</li></ul></article>
-        <article class="product-group"><h3>Business &amp; stationery</h3><p>Sharp everyday essentials that make every handoff feel intentional.</p><ul><li>Business cards</li><li>Letterhead and printed stationery</li><li>Marketing collateral and branded documents</li></ul></article>
-        <article class="product-group"><h3>Restaurant &amp; retail graphics</h3><p>Menus, decals, and displays designed to pull foot traffic through your door.</p><ul><li>Menus and promotional flyers</li><li>Storefront graphics and window decals</li><li>Posters, signage, and display boards</li></ul></article>
-        <article class="product-group"><h3>Signage &amp; large-format print</h3><p>Big, bold physical pieces built to command attention day and night.</p><ul><li>Banners and vinyl graphics</li><li>Light boxes, neon, and dimensional signs</li><li>PVC or foam-core display boards</li></ul></article>
-        <article class="product-group"><h3>Branded merchandise</h3><p>Turn staff uniforms, events, and giveaways into walking billboards.</p><ul><li>Custom T-shirts and apparel</li><li>Tote bags and promotional items</li><li>Custom printed graphics</li></ul></article>
-        <article class="product-group"><h3>Complete launch materials</h3><p>One coordinated build when you're opening doors, refreshing, or expanding.</p><ul><li>Brand identity and print design</li><li>Agreed printing and production</li><li>Delivery and eligible NYC installation</li></ul></article>
+    </section>
+
+    <!-- Closing Band -->
+    <section class="launch-cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Big ideas. Small budgets.<br>We got you.</h2>
+          <p>Tell us what you're launching — we'll map out the essentials and get your quote moving fast.</p>
+        </div>
+        <a class="btn-primary" href="contact.html?service=launch">Start Your Project →</a>
       </div>
-      <p class="project-note">Specs, finishes, and install requirements are quoted to fit your exact space and budget. <a href="portfolio.html" style="text-decoration: underline; color: var(--accent-blue);">Explore our real signage &amp; print portfolio →</a></p>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section class="section" style="background: var(--surface);" id="creative-portfolio">
-    <div class="container">
-      <div class="section-header"><h2>Creative Portfolio</h2><span class="mono label">AI-generated concept examples</span></div>
-      <p class="project-note">Picture what's possible. These AI-generated, fictional concept mockups showcase creative directions we can build for you — they are not past client work or completed installations.</p>
-      <div class="portfolio-slots">
-        <figure class="portfolio-slot">
-          <div class="slot-image"><img src="images/branding/brand-identity-concept.webp" alt="Fictional brand identity concept showing coordinated business cards, stationery, a logo, typography and color swatches" width="960" height="720" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Brand Identity Concept</strong><span>Logo systems, color palettes, and cohesive visual direction.</span></figcaption>
-        </figure>
-        <figure class="portfolio-slot">
-          <div class="slot-image"><img src="images/branding/graphic-design-concept.webp" alt="Fictional restaurant graphic design concept with coordinated printed menus, takeaway packaging and promotional cards" width="960" height="720" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Graphic Design Concept</strong><span>Menus, packaging, promo cards, and print-ready mockups.</span></figcaption>
-        </figure>
-        <figure class="portfolio-slot">
-          <div class="slot-image"><img src="images/branding/storefront-launch-concept.webp" alt="Fictional storefront launch concept with coordinated blue and yellow exterior signage, window graphics and sidewalk sign" width="960" height="720" loading="lazy" decoding="async"></div>
-          <figcaption><strong>Complete Launch Concept</strong><span>One consistent brand across print, signage, and sidewalk presence.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section questions" id="faq">
-    <div class="container">
-      <div class="section-header"><h2>Before We Get Started</h2></div>
-      <details><summary>Do I need a logo or artwork already?</summary><p>Nope. Start with just a rough idea and we'll build the direction with you — or send existing files and we'll prep them cleanly for print.</p></details>
-      <details><summary>Can I order design services without printing?</summary><p>Yes. Pick <strong>Branding &amp; Graphic Design</strong> in the quote form and share your deliverables. Scope, file formats, and pricing are locked in before we start.</p></details>
-      <details><summary>Can you handle everything for a new business launch?</summary><p>Yes — choose <strong>Full-Service Project</strong> and send your goals, location, target opening date, and product list. We'll coordinate design, print, signage, delivery, and NYC install in one plan.</p></details>
-      <details><summary>Where do you deliver and install?</summary><p>We ship nationwide across the United States. On-site installation is available in New York City only, for eligible products and confirmed sites. Outside NYC? We still design, print, and ship right to your door.</p></details>
-      <details><summary>How much does a project cost?</summary><p>Pricing depends on design scope, materials, size, quantity, shipping, and any installation work. Send a quick brief and we'll return a clear quote — typically within 2 hours (9am–5pm ET).</p></details>
-    </div>
-  </section>
-
-  <section class="section launch-cta-band">
-    <div class="container">
-      <div><h2>BIG IDEAS. SMALL BUDGETS.<br>WE GOT YOU.</h2><p>Tell us what you're launching — we'll map out the branding, design, and print essentials and get your quote moving fast.</p></div>
-      <a class="hero-cta" href="contact.html?service=launch">Start Your Project →</a>
-    </div>
-  </section>
-</main>
-<footer class="footer container">
-  <span>© 2026 Cheaper Brothers Inc.</span>
-  <span>Branding, Design, Print &amp; Signage · Brooklyn, NY</span>
-</footer>
+  <footer class="footer container">
+    <span>© 2026 Cheaper Brothers Inc.</span>
+    <span>Branding, Design, Print &amp; Signage · Brooklyn, NY</span>
+  </footer>
 </body>
 </html>
