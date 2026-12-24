@@ -141,42 +141,42 @@
     /* ===== HERO SECTION ===== */
     .hero {
       position: relative;
-      padding: clamp(24px, 3.2vw, 44px) 0 clamp(18px, 2.2vw, 28px);
+      padding: clamp(24px, 3.2vw, 48px) 0 clamp(18px, 2.2vw, 28px);
       background-color: #3b5284;
       color: #ffffff;
       overflow: hidden;
     }
-    .hero-content { max-width: 1440px; }
+    .hero-content { max-width: var(--max-w); }
     .hero-top-row {
       display: grid;
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.32fr);
-      gap: clamp(28px, 3.6vw, 56px);
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.3fr);
+      gap: clamp(28px, 3.8vw, 72px);
       align-items: stretch;
-      margin-bottom: clamp(18px, 2.4vw, 30px);
+      margin-bottom: clamp(18px, 2.4vw, 32px);
     }
     .hero-text-side {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(14px, 1.5vw, 20px);
+      gap: clamp(14px, 1.5vw, 24px);
       min-width: 0;
     }
 
     .hero-commercial-title {
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 3.85vw, 3.7rem);
+      font-size: clamp(2.35rem, 3.85vw, 5.1rem);
       line-height: 0.96;
       letter-spacing: 0.015em;
       color: #ffffff;
       text-wrap: balance;
     }
     .hero-desc {
-      font-size: clamp(0.92rem, 0.32vw + 0.82rem, 1.04rem);
+      font-size: clamp(0.92rem, 0.35vw + 0.72rem, 1.2rem);
       color: rgba(255, 255, 255, 0.9);
       line-height: 1.55;
-      max-width: 44ch;
+      max-width: 48ch;
     }
-    .hero-story-toggle { font-size: 0.86rem; color: rgba(255, 255, 255, 0.72); margin-top: 0.35rem; display: block; }
+    .hero-story-toggle { font-size: clamp(0.84rem, 0.2vw + 0.68rem, 1rem); color: rgba(255, 255, 255, 0.72); margin-top: 0.35rem; display: block; }
     .hero-actions-group {
       display: flex;
       flex-wrap: wrap;
@@ -185,12 +185,12 @@
       margin-top: 4px;
     }
     .hero-cta {
-      height: 50px;
-      padding: 0 clamp(1.25rem, 1.5vw, 1.85rem);
+      height: clamp(50px, 3vw, 56px);
+      padding: 0 clamp(1.25rem, 1.6vw, 2.2rem);
       background: #f4c754;
       color: #1d1d1f;
       font-weight: 700;
-      font-size: clamp(0.76rem, 0.18vw + 0.65rem, 0.84rem);
+      font-size: clamp(0.76rem, 0.18vw + 0.65rem, 0.9rem);
       line-height: 1;
       text-transform: uppercase;
       letter-spacing: 0.065em;
@@ -206,12 +206,12 @@
     .hero-cta:hover { background: #f5cf6d; transform: translateY(-1px); }
     .hero-cta:active { transform: scale(0.99); }
     .hero-cta-secondary {
-      height: 50px;
-      padding: 0 clamp(1.05rem, 1.25vw, 1.45rem);
+      height: clamp(50px, 3vw, 56px);
+      padding: 0 clamp(1.05rem, 1.4vw, 1.8rem);
       background: transparent;
       color: #ffffff;
       font-weight: 500;
-      font-size: clamp(0.79rem, 0.15vw + 0.68rem, 0.86rem);
+      font-size: clamp(0.79rem, 0.16vw + 0.68rem, 0.94rem);
       line-height: 1;
       letter-spacing: 0.015em;
       border: 1px solid rgba(255, 255, 255, 0.34);
@@ -227,7 +227,7 @@
       background: rgba(255, 255, 255, 0.08);
     }
     .hero-sublink {
-      font-size: 0.86rem;
+      font-size: clamp(0.84rem, 0.18vw + 0.7rem, 0.96rem);
       font-weight: 500;
       color: rgba(255, 255, 255, 0.78);
       display: inline-flex;
@@ -243,12 +243,12 @@
     .hero-facts {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px 14px;
-      margin-top: clamp(14px, 2vw, 24px);
+      gap: 10px 18px;
+      margin-top: clamp(14px, 2vw, 28px);
     }
     .hero-fact-title {
       font-family: var(--font-body);
-      font-size: clamp(0.82rem, 0.28vw + 0.62rem, 0.98rem);
+      font-size: clamp(0.82rem, 0.3vw + 0.6rem, 1.14rem);
       font-weight: 600;
       color: #ffffff;
       line-height: 1.25;
@@ -256,7 +256,7 @@
     }
     .hero-fact-sub {
       font-family: var(--font-body);
-      font-size: clamp(0.72rem, 0.14vw + 0.66rem, 0.82rem);
+      font-size: clamp(0.72rem, 0.18vw + 0.62rem, 0.92rem);
       font-weight: 400;
       color: rgba(255, 255, 255, 0.66);
       line-height: 1.35;
@@ -269,9 +269,9 @@
         display: grid;
         grid-template-columns: 1.24fr 0.96fr;
         grid-template-rows: minmax(0, 0.92fr) minmax(0, 1.08fr);
-        gap: clamp(10px, 1.1vw, 14px);
+        gap: clamp(10px, 1.1vw, 18px);
         height: 100%;
-        min-height: clamp(390px, 35vw, 500px);
+        min-height: clamp(390px, 34vw, 560px);
         min-width: 0;
       }
       .hero-image-side picture {
@@ -299,6 +299,40 @@
       .hero-image-side picture:nth-child(2) img { object-position: 78% 30%; }
       .hero-image-side picture:nth-child(3) img { object-position: 50% 2%; }
       .hero-image-side picture:hover img { transform: scale(1.035); }
+    }
+
+    /* Ultrawide 1800–2199px: refined 2-col Bento keeps landscape/square/portrait ratios intact */
+    @media (min-width: 1800px) and (max-width: 2199px) {
+      .hero-top-row {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.22fr);
+      }
+      .hero-image-side {
+        grid-template-columns: 1.12fr 0.94fr;
+        grid-template-rows: minmax(0, 0.86fr) minmax(0, 1.14fr);
+        min-height: 580px;
+      }
+    }
+
+    /* Super-ultrawide (>=2200px, e.g. 2560px): 2-line headline + ratio-matched 3-up gallery filling 94vw */
+    @media (min-width: 2200px) {
+      .hero-top-row {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
+      }
+      .hero-commercial-title {
+        font-size: clamp(3.6rem, 3.4vw, 4.9rem);
+        text-wrap: wrap;
+      }
+      .hero-image-side {
+        grid-template-columns: 1.58fr 0.76fr 1.02fr;
+        grid-template-rows: minmax(0, 1fr);
+        min-height: 460px;
+      }
+      .hero-image-side picture:nth-child(1) { grid-column: 1; grid-row: 1; }
+      .hero-image-side picture:nth-child(2) { grid-column: 2; grid-row: 1; }
+      .hero-image-side picture:nth-child(3) { grid-column: 3; grid-row: 1; }
+      .hero-image-side picture:nth-child(1) img { object-position: 50% 50%; }
+      .hero-image-side picture:nth-child(2) img { object-position: 65% 35%; }
+      .hero-image-side picture:nth-child(3) img { object-position: 50% 16%; }
     }
 
     /* Narrow Laptop / Tablet Portrait (769px–960px): stack cleanly with full-width bento */
@@ -851,7 +885,7 @@
 
     gtag('config', 'AW-18410327595');
   </script>
-  <link rel="stylesheet" href="site-header.css?v=2">
+  <link rel="stylesheet" href="site-header.css?v=3">
   <script defer src="site-header.js?v=2"></script>
 </head>
 <body>
@@ -942,11 +976,13 @@
           </picture>
         </div>
       </div>
-      <div class="marquee-container">
-        <div class="marquee-track">
-          <h2 class="hero-headline">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
-          <h2 class="hero-headline">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
-        </div>
+    </div>
+    <div class="marquee-container">
+      <div class="marquee-track">
+        <h2 class="hero-headline">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
+        <h2 class="hero-headline" aria-hidden="true">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
+        <h2 class="hero-headline" aria-hidden="true">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
+        <h2 class="hero-headline" aria-hidden="true">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
       </div>
     </div>
   </section>
