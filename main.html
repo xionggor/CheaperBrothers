@@ -138,333 +138,128 @@
 
     .badge.primary { border-color: var(--accent-red); color: var(--accent-red); background: rgba(230, 0, 0, 0.05); }
 
-    /* ===== HERO SECTION ===== */
+    /* ===== HERO SECTION — an editorial, photo-led introduction ===== */
     .hero {
-      position: relative;
-      padding: clamp(24px, 3.2vw, 48px) 0 clamp(18px, 2.2vw, 28px);
-      background-color: #3b5284;
-      color: #ffffff;
+      background: #3b5284;
+      color: #fff;
       overflow: hidden;
     }
-    .hero-content { max-width: var(--max-w); }
-    .hero-top-row {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.3fr);
-      gap: clamp(28px, 3.8vw, 72px);
-      align-items: stretch;
-      margin-bottom: clamp(18px, 2.4vw, 32px);
+    .hero-intro {
+      padding-top: clamp(28px, 3.15vw, 54px);
+      padding-bottom: clamp(22px, 2.35vw, 38px);
     }
-    .hero-text-side {
+    .hero .hero-slogan {
       display: flex;
-      flex-direction: column;
+      flex-flow: row wrap;
+      align-items: baseline;
       justify-content: center;
-      gap: clamp(14px, 1.5vw, 24px);
-      min-width: 0;
+      column-gap: .24em;
+      row-gap: 0;
+      margin: 0;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 6.7vw, 10.8rem);
+      font-weight: 400;
+      line-height: .94;
+      letter-spacing: .005em;
+      text-align: center;
+      text-transform: uppercase;
     }
-
-    .hero-commercial-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.35rem, 3.85vw, 5.1rem);
-      line-height: 0.96;
-      letter-spacing: 0.015em;
-      color: #ffffff;
-      text-wrap: balance;
+    .hero-slogan-main, .hero-slogan-accent { white-space: nowrap; }
+    .hero-slogan-accent { color: #f4c754; }
+    .hero-support {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px clamp(16px, 2.2vw, 36px);
+      margin-top: clamp(15px, 1.5vw, 24px);
     }
     .hero-desc {
-      font-size: clamp(0.92rem, 0.35vw + 0.72rem, 1.2rem);
-      color: rgba(255, 255, 255, 0.9);
+      font-family: var(--font-body);
+      color: rgba(255,255,255,.92);
+      font-size: clamp(0.95rem, 1.1vw, 1.13rem);
       line-height: 1.55;
-      max-width: 48ch;
-    }
-    .hero-story-toggle { font-size: clamp(0.84rem, 0.2vw + 0.68rem, 1rem); color: rgba(255, 255, 255, 0.72); margin-top: 0.35rem; display: block; }
-    .hero-actions-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 12px;
-      margin-top: 4px;
+      text-align: center;
     }
     .hero-cta {
-      height: clamp(50px, 3vw, 56px);
-      padding: 0 clamp(1.25rem, 1.6vw, 2.2rem);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 22px;
+      border: 0;
+      border-radius: 0;
       background: #f4c754;
       color: #1d1d1f;
-      font-weight: 700;
-      font-size: clamp(0.76rem, 0.18vw + 0.65rem, 0.9rem);
-      line-height: 1;
-      text-transform: uppercase;
-      letter-spacing: 0.065em;
-      border: 1px solid transparent;
-      border-radius: 5px;
-      transition: background 0.2s, transform 0.15s;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-    }
-    .hero-cta:hover { background: #f5cf6d; transform: translateY(-1px); }
-    .hero-cta:active { transform: scale(0.99); }
-    .hero-cta-secondary {
-      height: clamp(50px, 3vw, 56px);
-      padding: 0 clamp(1.05rem, 1.4vw, 1.8rem);
-      background: transparent;
-      color: #ffffff;
-      font-weight: 500;
-      font-size: clamp(0.79rem, 0.16vw + 0.68rem, 0.94rem);
-      line-height: 1;
-      letter-spacing: 0.015em;
-      border: 1px solid rgba(255, 255, 255, 0.34);
-      border-radius: 5px;
-      transition: border-color 0.2s, background 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-    }
-    .hero-cta-secondary:hover {
-      border-color: rgba(255, 255, 255, 0.68);
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .hero-sublink {
-      font-size: clamp(0.84rem, 0.18vw + 0.7rem, 0.96rem);
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.78);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      width: fit-content;
-      margin-top: -6px;
-      transition: color 0.2s, gap 0.2s;
-    }
-    .hero-sublink:hover { color: #ffffff; gap: 9px; }
-
-    /* Calm Typography-Only Studio Facts (inspired by George & Willy restraint) */
-    .hero-facts {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px 18px;
-      margin-top: clamp(14px, 2vw, 28px);
-    }
-    .hero-fact-title {
       font-family: var(--font-body);
-      font-size: clamp(0.82rem, 0.3vw + 0.6rem, 1.14rem);
       font-weight: 600;
-      color: #ffffff;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
+      font-size: .86rem;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background .2s;
     }
-    .hero-fact-sub {
-      font-family: var(--font-body);
-      font-size: clamp(0.72rem, 0.18vw + 0.62rem, 0.92rem);
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.66);
-      line-height: 1.35;
-      margin-top: 3px;
-    }
+    .hero-cta:hover { background: #f5cf6d; }
+    .hero-cta:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
-    /* Desktop & Tablet Bento Photo Mosaic (zero dead blue gap at any viewport width) */
-    @media (min-width: 769px) {
-      .hero-image-side {
-        display: grid;
-        grid-template-columns: 1.24fr 0.96fr;
-        grid-template-rows: minmax(0, 0.92fr) minmax(0, 1.08fr);
-        gap: clamp(10px, 1.1vw, 18px);
-        height: 100%;
-        min-height: clamp(390px, 34vw, 560px);
-        min-width: 0;
-      }
-      .hero-image-side picture {
-        position: relative;
+    /* Continuous project triptych; proportions follow the actual photos. */
+    .hero-image-side {
+      display: grid;
+      grid-template-columns: minmax(0,1.5fr) minmax(0,.75fr) minmax(0,1fr);
+      gap: 4px;
+      width: 100%;
+    }
+    .hero-image-side picture {
+      display: block;
+      position: relative;
+      min-width: 0;
+      height: clamp(280px, 30.7vw, 640px);
+      overflow: hidden;
+      border-radius: 0;
+    }
+    .hero-image-side img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+    }
+    .hero-image-side picture:nth-child(2) img { object-position: 65% 45%; }
+    .hero-image-side picture:nth-child(3) img { object-position: 50% 30%; }
+
+    @media (max-width: 900px) {
+      .hero .hero-slogan { font-size: clamp(3rem, 8.4vw, 5.25rem); }
+      .hero-intro { padding-top: 34px; padding-bottom: 26px; }
+      .hero-support { margin-top: 18px; }
+    }
+    @media (max-width: 600px) {
+      .hero .hero-slogan {
         display: block;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        border-radius: 6px;
-        background: rgba(16, 26, 48, 0.35);
-        box-shadow: 0 14px 32px rgba(10, 18, 36, 0.22);
+        font-size: clamp(3rem, 11.2vw, 4.65rem);
+        line-height: .96;
       }
-      .hero-image-side picture:nth-child(1) { grid-column: 1; grid-row: 1; }
-      .hero-image-side picture:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
-      .hero-image-side picture:nth-child(3) { grid-column: 1; grid-row: 2; }
-      .hero-image-side img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      .hero-slogan-main, .hero-slogan-accent {
+        display: block;
+        white-space: normal;
       }
-      .hero-image-side picture:nth-child(1) img { object-position: 50% 50%; }
-      .hero-image-side picture:nth-child(2) img { object-position: 78% 30%; }
-      .hero-image-side picture:nth-child(3) img { object-position: 50% 2%; }
-      .hero-image-side picture:hover img { transform: scale(1.035); }
-    }
-
-    /* Ultrawide 1800–2199px: refined 2-col Bento keeps landscape/square/portrait ratios intact */
-    @media (min-width: 1800px) and (max-width: 2199px) {
-      .hero-top-row {
-        grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.22fr);
-      }
+      .hero-support { flex-direction: column; gap: 14px; }
+      .hero-desc { max-width: 34ch; line-height: 1.55; }
+      .hero-cta { min-height: 46px; padding-inline: 27px; }
       .hero-image-side {
-        grid-template-columns: 1.12fr 0.94fr;
-        grid-template-rows: minmax(0, 0.86fr) minmax(0, 1.14fr);
-        min-height: 580px;
-      }
-    }
-
-    /* Super-ultrawide (>=2200px, e.g. 2560px): 2-line headline + ratio-matched 3-up gallery filling 94vw */
-    @media (min-width: 2200px) {
-      .hero-top-row {
-        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
-      }
-      .hero-commercial-title {
-        font-size: clamp(3.6rem, 3.4vw, 4.9rem);
-        text-wrap: wrap;
-      }
-      .hero-image-side {
-        grid-template-columns: 1.58fr 0.76fr 1.02fr;
-        grid-template-rows: minmax(0, 1fr);
-        min-height: 460px;
-      }
-      .hero-image-side picture:nth-child(1) { grid-column: 1; grid-row: 1; }
-      .hero-image-side picture:nth-child(2) { grid-column: 2; grid-row: 1; }
-      .hero-image-side picture:nth-child(3) { grid-column: 3; grid-row: 1; }
-      .hero-image-side picture:nth-child(1) img { object-position: 50% 50%; }
-      .hero-image-side picture:nth-child(2) img { object-position: 65% 35%; }
-      .hero-image-side picture:nth-child(3) img { object-position: 50% 16%; }
-    }
-
-    /* Narrow Laptop / Tablet Portrait (769px–960px): stack cleanly with full-width bento */
-    @media (min-width: 769px) and (max-width: 960px) {
-      .hero-top-row {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-      .hero-desc { max-width: 60ch; }
-      .hero-image-side {
-        height: clamp(320px, 46vw, 420px);
-        min-height: 0;
-      }
-    }
-
-    /* Mobile Hero: Single-Screen Editorial Composition With Swipeable Photos Above Fold */
-    @media (max-width: 768px) {
-      .hero { padding: 24px 0 20px; }
-      .hero-top-row {
         display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-bottom: 18px;
-      }
-      .hero-text-side { display: contents; }
-      .hero-commercial-title {
-        order: 1;
-        font-size: clamp(2.05rem, 8.8vw, 2.5rem);
-        line-height: 1.02;
-        letter-spacing: 0.015em;
-        text-wrap: balance;
-      }
-      .hero-desc {
-        order: 2;
-        font-size: 0.92rem;
-        line-height: 1.48;
-        color: rgba(255, 255, 255, 0.88);
-        margin-top: -6px;
-        max-width: none;
-      }
-      .hero-story-toggle { display: none; }
-      .hero-image-side {
-        order: 3;
-        display: flex;
-        gap: 12px;
+        gap: 4px;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
-        scroll-padding-inline: var(--gutter);
-        margin-inline: calc(var(--gutter) * -1);
-        padding-inline: var(--gutter);
         scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-        width: auto;
-        max-width: none;
       }
       .hero-image-side::-webkit-scrollbar { display: none; }
       .hero-image-side picture {
-        flex: 0 0 78vw;
-        max-width: 320px;
+        flex: 0 0 88%;
+        height: clamp(260px, 72vw, 365px);
         scroll-snap-align: start;
       }
-      .hero-image-side img {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        border-radius: 6px;
-        box-shadow: 0 10px 24px rgba(10, 18, 36, 0.28);
-      }
-      .hero-actions-group {
-        order: 4;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-        margin-top: 0;
-        width: 100%;
-      }
-      .hero-cta {
-        width: 100%;
-        min-height: 50px;
-        padding: 14px 20px;
-        border-radius: 6px;
-        font-size: 0.84rem;
-      }
-      .hero-cta-secondary {
-        width: 100%;
-        min-height: 46px;
-        padding: 12px 18px;
-        border-radius: 6px;
-        font-size: 0.84rem;
-      }
-      .hero-sublink {
-        order: 5;
-        min-height: 38px;
-        margin-top: -4px;
-        font-size: 0.82rem;
-      }
-      .hero-facts {
-        order: 6;
-        width: 100%;
-        gap: 10px 12px;
-        margin-top: 6px;
-      }
-      .hero-fact-title { font-size: 0.84rem; }
-      .hero-fact-sub { font-size: 0.72rem; }
-    }
-
-    /* ===== MARQUEE ===== */
-    .marquee-container {
-      width: 100%;
-      overflow: hidden;
-      margin-top: clamp(14px, 2vw, 24px);
-      padding-top: clamp(12px, 1.4vw, 18px);
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-      position: relative;
-    }
-    .marquee-track { display: flex; width: max-content; animation: scrollMarquee 35s linear infinite; }
-    .marquee-track:hover { animation-play-state: paused; }
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(2.1rem, 4.4vw, 4.6rem);
-      letter-spacing: 0.015em;
-      line-height: 0.9;
-      text-transform: uppercase;
-      color: #ffffff;
-      white-space: nowrap;
-      margin: 0;
-      padding-right: 1.2em;
-    }
-    @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    @media (max-width: 768px) {
-      .marquee-container { margin-top: 14px; padding-top: 14px; }
-      .hero-headline { font-size: clamp(2rem, 9.5vw, 2.7rem); padding-right: 0.9em; }
+      .hero-image-side picture:nth-child(2) { flex-basis: 70%; }
+      .hero-image-side picture:nth-child(3) { flex-basis: 82%; }
     }
 
     /* ===== Best Seller / Portfolio Grid Section ===== */
@@ -932,59 +727,31 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="hero-top-row">
-        <div class="hero-text-side">
-          <h1 class="hero-commercial-title">Branding, Print &amp; Signage That Turns Heads.</h1>
-          <div class="hero-desc">
-            From logo to storefront — designed, printed, and shipped nationwide from Brooklyn, with pro installation in NYC only.
-            <span class="hero-story-toggle">One creative partner. Direct studio pricing. Zero retail markup.</span>
-          </div>
-          <div class="hero-actions-group">
-            <a href="#contact" class="hero-cta">Get Your Free Quote →</a>
-            <a href="order.html" class="hero-cta-secondary">Browse 54 Products</a>
-          </div>
-          <a href="branding.html" class="hero-sublink">Explore Branding &amp; Graphic Design <span aria-hidden="true">→</span></a>
-
-          <div class="hero-facts">
-            <div>
-              <div class="hero-fact-title">2-Hour Quotes</div>
-              <div class="hero-fact-sub">Est. 2019 · Brooklyn</div>
-            </div>
-            <div>
-              <div class="hero-fact-title">Nationwide U.S.</div>
-              <div class="hero-fact-sub">NYC-only install</div>
-            </div>
-            <div>
-              <div class="hero-fact-title">Price Match</div>
-              <div class="hero-fact-sub">Direct studio rates</div>
-            </div>
-          </div>
-        </div>
-        <div class="hero-image-side">
-          <picture>
-            <source srcset="images/title/title1.webp" type="image/webp">
-            <img src="images/title/title1.jpg" alt="Featured Cheaper Brothers signage project 1" fetchpriority="high">
-          </picture>
-          <picture>
-            <source srcset="images/title/title2.webp" type="image/webp">
-            <img src="images/title/title2.jpg" alt="Featured Cheaper Brothers signage project 2" fetchpriority="high">
-          </picture>
-          <picture>
-            <source srcset="images/title/title3.webp" type="image/webp">
-            <img src="images/title/title3.jpg" alt="Featured Cheaper Brothers signage project 3" fetchpriority="high">
-          </picture>
-        </div>
+  <section class="hero" aria-labelledby="hero-slogan">
+    <div class="container hero-intro">
+      <h1 class="hero-slogan" id="hero-slogan">
+        <span class="hero-slogan-main">Big Ideas.</span>
+        <span class="hero-slogan-main">Small Budgets.</span>
+        <span class="hero-slogan-accent">We Got You.</span>
+      </h1>
+      <div class="hero-support">
+        <p class="hero-desc">Branding, design, print &amp; signage. Nationwide delivery &middot; NYC installation only.</p>
+        <a href="#contact" class="hero-cta">Get a Quote</a>
       </div>
     </div>
-    <div class="marquee-container">
-      <div class="marquee-track">
-        <h2 class="hero-headline">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
-        <h2 class="hero-headline" aria-hidden="true">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
-        <h2 class="hero-headline" aria-hidden="true">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
-        <h2 class="hero-headline" aria-hidden="true">BIG IDEAS. SMALL BUDGETS. <span style="color: #f4c754;">WE GOT YOU.</span></h2>
-      </div>
+    <div class="hero-image-side" aria-label="Selected signage and branding projects">
+      <picture>
+        <source srcset="images/title/title1.webp" type="image/webp">
+        <img src="images/title/title1.jpg" alt="Blue illustrated storefront window graphics" fetchpriority="high">
+      </picture>
+      <picture>
+        <source srcset="images/title/title2.webp" type="image/webp">
+        <img src="images/title/title2.jpg" alt="Lettered cafe storefront window" fetchpriority="high">
+      </picture>
+      <picture>
+        <source srcset="images/title/title3.webp" type="image/webp">
+        <img src="images/title/title3.jpg" alt="Dimensional lettering on a patisserie storefront" fetchpriority="high">
+      </picture>
     </div>
   </section>
 
