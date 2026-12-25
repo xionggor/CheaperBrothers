@@ -69,7 +69,8 @@
 .cb-header-nav {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.6vw, 28px);
+  gap: clamp(14px, 1.5vw, 26px);
+  margin-left: auto;
 }
 .cb-header-nav a {
   color: #515154;
@@ -94,6 +95,164 @@
   transition: background .2s ease, transform .15s ease;
 }
 .cb-header-nav .cb-nav-cta:hover { background: #e5b843; }
+
+/* ===== Language Switcher (EN / FR / JA) ===== */
+.cb-lang-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.cb-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  color: #1d1d1f;
+  font-family: 'Archivo', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.cb-lang-btn:hover {
+  border-color: #3b5284;
+  color: #3b5284;
+  background: #ffffff;
+}
+.cb-lang-btn[aria-expanded="true"] {
+  border-color: #3b5284;
+  color: #3b5284;
+  box-shadow: 0 0 0 3px rgba(59, 82, 132, 0.1);
+}
+.cb-lang-globe {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: .78;
+}
+.cb-lang-caret {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  opacity: .65;
+  transition: transform .18s ease;
+}
+.cb-lang-btn[aria-expanded="true"] .cb-lang-caret {
+  transform: rotate(180deg);
+}
+.cb-lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 158px;
+  background: #ffffff;
+  border: 1px solid #e5e5ea;
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(29, 29, 31, 0.14);
+  padding: 5px;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity .16s ease, transform .18s cubic-bezier(.22, 1, .36, 1), visibility .16s;
+}
+.cb-lang-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.cb-lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 11px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #1d1d1f;
+  font-family: 'Archivo', 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background .14s ease, color .14s ease;
+}
+.cb-lang-option:hover {
+  background: #f5f5f7;
+}
+.cb-lang-option[aria-checked="true"] {
+  background: #f2f4f8;
+  color: #3b5284;
+  font-weight: 700;
+}
+.cb-lang-option-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cb-lang-code {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #86868b;
+  min-width: 18px;
+}
+.cb-lang-option[aria-checked="true"] .cb-lang-code {
+  color: #3b5284;
+}
+.cb-lang-check {
+  font-size: 12px;
+  color: #3b5284;
+  opacity: 0;
+}
+.cb-lang-option[aria-checked="true"] .cb-lang-check {
+  opacity: 1;
+}
+
+/* Harmonize Japanese editorial typography cleanly */
+html[lang="ja"] {
+  --font-display: 'Noto Serif JP', 'Hiragino Mincho ProN', Georgia, serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-mono: 'Noto Sans JP', 'Archivo', sans-serif;
+}
+html[lang="ja"] .cb-top-bar,
+html[lang="ja"] .cb-site-header,
+html[lang="ja"] body,
+html[lang="ja"] button,
+html[lang="ja"] input,
+html[lang="ja"] select,
+html[lang="ja"] textarea {
+  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Archivo', sans-serif;
+}
+html[lang="ja"] .cb-header-logo,
+html[lang="ja"] .header-logo {
+  font-family: 'Bebas Neue', sans-serif;
+}
+html[lang="ja"] .cb-header-nav .cb-nav-cta {
+  text-transform: none;
+  letter-spacing: .04em;
+}
+html[lang="fr"] .cb-header-nav a {
+  font-size: .88em;
+}
+
 .cb-drawer-contact { display: none; }
 .cb-nav-scrim {
   position: fixed;
@@ -142,13 +301,16 @@ body.cb-nav-open { overflow: hidden; }
 .cb-hamburger.is-open span:nth-child(1) { transform: translateY(6.75px) rotate(45deg); }
 .cb-hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .cb-hamburger.is-open span:nth-child(3) { transform: translateY(-6.75px) rotate(-45deg); }
-.cb-site-header a:focus-visible, .cb-hamburger:focus-visible {
+.cb-site-header a:focus-visible, .cb-hamburger:focus-visible, .cb-lang-btn:focus-visible, .cb-lang-option:focus-visible {
   outline: 2px solid #0071e3; outline-offset: 3px; border-radius: 3px;
 }
 .cb-top-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 @media (max-width: 1220px) {
+  .cb-header-inner { gap: 10px; }
+  .cb-lang-switcher { margin-left: auto; }
   .cb-header-nav {
+    margin-left: 0;
     position: absolute;
     top: 100%;
     left: 0;
@@ -271,17 +433,19 @@ body.cb-nav-open { overflow: hidden; }
     text-overflow: ellipsis;
   }
   .cb-bar-right { display: none; }
-  .cb-header-logo { font-size: 21px; }
-  .cb-header-logo small { font-size: 10px; margin-left: 4px; }
+  .cb-header-logo { font-size: 20px; }
+  .cb-header-logo small { font-size: 9.5px; margin-left: 4px; }
+  .cb-lang-btn { height: 34px; padding: 0 8px; font-size: 11px; gap: 4px; }
 }
 
 @media (max-width: 380px) {
   .cb-bar-inner, .cb-header-inner { padding-inline: 16px; }
   .cb-header-nav { padding-inline: 16px; }
-  .cb-header-logo { font-size: 19.5px; }
-  .cb-header-logo small { font-size: 9.5px; }
+  .cb-header-logo { font-size: 18.5px; }
+  .cb-header-logo small { display: none; }
+  .cb-lang-btn { padding: 0 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cb-header-nav, .cb-hamburger span, .cb-nav-scrim { transition: none !important; }
+  .cb-header-nav, .cb-hamburger span, .cb-nav-scrim, .cb-lang-menu, .cb-lang-caret { transition: none !important; }
 }
