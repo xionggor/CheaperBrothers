@@ -1,16 +1,19 @@
-/* Cheaper Brothers — Full-site Client-Side Internationalization (EN / FR / JA)
+/* Cheaper Brothers — Full-site Client-Side Internationalization (EN / FR / JA / ZH)
    - Preserves original English copy losslessly via WeakMap so switching back to EN is exact.
-   - Injects a minimalist globe switcher (EN / FR / JA) into the shared header bar.
+   - Injects a minimalist globe switcher (EN / FR / JA / ZH) into the shared header bar.
    - Keeps <select> option values in English so submitted quote requests stay readable.
-   - Dynamically loads Noto Sans JP / Noto Serif JP only when Japanese is selected. */
+   - Dynamically loads distinct premium CJK fonts on demand:
+     * JA: Shippori Mincho + Zen Kaku Gothic New
+     * ZH: Noto Serif SC + Noto Sans SC */
 (() => {
   'use strict';
 
   const STORAGE_KEY = 'cb_lang';
   const SUPPORTED = [
-    { code: 'en', label: 'EN', native: 'English' },
-    { code: 'fr', label: 'FR', native: 'Français' },
-    { code: 'ja', label: 'JA', native: '日本語' }
+    { code: 'en', htmlLang: 'en', label: 'EN', native: 'English' },
+    { code: 'fr', htmlLang: 'fr', label: 'FR', native: 'Français' },
+    { code: 'ja', htmlLang: 'ja', label: 'JA', native: '日本語' },
+    { code: 'zh', htmlLang: 'zh-CN', label: '中文', native: '简体中文' }
   ];
   const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'CODE', 'PRE', 'SVG', 'PATH', 'CANVAS', 'TEXTAREA']);
   const ATTRS = ['placeholder', 'aria-label', 'title'];
@@ -22,17 +25,24 @@
   let applying = false;
   let pendingTimer = null;
   let jaFontsLoaded = false;
+  let zhFontsLoaded = false;
+
+  function normalizeLangCode(code) {
+    const c = String(code || '').toLowerCase();
+    if (c === 'zh-cn' || c === 'zh-hans' || c === 'cn' || c === 'zh') return 'zh';
+    if (SUPPORTED.some(l => l.code === c)) return c;
+    return null;
+  }
 
   function detectInitialLang() {
     try {
-      const p = new URLSearchParams(window.location.search).get('lang');
-      if (p && SUPPORTED.some(l => l.code === p.toLowerCase())) {
-        const clean = p.toLowerCase();
-        localStorage.setItem(STORAGE_KEY, clean);
-        return clean;
+      const p = normalizeLangCode(new URLSearchParams(window.location.search).get('lang'));
+      if (p) {
+        localStorage.setItem(STORAGE_KEY, p);
+        return p;
       }
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved && SUPPORTED.some(l => l.code === saved)) return saved;
+      const saved = normalizeLangCode(localStorage.getItem(STORAGE_KEY));
+      if (saved) return saved;
     } catch {}
     return 'en';
   }
@@ -46,7 +56,16 @@
     jaFontsLoaded = true;
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap';
+    link.href = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap';
+    document.head.appendChild(link);
+  }
+
+  function ensureZhFonts() {
+    if (zhFontsLoaded) return;
+    zhFontsLoaded = true;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap';
     document.head.appendChild(link);
   }
 
@@ -63,93 +82,115 @@
     if ((m = rawTrimmed.match(/^From (\$\d[\d,]*(?:\.\d{2})?) USD$/))) {
       if (lang === 'fr') return `À partir de ${m[1]} US`;
       if (lang === 'ja') return `${m[1]} USD〜`;
+      if (lang === 'zh') return `${m[1]} USD 起`;
     }
     if ((m = rawTrimmed.match(/^From (\$\d[\d,]*(?:\.\d{2})?)$/))) {
       if (lang === 'fr') return `À partir de ${m[1]}`;
       if (lang === 'ja') return `${m[1]}〜`;
+      if (lang === 'zh') return `${m[1]} 起`;
     }
     if ((m = rawTrimmed.match(/^VIEW ALL (\d+) WORKS →$/i))) {
       if (lang === 'fr') return `VOIR LES ${m[1]} RÉALISATIONS →`;
       if (lang === 'ja') return `全 ${m[1]} 件の実例を見る →`;
+      if (lang === 'zh') return `查看全部 ${m[1]} 个案例 →`;
     }
     if ((m = rawTrimmed.match(/^(\d+)\s+items?$/i))) {
       if (lang === 'fr') return `${m[1]} article${Number(m[1]) === 1 ? '' : 's'}`;
       if (lang === 'ja') return `${m[1]} 件`;
+      if (lang === 'zh') return `共 ${m[1]} 款`;
     }
     if ((m = rawTrimmed.match(/^(\d+)\s+matches?\s+for\s+"(.+)"$/))) {
       if (lang === 'fr') return `${m[1]} résultat${Number(m[1]) === 1 ? '' : 's'} pour « ${m[2]} »`;
       if (lang === 'ja') return `「${m[2]}」の検索結果：${m[1]} 件`;
+      if (lang === 'zh') return `“${m[2]}” 共找到 ${m[1]} 款结果`;
     }
     if ((m = rawTrimmed.match(/^No matches for "(.+)"$/))) {
       if (lang === 'fr') return `Aucun résultat pour « ${m[1]} »`;
       if (lang === 'ja') return `「${m[1]}」に一致する商品はありません`;
+      if (lang === 'zh') return `未找到与 “${m[1]}” 匹配的产品`;
     }
     if ((m = rawTrimmed.match(/^No products matched "(.+)"\.$/))) {
       if (lang === 'fr') return `Aucun produit trouvé pour « ${m[1]} ».`;
       if (lang === 'ja') return `「${m[1]}」に一致する商品が見つかりません。`;
+      if (lang === 'zh') return `没有找到与 “${m[1]}” 相关的产品。`;
     }
     if ((m = rawTrimmed.match(/^View all (\d+) in grid ↓$/))) {
       if (lang === 'fr') return `Voir les ${m[1]} dans la grille ↓`;
       if (lang === 'ja') return `全 ${m[1]} 件を一覧で見る ↓`;
+      if (lang === 'zh') return `在列表中查看全部 ${m[1]} 款 ↓`;
     }
     if ((m = rawTrimmed.match(/^View All (\d+) Items$/))) {
       if (lang === 'fr') return `Voir les ${m[1]} articles`;
       if (lang === 'ja') return `全 ${m[1]} 件を表示`;
+      if (lang === 'zh') return `查看全部 ${m[1]} 款产品`;
     }
     if ((m = rawTrimmed.match(/^Request Custom Quote for "(.+)" →$/))) {
       if (lang === 'fr') return `Demander un devis pour « ${m[1]} » →`;
       if (lang === 'ja') return `「${m[1]}」のカスタム見積を依頼 →`;
+      if (lang === 'zh') return `为 “${m[1]}” 提交定制询价 →`;
     }
     if ((m = rawTrimmed.match(/^Qty\s*×\s*(\d+)$/))) {
       if (lang === 'fr') return `Qté × ${m[1]}`;
       if (lang === 'ja') return `数量 × ${m[1]}`;
+      if (lang === 'zh') return `数量 × ${m[1]}`;
     }
     if ((m = rawTrimmed.match(/^EST\. TOTAL \((\d+) ITEMS?\)$/))) {
       if (lang === 'fr') return `TOTAL EST. (${m[1]} ARTICLE${Number(m[1]) === 1 ? '' : 'S'})`;
       if (lang === 'ja') return `概算合計（${m[1]} 点）`;
+      if (lang === 'zh') return `预估合计（${m[1]} 项）`;
     }
     if ((m = rawTrimmed.match(/^EST\. TOTAL \((\d+) PRICED \+ (\d+) QUOTE\)$/))) {
       if (lang === 'fr') return `TOTAL EST. (${m[1]} ESTIMÉ + ${m[2]} DEVIS)`;
       if (lang === 'ja') return `概算合計（見積済 ${m[1]} + 要見積 ${m[2]}）`;
+      if (lang === 'zh') return `预估合计（已估价 ${m[1]} + 待报价 ${m[2]}）`;
     }
     if ((m = rawTrimmed.match(/^(\d+)\s+items?\s*·\s*Custom Quote$/))) {
       if (lang === 'fr') return `${m[1]} article${Number(m[1]) === 1 ? '' : 's'} · Devis sur mesure`;
       if (lang === 'ja') return `${m[1]} 件 · 個別見積`;
+      if (lang === 'zh') return `${m[1]} 项 · 定制报价`;
     }
     if ((m = rawTrimmed.match(/^Width \(in · ([^)]+)\)$/))) {
       if (lang === 'fr') return `Largeur (po · ${m[1].replace('sheet', 'feuille')})`;
       if (lang === 'ja') return `幅（インチ · ${m[1].replace('sheet', '原板')}）`;
+      if (lang === 'zh') return `宽度（英寸 · ${m[1].replace('sheet', '整板')}）`;
     }
     if ((m = rawTrimmed.match(/^Height \(in · ([^)]+)\)$/))) {
       if (lang === 'fr') return `Hauteur (po · ${m[1].replace('sheet', 'feuille')})`;
       if (lang === 'ja') return `高さ（インチ · ${m[1].replace('sheet', '原板')}）`;
+      if (lang === 'zh') return `高度（英寸 · ${m[1].replace('sheet', '整板')}）`;
     }
     if ((m = rawTrimmed.match(/^Selected Size: (.+)$/))) {
       if (lang === 'fr') return `Format sélectionné : ${m[1]}`;
       if (lang === 'ja') return `選択サイズ：${m[1]}`;
+      if (lang === 'zh') return `已选尺寸：${m[1]}`;
     }
     if ((m = rawTrimmed.match(/^(\d+) pc\(s\) — (.+)$/))) {
       if (lang === 'fr') return `${m[1]} ex. — ${m[2]}`;
       if (lang === 'ja') return `${m[1]} 点 — ${m[2]}`;
+      if (lang === 'zh') return `${m[1]} 件 — ${m[2]}`;
     }
     if ((m = rawTrimmed.match(/^Locked (.+) est\. — submit below to confirm today$/))) {
       if (lang === 'fr') return `Estimation ${m[1]} bloquée — envoyez ci-dessous aujourd'hui`;
       if (lang === 'ja') return `概算 ${m[1]} を確保 — 下のフォームから本日中に確定`;
+      if (lang === 'zh') return `已锁定 ${m[1]} 预估价 — 请在下方提交以确认本日报价`;
     }
     if ((m = rawTrimmed.match(/^Saved (.+) \((\d+) in Quote List\)$/))) {
       const pname = dict[m[1]] || m[1];
       if (lang === 'fr') return `${pname} ajouté (${m[2]} dans le devis)`;
       if (lang === 'ja') return `${pname} を保存しました（リスト内 ${m[2]} 件）`;
+      if (lang === 'zh') return `已保存 ${pname}（询价清单共 ${m[2]} 项）`;
     }
     if ((m = rawTrimmed.match(/^Added (.+) — finish below to request your quote$/))) {
       const pname = dict[m[1]] || m[1];
       if (lang === 'fr') return `${pname} ajouté — complétez ci-dessous`;
       if (lang === 'ja') return `${pname} を追加 — 下から見積をご依頼ください`;
+      if (lang === 'zh') return `已添加 ${pname} — 请在下方完善信息提交报价`;
     }
     if ((m = rawTrimmed.match(/^(.+?) — select specs$/))) {
       const pname = dict[m[1]] || m[1];
       if (lang === 'fr') return `${pname} — choisir les options`;
       if (lang === 'ja') return `${pname} — 仕様を選択`;
+      if (lang === 'zh') return `${pname} — 选择规格`;
     }
     if ((m = rawTrimmed.match(/^(\d+)\s*[—–-]\s*(.+)$/))) {
       if (Object.prototype.hasOwnProperty.call(dict, m[2])) {
@@ -158,7 +199,7 @@
     }
     if ((m = rawTrimmed.match(/^(.+?)\s*·\s*From (\$\d[\d,]*(?:\.\d{2})?) USD(?:\s*·\s*(.+))?$/))) {
       const c1 = dict[m[1]] || m[1];
-      const pStr = lang === 'fr' ? `À partir de ${m[2]} US` : `${m[2]} USD〜`;
+      const pStr = lang === 'fr' ? `À partir de ${m[2]} US` : (lang === 'zh' ? `${m[2]} USD 起` : `${m[2]} USD〜`);
       const c3 = m[3] ? (dict[m[3]] || m[3]) : '';
       return [c1, pStr, c3].filter(Boolean).join(' · ');
     }
@@ -179,12 +220,16 @@
         const sub = part.match(/^Incl\. (\$\d[\d.,]*) studio setup$/);
         if (sub) {
           changed = true;
-          return lang === 'fr' ? `Frais de studio ${sub[1]} inclus` : `制作セットアップ費 ${sub[1]} 込`;
+          if (lang === 'fr') return `Frais de studio ${sub[1]} inclus`;
+          if (lang === 'zh') return `含 ${sub[1]} 制版与处理费`;
+          return `制作セットアップ費 ${sub[1]} 込`;
         }
         const sq = part.match(/^([\d.]+) sq ft( min)?$/);
         if (sq) {
           changed = true;
-          return lang === 'fr' ? `${sq[1]} pi²${sq[2] ? ' min.' : ''}` : `${sq[1]} sq ft${sq[2] ? '（最小）' : ''}`;
+          if (lang === 'fr') return `${sq[1]} pi²${sq[2] ? ' min.' : ''}`;
+          if (lang === 'zh') return `${sq[1]} 平方英尺${sq[2] ? '（最低计费）' : ''}`;
+          return `${sq[1]} sq ft${sq[2] ? '（最小）' : ''}`;
         }
         return part;
       });
@@ -193,18 +238,22 @@
     if ((m = rawTrimmed.match(/^Exceeds (.+?) — check Oversized or confirm exact multi-sheet count on quote\. Base shown per (.+?)\.$/))) {
       if (lang === 'fr') return `Dépasse le format ${m[1]} — voir Grands formats ou confirmer le nombre exact de feuilles au devis. Tarif de base par ${m[2]}.`;
       if (lang === 'ja') return `${m[1]} を超えています — 大判パネルをご確認いただくか、お見積時に必要枚数をご案内します（基準：${m[2]}）。`;
+      if (lang === 'zh') return `超出 ${m[1]} 规格 — 请查看超大尺寸板块，或提交询价由我们核算整板数量（当前按每张 ${m[2]} 基准估算）。`;
     }
     if ((m = rawTrimmed.match(/^1 × (.+?) \((\$\d[\d.,]*) \+ (\$\d[\d.,]*) setup\)$/))) {
       if (lang === 'fr') return `1 × ${m[1]} (${m[2]} + ${m[3]} mise en route)`;
       if (lang === 'ja') return `1 × ${m[1]}（${m[2]} + 設定費 ${m[3]}）`;
+      if (lang === 'zh') return `1 × ${m[1]}（${m[2]} + 处理费 ${m[3]}）`;
     }
     if ((m = rawTrimmed.match(/^(\d+) × (.+?) \((\$\d[\d.,]*)\/pack\) · Final qty, stock & shipping confirmed on quote\.$/))) {
       if (lang === 'fr') return `${m[1]} × ${m[2]} (${m[3]}/lot) · Quantité, papier et livraison confirmés au devis.`;
       if (lang === 'ja') return `${m[1]} × ${m[2]}（${m[3]}/セット）· 最終数量・用紙・送料はお見積時に確定します。`;
+      if (lang === 'zh') return `${m[1]} × ${m[2]}（${m[3]}/份）· 最终数量、纸张与运费将在报价时确认。`;
     }
     if ((m = rawTrimmed.match(/^Note:\s*(.+)$/))) {
       if (lang === 'fr') return `Note : ${m[1]}`;
       if (lang === 'ja') return `メモ：${m[1]}`;
+      if (lang === 'zh') return `备注：${m[1]}`;
     }
 
     // 3. Compound sentences (e.g., modalDesc = short + " " + fromNote)
@@ -222,6 +271,7 @@
             hit = true;
             if (lang === 'fr') return `À partir de ${st[1]} US${st[2]}`;
             if (lang === 'ja') return `${st[1]} USD〜${st[2]}`;
+            if (lang === 'zh') return `${st[1]} USD 起${st[2]}`;
           }
           return s;
         });
@@ -329,13 +379,15 @@
   }
 
   function setLang(lang, opts = {}) {
-    if (!SUPPORTED.some(l => l.code === lang)) lang = 'en';
-    currentLang = lang;
-    document.documentElement.lang = lang;
-    if (lang === 'ja') ensureJaFonts();
+    const clean = normalizeLangCode(lang) || 'en';
+    const info = SUPPORTED.find(l => l.code === clean) || SUPPORTED[0];
+    currentLang = clean;
+    document.documentElement.lang = info.htmlLang;
+    if (clean === 'ja') ensureJaFonts();
+    if (clean === 'zh') ensureZhFonts();
 
     if (opts.persist !== false) {
-      try { localStorage.setItem(STORAGE_KEY, lang); } catch {}
+      try { localStorage.setItem(STORAGE_KEY, clean); } catch {}
     }
 
     applying = true;

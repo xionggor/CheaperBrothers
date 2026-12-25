@@ -226,11 +226,18 @@
   opacity: 1;
 }
 
-/* Harmonize Japanese editorial typography cleanly */
+/* Distinct editorial CJK pairings:
+   - JA (日本語): Shippori Mincho (display) + Zen Kaku Gothic New (body/UI) — refined Tokyo print studio
+   - ZH (简体中文): Noto Serif SC (display) + Noto Sans SC (body/UI) — architectural art-book feel */
 html[lang="ja"] {
-  --font-display: 'Noto Serif JP', 'Hiragino Mincho ProN', Georgia, serif;
-  --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
-  --font-mono: 'Noto Sans JP', 'Archivo', sans-serif;
+  --font-display: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  --font-body: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-mono: 'Zen Kaku Gothic New', 'Archivo', sans-serif;
+}
+html[lang="zh-CN"] {
+  --font-display: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Noto Sans SC', 'Archivo', sans-serif;
 }
 html[lang="ja"] .cb-top-bar,
 html[lang="ja"] .cb-site-header,
@@ -239,18 +246,68 @@ html[lang="ja"] button,
 html[lang="ja"] input,
 html[lang="ja"] select,
 html[lang="ja"] textarea {
-  font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Archivo', sans-serif;
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Archivo', sans-serif;
+}
+html[lang="zh-CN"] .cb-top-bar,
+html[lang="zh-CN"] .cb-site-header,
+html[lang="zh-CN"] body,
+html[lang="zh-CN"] button,
+html[lang="zh-CN"] input,
+html[lang="zh-CN"] select,
+html[lang="zh-CN"] textarea {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Archivo', sans-serif;
+}
+html[lang="ja"] h1,
+html[lang="ja"] h2,
+html[lang="ja"] .hero-slogan,
+html[lang="ja"] .hero-commercial-title,
+html[lang="ja"] .hero-headline,
+html[lang="ja"] .svc-heading,
+html[lang="ja"] .launch-title,
+html[lang="ja"] .section-title,
+html[lang="ja"] .intro-lead,
+html[lang="ja"] .modal-title,
+html[lang="ja"] .drawer-header h2,
+html[lang="ja"] .checkout-box h3 {
+  font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+html[lang="zh-CN"] h1,
+html[lang="zh-CN"] h2,
+html[lang="zh-CN"] .hero-slogan,
+html[lang="zh-CN"] .hero-commercial-title,
+html[lang="zh-CN"] .hero-headline,
+html[lang="zh-CN"] .svc-heading,
+html[lang="zh-CN"] .launch-title,
+html[lang="zh-CN"] .section-title,
+html[lang="zh-CN"] .intro-lead,
+html[lang="zh-CN"] .modal-title,
+html[lang="zh-CN"] .drawer-header h2,
+html[lang="zh-CN"] .checkout-box h3 {
+  font-family: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 html[lang="ja"] .cb-header-logo,
-html[lang="ja"] .header-logo {
+html[lang="ja"] .header-logo,
+html[lang="zh-CN"] .cb-header-logo,
+html[lang="zh-CN"] .header-logo {
   font-family: 'Bebas Neue', sans-serif;
 }
-html[lang="ja"] .cb-header-nav .cb-nav-cta {
+html[lang="ja"] .cb-header-nav .cb-nav-cta,
+html[lang="zh-CN"] .cb-header-nav .cb-nav-cta {
   text-transform: none;
   letter-spacing: .04em;
 }
 html[lang="fr"] .cb-header-nav a {
   font-size: .88em;
+}
+.cb-lang-option[data-lang="ja"] {
+  font-family: 'Zen Kaku Gothic New', 'Archivo', sans-serif;
+}
+.cb-lang-option[data-lang="zh"] {
+  font-family: 'Noto Sans SC', 'PingFang SC', 'Archivo', sans-serif;
 }
 
 .cb-drawer-contact { display: none; }
